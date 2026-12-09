@@ -128,7 +128,6 @@ input[type=number]:focus,button:focus-visible,.med input:focus-visible{outline:3
 </div>
 
 <div class="acts">
-<button type="button" class="btn" id="demo">填入範例看看</button>
 <button type="button" class="btn" id="clear">全部清除</button>
 </div>
 </section>
@@ -245,7 +244,6 @@ $('sexF').addEventListener('click',()=>setSex('F'));
 document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render));
 document.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',render));
 $('clear').addEventListener('click',()=>{document.querySelectorAll('input').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value=''});render()});
-$('demo').addEventListener('click',()=>{setSex('M');const d={waist:93,sbp:134,dbp:82,glu:96,tg:182,hdl:38};for(const k in d)$(k).value=d[k];document.querySelectorAll('input[type=checkbox]').forEach(el=>el.checked=false);render()});
 render();
 }
 </script>
