@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>代謝症候群自我檢查</title>
+<meta name="claude:search" content="給員工用的代謝症候群自我檢查小工具。輸入健檢報告上的腰圍、血壓、空腹血糖、三酸甘油脂與好的膽固醇，立即顯示五項中有幾項超標，並列出自己可以做的改善方法與何時該就醫。像一張健檢結果單，大大的五格圓環顯示超標項目。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE 衛教工具，平易、清楚、像護理站發的單子
+   IDEA 健檢結果單：五個項目一列一列，對照標準打勾
+   PICTURE 大的五格圓環，超標的格子亮紅，中間是超標項數
+   COLOUR 白底、深墨字、醫院藍為正常、警示紅為超標
+   TYPE Noto Sans TC 900 標題與數字 + Noto Sans TC 內文
+   LAYOUT 筆電：左邊輸入、右邊結果並列；手機：標題、結果圓環、輸入，結果條固定在上方 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f171b);--ink:light-dark(#13212a,#e9f0f3);--mute:light-dark(#55656f,#9fb0b9);--line:light-dark(#d7e0e5,#2a3a42);--panel:light-dark(#f3f7f9,#16232a);--ok:light-dark(#1d6fb8,#6fb3ee);--okbg:light-dark(#e6f1fb,#163049);--bad:light-dark(#d1253a,#ff6b7d);--badbg:light-dark(#fde9ec,#43161d);--band:light-dark(#1d6fb8,#123a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.top{background:var(--band);color:#fff;padding:22px max(5vw,16px) 20px}
+.top h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:900;letter-spacing:-.01em}
+.top p{margin:6px 0 0;font-size:16px;opacity:.92}
+.wrap{max-width:1180px;margin:0 auto;padding:24px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.sex{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+.sex span{font-weight:700;margin-right:4px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg button{font:inherit;font-weight:700;border:0;background:none;color:var(--ink);min-height:46px;padding:0 26px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ok);color:#fff}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.row:first-of-type{border-top:0}
+.lab{font-weight:700;font-size:18px}
+.std{grid-column:1/-1;font-size:14px;color:var(--mute);margin-top:-4px}
+.ins{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ins label{display:flex;align-items:center;gap:6px}
+input[type=number]{font:inherit;font-size:18px;width:6.2em;min-height:48px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=number]:focus,button:focus-visible,.med input:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.unit{color:var(--mute);font-size:15px;white-space:nowrap}
+.med{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);min-height:44px;cursor:pointer}
+.med input{width:22px;height:22px;accent-color:var(--ok)}
+.chip{font-size:15px;font-weight:700;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.chip.bad{background:var(--badbg);color:var(--bad)}
+.chip.na{background:transparent;color:var(--mute);border:1px dashed var(--line)}
+.acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;min-height:46px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.res{position:sticky;top:16px}
+.ring{position:relative;width:min(100%,320px);aspect-ratio:1;margin:4px auto 10px}
+.ring svg{width:100%;height:100%;display:block}
+.ring path{transition:fill .25s}
+.num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.num b{font-size:clamp(56px,14vw,84px);font-weight:900;line-height:1}
+.num small{font-size:16px;color:var(--mute)}
+.verdict{font-size:22px;font-weight:900;text-align:center;margin:0 0 6px;line-height:1.35}
+.verdict.bad{color:var(--bad)}
+.sub{text-align:center;color:var(--mute);margin:0 0 4px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mini{display:none}
+.more{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px) 48px}
+.more h2{font-size:26px;line-height:1.2;margin:8px 0 14px;font-weight:900}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.tip{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tip.on{border-color:var(--bad);background:var(--badbg)}
+.tip h3{margin:0 0 6px;font-size:18px}
+.tip ul{margin:0;padding-left:1.2em}
+.tip li{margin:3px 0}
+.help{margin-top:22px;border-left:6px solid var(--bad);background:var(--panel);border-radius:0 14px 14px 0;padding:16px 18px}
+.help h2{margin-top:0}
+.help ul{margin:0;padding-left:1.2em}
+.foot{font-size:14px;color:var(--mute);margin-top:18px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
+@media(max-width:860px){.mini{display:flex;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;gap:10px;align-items:center;justify-content:space-between;font-weight:700}}
+@media(prefers-reduced-motion:reduce){.ring path{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>代謝症候群自我檢查</h1>
+<p>拿出健檢報告，填入 5 個數字，馬上知道有幾項超標。資料只在你的手機上計算，不會上傳。</p>
+</header>
+<div class="mini" id="mini" aria-hidden="true"><span id="miniTxt">5 項中 0 項超標</span><span id="miniDots"></span></div>
+
+<main class="wrap">
+<section class="card" aria-label="輸入健檢數字">
+<div class="sex"><span>性別</span>
+<div class="seg" role="group" aria-label="性別">
+<button type="button" id="sexM" aria-pressed="true">男</button>
+<button type="button" id="sexF" aria-pressed="false">女</button>
+</div></div>
+
+<div class="row" id="r0">
+<div class="lab">腰圍</div><span class="chip na" id="c0">未填</span>
+<div class="std" id="s0">男性 90 公分以上算超標</div>
+<div class="ins"><input type="number" id="waist" inputmode="decimal" step="0.1" min="40" max="200" aria-label="腰圍"><span class="unit">公分</span></div>
+</div>
+
+<div class="row" id="r1">
+<div class="lab">血壓</div><span class="chip na" id="c1">未填</span>
+<div class="std">收縮壓 130 以上，或舒張壓 85 以上算超標</div>
+<div class="ins">
+<input type="number" id="sbp" inputmode="numeric" min="60" max="260" aria-label="收縮壓（上面的數字）"><span class="unit">/</span>
+<input type="number" id="dbp" inputmode="numeric" min="30" max="160" aria-label="舒張壓（下面的數字）"><span class="unit">mmHg</span>
+</div>
+<label class="med" style="grid-column:1/-1"><input type="checkbox" id="mBp">正在吃降血壓藥</label>
+</div>
+
+<div class="row" id="r2">
+<div class="lab">空腹血糖</div><span class="chip na" id="c2">未填</span>
+<div class="std">100 以上算超標（報告上常寫「飯前血糖」或 Glucose AC）</div>
+<div class="ins"><input type="number" id="glu" inputmode="numeric" min="30" max="600" aria-label="空腹血糖"><span class="unit">mg/dL</span></div>
+<label class="med" style="grid-column:1/-1"><input type="checkbox" id="mGlu">正在吃降血糖藥或打胰島素</label>
+</div>
+
+<div class="row" id="r3">
+<div class="lab">三酸甘油脂</div><span class="chip na" id="c3">未填</span>
+<div class="std">150 以上算超標（報告上常寫 TG）</div>
+<div class="ins"><input type="number" id="tg" inputmode="numeric" min="10" max="3000" aria-label="三酸甘油脂"><span class="unit">mg/dL</span></div>
+<label class="med" style="grid-column:1/-1"><input type="checkbox" id="mTg">正在吃降血脂藥</label>
+</div>
+
+<div class="row" id="r4">
+<div class="lab">好的膽固醇</div><span class="chip na" id="c4">未填</span>
+<div class="std" id="s4">男性低於 40 算超標（報告上常寫「高密度脂蛋白」或 HDL）</div>
+<div class="ins"><input type="number" id="hdl" inputmode="numeric" min="5" max="200" aria-label="好的膽固醇"><span class="unit">mg/dL</span></div>
+</div>
+
+<div class="acts">
+<button type="button" class="btn" id="demo">填入範例看看</button>
+<button type="button" class="btn" id="clear">全部清除</button>
+</div>
+</section>
+
+<section class="card res" aria-live="polite" aria-label="檢查結果">
+<div class="ring"><svg viewBox="-110 -110 220 220" id="ringSvg" aria-hidden="true"></svg>
+<div class="num"><b id="cnt">0</b><small>5 項中超標</small></div></div>
+<p class="verdict" id="verdict">請先填入健檢數字</p>
+<p class="sub" id="sub">已填 0 / 5 項</p>
+<div class="legend"><span><i style="background:var(--bad)"></i>超標</span><span><i style="background:var(--ok)"></i>正常</span><span><i style="background:var(--line)"></i>未填</span></div>
+</section>
+</main>
+
+<section class="more">
+<h2>自己可以做的事</h2>
+<div class="tips" id="tips">
+<div class="tip" id="t0"><h3>腰圍：先從飲料和晚餐下手</h3><ul>
+<li>含糖飲料改成無糖茶或白開水，手搖飲先從半糖、微糖降下來。</li>
+<li>晚餐飯量減成半碗，多一份青菜；宵夜盡量不吃油炸。</li>
+<li>每天快走 30 分鐘，下班後或午休分兩段走也可以。</li>
+<li>每週量一次腰圍：站直、吐氣後，皮尺繞肚臍一圈。</li></ul></div>
+<div class="tip" id="t1"><h3>血壓：少鹽，並在家量量看</h3><ul>
+<li>湯麵、火鍋少喝湯；醬料用沾的，不要直接淋。</li>
+<li>泡麵、香腸、醃漬物等加工食品少吃。</li>
+<li>在家量血壓記「722」：連續 7 天、早晚各 1 次、每次量 2 遍。</li>
+<li>量之前先坐著休息 5 分鐘，不說話、手臂放在桌上和心臟同高。</li></ul></div>
+<div class="tip" id="t2"><h3>血糖：改變吃的順序</h3><ul>
+<li>吃飯順序：先吃青菜，再吃肉或蛋，最後才吃飯。</li>
+<li>白飯換成糙米飯、五穀飯，或飯量減少。</li>
+<li>飯後起來走動 10 分鐘，比一直坐著好。</li>
+<li>麵包、蛋糕、餅乾當點心的次數減少。</li></ul></div>
+<div class="tip" id="t3"><h3>三酸甘油脂：酒和甜食先減</h3><ul>
+<li>喝酒的次數和量都減少，聚餐時最好不喝。</li>
+<li>甜食、含糖飲料、精緻澱粉（白麵包、蛋糕）少吃。</li>
+<li>油炸、燒烤、肥肉換成清蒸、水煮或滷的。</li>
+<li>每週運動加起來達 150 分鐘。</li></ul></div>
+<div class="tip" id="t4"><h3>好的膽固醇：靠運動和戒菸拉高</h3><ul>
+<li>規律有氧運動：快走、騎腳踏車、游泳，每週 150 分鐘。</li>
+<li>有抽菸的話，戒菸能讓好的膽固醇回升。</li>
+<li>炒菜用植物油，每天一小把無調味堅果。</li>
+<li>腰圍和體重下降，好的膽固醇也會跟著改善。</li></ul></div>
+</div>
+
+<div class="help">
+<h2>這些情況，請找醫師或護理師</h2>
+<ul>
+<li>5 項中有 3 項以上超標：可能是代謝症候群，請找臨場護理師或醫師聊聊，一起訂改善計畫。</li>
+<li>血壓 140/90 以上，或空腹血糖 126 以上：建議到醫院家醫科或內科進一步確認。</li>
+<li>血壓 180/110 以上，或有胸悶、頭痛、單側手腳無力、說話不清楚：請立即就醫，必要時撥 119。</li>
+<li>已經在吃藥的人，不要自己停藥或改藥量，有疑問請問醫師。</li>
+</ul>
+</div>
+<p class="foot">判定依國民健康署成人代謝症候群判定標準：腰圍、血壓、空腹血糖、三酸甘油脂、好的膽固醇，5 項中有 3 項以上即為代謝症候群。本工具只供自我檢查，不能取代醫師診斷。</p>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let sex='M';
+const names=['腰圍','血壓','空腹血糖','三酸甘油脂','好的膽固醇'];
+const num=id=>{const v=$(id).value.trim();return v===''?null:Number(v)};
+const svgNS='http://www.w3.org/2000/svg';
+const segs=[];
+{
+  const s=$('ringSvg'),R=100,r=64,gap=4;
+  const pt=(rad,a)=>[rad*Math.sin(a),-rad*Math.cos(a)];
+  for(let i=0;i<5;i++){
+    const a0=(i*72+gap/2)*Math.PI/180,a1=((i+1)*72-gap/2)*Math.PI/180;
+    const [x0,y0]=pt(R,a0),[x1,y1]=pt(R,a1),[x2,y2]=pt(r,a1),[x3,y3]=pt(r,a0);
+    const p=document.createElementNS(svgNS,'path');
+    p.setAttribute('d',`M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z`);
+    p.setAttribute('fill','var(--line)');
+    s.appendChild(p);segs.push(p);
+  }
+}
+function judge(){
+  const w=num('waist'),sb=num('sbp'),db=num('dbp'),g=num('glu'),t=num('tg'),h=num('hdl');
+  const mb=$('mBp').checked,mg=$('mGlu').checked,mt=$('mTg').checked;
+  const r=[];
+  r[0]=w===null?null:(w>=(sex==='M'?90:80));
+  r[1]=mb?true:(sb===null&&db===null?null:((sb!==null&&sb>=130)||(db!==null&&db>=85)));
+  r[2]=mg?true:(g===null?null:g>=100);
+  r[3]=mt?true:(t===null?null:t>=150);
+  r[4]=h===null?null:(h<(sex==='M'?40:50));
+  return r;
+}
+function render(){
+  $('s0').textContent=sex==='M'?'男性 90 公分以上算超標':'女性 80 公分以上算超標';
+  $('s4').textContent=(sex==='M'?'男性低於 40':'女性低於 50')+' 算超標（報告上常寫「高密度脂蛋白」或 HDL）';
+  const r=judge();
+  let bad=0,filled=0;
+  r.forEach((v,i)=>{
+    const c=$('c'+i);
+    if(v===null){c.className='chip na';c.textContent='未填';segs[i].setAttribute('fill','var(--line)')}
+    else{filled++;if(v)bad++;
+      c.className='chip '+(v?'bad':'ok');c.textContent=v?'超標':'正常';
+      segs[i].setAttribute('fill',v?'var(--bad)':'var(--ok)')}
+    $('t'+i).classList.toggle('on',v===true);
+  });
+  $('cnt').textContent=bad;
+  const vd=$('verdict');
+  if(filled===0){vd.textContent='請先填入健檢數字';vd.className='verdict'}
+  else if(bad>=3){vd.textContent='5 項中有 '+bad+' 項超標，可能是代謝症候群';vd.className='verdict bad'}
+  else if(bad>0){vd.textContent='有 '+bad+' 項超標，還沒到代謝症候群，現在改最有效';vd.className='verdict'}
+  else{vd.textContent=filled===5?'5 項都在標準內，請繼續保持':'目前填的項目都在標準內';vd.className='verdict'}
+  const badNames=r.map((v,i)=>v?names[i]:null).filter(Boolean);
+  $('sub').textContent='已填 '+filled+' / 5 項'+(badNames.length?'；超標：'+badNames.join('、'):'');
+  $('miniTxt').textContent='5 項中 '+bad+' 項超標';
+  $('miniDots').textContent=r.map(v=>v===null?'○':v?'●':'◎').join('');
+}
+function setSex(m){sex=m;$('sexM').setAttribute('aria-pressed',m==='M');$('sexF').setAttribute('aria-pressed',m==='F');render()}
+$('sexM').addEventListener('click',()=>setSex('M'));
+$('sexF').addEventListener('click',()=>setSex('F'));
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render));
+document.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',render));
+$('clear').addEventListener('click',()=>{document.querySelectorAll('input').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value=''});render()});
+$('demo').addEventListener('click',()=>{setSex('M');const d={waist:93,sbp:134,dbp:82,glu:96,tg:182,hdl:38};for(const k in d)$(k).value=d[k];document.querySelectorAll('input[type=checkbox]').forEach(el=>el.checked=false);render()});
+render();
+}
+</script>
+</body>
+</html>
