@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tự kiểm tra hội chứng chuyển hóa</title>
+<meta name="claude:search" content="Công cụ tự kiểm tra hội chứng chuyển hóa bằng tiếng Việt cho người lao động. Nhập vòng eo, huyết áp, đường huyết lúc đói, triglyceride và cholesterol tốt từ phiếu khám sức khỏe để biết có mấy mục vượt chuẩn, kèm cách tự cải thiện và khi nào cần đi khám. Giống một phiếu kết quả khám sức khỏe với vòng tròn 5 ô.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;700&display=swap">
+<style>
+/* VOICE 衛教工具，平易、清楚、像護理站發的單子
+   IDEA 健檢結果單：五個項目一列一列，對照標準打勾
+   PICTURE 大的五格圓環，超標的格子亮紅，中間是超標項數
+   COLOUR 白底、深墨字、醫院藍為正常、警示紅為超標
+   TYPE Noto Sans TC 900 標題與數字 + Noto Sans TC 內文
+   LAYOUT 筆電：左邊輸入、右邊結果並列；手機：標題、結果圓環、輸入，結果條固定在上方 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f171b);--ink:light-dark(#13212a,#e9f0f3);--mute:light-dark(#55656f,#9fb0b9);--line:light-dark(#d7e0e5,#2a3a42);--panel:light-dark(#f3f7f9,#16232a);--ok:light-dark(#1d6fb8,#6fb3ee);--okbg:light-dark(#e6f1fb,#163049);--bad:light-dark(#d1253a,#ff6b7d);--badbg:light-dark(#fde9ec,#43161d);--band:light-dark(#1d6fb8,#123a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.top{background:var(--band);color:#fff;padding:22px max(5vw,16px) 20px}
+.top h1{margin:0;font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:900;letter-spacing:-.01em}
+.top p{margin:6px 0 0;font-size:16px;opacity:.92}
+.wrap{max-width:1180px;margin:0 auto;padding:24px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.sex{display:flex;gap:10px;margin-bottom:14px;align-items:center;flex-wrap:wrap}
+.sex span{font-weight:700;margin-right:4px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.seg button{font:inherit;font-weight:700;border:0;background:none;color:var(--ink);min-height:46px;padding:0 26px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ok);color:#fff}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.row:first-of-type{border-top:0}
+.lab{font-weight:700;font-size:18px}
+.std{grid-column:1/-1;font-size:14px;color:var(--mute);margin-top:-4px}
+.ins{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ins label{display:flex;align-items:center;gap:6px}
+input[type=number]{font:inherit;font-size:18px;width:6.2em;min-height:48px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=number]:focus,button:focus-visible,.med input:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.unit{color:var(--mute);font-size:15px;white-space:nowrap}
+.med{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);min-height:44px;cursor:pointer}
+.med input{width:22px;height:22px;accent-color:var(--ok)}
+.chip{font-size:15px;font-weight:700;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.chip.bad{background:var(--badbg);color:var(--bad)}
+.chip.na{background:transparent;color:var(--mute);border:1px dashed var(--line)}
+.acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;min-height:46px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.res{position:sticky;top:16px}
+.ring{position:relative;width:min(100%,320px);aspect-ratio:1;margin:4px auto 10px}
+.ring svg{width:100%;height:100%;display:block}
+.ring path{transition:fill .25s}
+.num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.num b{font-size:clamp(56px,14vw,84px);font-weight:900;line-height:1}
+.num small{font-size:16px;color:var(--mute)}
+.verdict{font-size:22px;font-weight:900;text-align:center;margin:0 0 6px;line-height:1.35}
+.verdict.bad{color:var(--bad)}
+.sub{text-align:center;color:var(--mute);margin:0 0 4px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.mini{display:none}
+.more{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px) 48px}
+.more h2{font-size:26px;line-height:1.2;margin:8px 0 14px;font-weight:900}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.tip{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tip.on{border-color:var(--bad);background:var(--badbg)}
+.tip h3{margin:0 0 6px;font-size:18px}
+.tip ul{margin:0;padding-left:1.2em}
+.tip li{margin:3px 0}
+.help{margin-top:22px;border-left:6px solid var(--bad);background:var(--panel);border-radius:0 14px 14px 0;padding:16px 18px}
+.help h2{margin-top:0}
+.help ul{margin:0;padding-left:1.2em}
+.foot{font-size:14px;color:var(--mute);margin-top:18px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
+@media(max-width:860px){.mini{display:flex;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;gap:10px;align-items:center;justify-content:space-between;font-weight:700}}
+@media(prefers-reduced-motion:reduce){.ring path{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Tự kiểm tra hội chứng chuyển hóa</h1>
+<p>Lấy phiếu khám sức khỏe, nhập 5 chỉ số, biết ngay có mấy mục vượt chuẩn. Dữ liệu chỉ được tính trên điện thoại của bạn, không được gửi đi. Chữ Hán trong ngoặc là tên ghi trên phiếu khám. <a href="../" style="color:#fff">中文版</a></p>
+</header>
+<div class="mini" id="mini" aria-hidden="true"><span id="miniTxt">0/5 mục vượt chuẩn</span><span id="miniDots"></span></div>
+
+<main class="wrap">
+<section class="card" aria-label="Nhập chỉ số khám sức khỏe">
+<div class="sex"><span>Giới tính</span>
+<div class="seg" role="group" aria-label="Giới tính">
+<button type="button" id="sexM" aria-pressed="true">Nam</button>
+<button type="button" id="sexF" aria-pressed="false">Nữ</button>
+</div></div>
+
+<div class="row" id="r0">
+<div class="lab">Vòng eo <small style="font-weight:400;color:var(--mute)">（腰圍）</small></div><span class="chip na" id="c0">未填</span>
+<div class="std" id="s0">Nam từ 90 cm trở lên là vượt chuẩn</div>
+<div class="ins"><input type="number" id="waist" inputmode="decimal" step="0.1" min="40" max="200" aria-label="Vòng eo"><span class="unit">cm</span></div>
+</div>
+
+<div class="row" id="r1">
+<div class="lab">Huyết áp <small style="font-weight:400;color:var(--mute)">（血壓）</small></div><span class="chip na" id="c1">未填</span>
+<div class="std">Tâm thu (số trên) từ 130 trở lên, hoặc tâm trương (số dưới) từ 85 trở lên là vượt chuẩn</div>
+<div class="ins">
+<input type="number" id="sbp" inputmode="numeric" min="60" max="260" aria-label="Huyết áp tâm thu (số trên)"><span class="unit">/</span>
+<input type="number" id="dbp" inputmode="numeric" min="30" max="160" aria-label="Huyết áp tâm trương (số dưới)"><span class="unit">mmHg</span>
+</div>
+<label class="med" style="grid-column:1/-1"><input type="checkbox" id="mBp">Đang uống thuốc hạ huyết áp</label>
+</div>
+
+<div class="row" id="r2">
+<div class="lab">Đường huyết lúc đói <small style="font-weight:400;color:var(--mute)">（飯前血糖）</small></div><span class="chip na" id="c2">未填</span>
+<div class="std">Từ 100 trở lên là vượt chuẩn (trên phiếu thường ghi 飯前血糖 hoặc Glucose AC)</div>
+<div class="ins"><input type="number" id="glu" inputmode="numeric" min="30" max="600" aria-label="Đường huyết lúc đói"><span class="unit">mg/dL</span></div>
+<label class="med" style="grid-column:1/-1"><input type="checkbox" id="mGlu">Đang uống thuốc hạ đường huyết hoặc tiêm insulin</label>
+</div>
+
+<div class="row" id="r3">
+<div class="lab">Triglyceride (mỡ máu) <small style="font-weight:400;color:var(--mute)">（三酸甘油脂）</small></div><span class="chip na" id="c3">未填</span>
+<div class="std">Từ 150 trở lên là vượt chuẩn (trên phiếu thường ghi 三酸甘油脂 hoặc TG)</div>
+<div class="ins"><input type="number" id="tg" inputmode="numeric" min="10" max="3000" aria-label="Triglyceride"><span class="unit">mg/dL</span></div>
+<label class="med" style="grid-column:1/-1"><input type="checkbox" id="mTg">Đang uống thuốc hạ mỡ máu</label>
+</div>
+
+<div class="row" id="r4">
+<div class="lab">Cholesterol tốt <small style="font-weight:400;color:var(--mute)">（高密度脂蛋白）</small></div><span class="chip na" id="c4">未填</span>
+<div class="std" id="s4">Nam dưới 40 là vượt chuẩn (trên phiếu thường ghi 高密度脂蛋白 hoặc HDL)</div>
+<div class="ins"><input type="number" id="hdl" inputmode="numeric" min="5" max="200" aria-label="Cholesterol tốt"><span class="unit">mg/dL</span></div>
+</div>
+
+<div class="acts">
+<button type="button" class="btn" id="clear">Xóa tất cả</button>
+</div>
+</section>
+
+<section class="card res" aria-live="polite" aria-label="Kết quả">
+<div class="ring"><svg viewBox="-110 -110 220 220" id="ringSvg" aria-hidden="true"></svg>
+<div class="num"><b id="cnt">0</b><small>mục vượt chuẩn / 5</small></div></div>
+<p class="verdict" id="verdict">Vui lòng nhập chỉ số khám sức khỏe</p>
+<p class="sub" id="sub">Đã nhập 0 / 5 mục</p>
+<div class="legend"><span><i style="background:var(--bad)"></i>Vượt chuẩn</span><span><i style="background:var(--ok)"></i>Bình thường</span><span><i style="background:var(--line)"></i>Chưa nhập</span></div>
+</section>
+</main>
+
+<section class="more">
+<h2>Những việc bạn có thể tự làm</h2>
+<div class="tips" id="tips">
+<div class="tip" id="t0"><h3>Vòng eo: bắt đầu từ đồ uống và bữa tối</h3><ul>
+<li>Đổi đồ uống có đường sang trà không đường hoặc nước lọc; trà sữa giảm dần từ nửa đường xuống ít đường.</li>
+<li>Bữa tối giảm cơm còn nửa bát, thêm một phần rau; ăn khuya hạn chế đồ chiên rán.</li>
+<li>Đi bộ nhanh 30 phút mỗi ngày, có thể chia 2 lần sau giờ làm hoặc giờ nghỉ trưa.</li>
+<li>Đo vòng eo mỗi tuần một lần: đứng thẳng, thở ra, quấn thước dây quanh rốn một vòng.</li></ul></div>
+<div class="tip" id="t1"><h3>Huyết áp: ăn nhạt và tự đo tại nhà</h3><ul>
+<li>Ăn mì nước, lẩu thì uống ít nước dùng; chấm nước sốt thay vì rưới trực tiếp.</li>
+<li>Hạn chế thực phẩm chế biến sẵn như mì gói, xúc xích, đồ muối chua.</li>
+<li>Đo huyết áp tại nhà theo nguyên tắc "722": 7 ngày liên tục, sáng và tối mỗi buổi 1 lần, mỗi lần đo 2 lượt.</li>
+<li>Trước khi đo ngồi nghỉ 5 phút, không nói chuyện, đặt tay lên bàn ngang với tim.</li></ul></div>
+<div class="tip" id="t2"><h3>Đường huyết: thay đổi thứ tự ăn</h3><ul>
+<li>Thứ tự ăn: ăn rau trước, rồi đến thịt hoặc trứng, cuối cùng mới ăn cơm.</li>
+<li>Đổi cơm trắng sang gạo lứt, cơm ngũ cốc, hoặc giảm lượng cơm.</li>
+<li>Sau bữa ăn đứng dậy đi lại 10 phút, tốt hơn ngồi yên.</li>
+<li>Giảm số lần ăn vặt bằng bánh mì, bánh ngọt, bánh quy.</li></ul></div>
+<div class="tip" id="t3"><h3>Triglyceride: giảm rượu bia và đồ ngọt trước</h3><ul>
+<li>Giảm số lần và lượng rượu bia; khi liên hoan tốt nhất không uống.</li>
+<li>Hạn chế đồ ngọt, nước ngọt có đường, tinh bột tinh chế (bánh mì trắng, bánh ngọt).</li>
+<li>Đổi đồ chiên, nướng, thịt mỡ sang hấp, luộc hoặc kho.</li>
+<li>Tổng thời gian vận động mỗi tuần đạt 150 phút.</li></ul></div>
+<div class="tip" id="t4"><h3>Cholesterol tốt: tăng lên nhờ vận động và bỏ thuốc lá</h3><ul>
+<li>Vận động đều đặn: đi bộ nhanh, đạp xe, bơi lội, 150 phút mỗi tuần.</li>
+<li>Nếu hút thuốc, bỏ thuốc lá giúp cholesterol tốt tăng trở lại.</li>
+<li>Nấu ăn bằng dầu thực vật; mỗi ngày ăn một nắm nhỏ hạt không tẩm gia vị.</li>
+<li>Khi vòng eo và cân nặng giảm, cholesterol tốt cũng sẽ cải thiện.</li></ul></div>
+</div>
+
+<div class="help">
+<h2>Những trường hợp sau, hãy tìm bác sĩ hoặc điều dưỡng</h2>
+<ul>
+<li>Từ 3/5 mục trở lên vượt chuẩn: có thể bị hội chứng chuyển hóa, hãy trao đổi với điều dưỡng hoặc bác sĩ đến công ty để cùng lập kế hoạch cải thiện.</li>
+<li>Huyết áp từ 140/90 trở lên, hoặc đường huyết lúc đói từ 126 trở lên: nên đến khoa gia đình hoặc khoa nội của bệnh viện để kiểm tra thêm.</li>
+<li>Huyết áp từ 180/110 trở lên, hoặc có tức ngực, đau đầu, yếu tay chân một bên, nói không rõ: hãy đi khám ngay, khi cần gọi 119.</li>
+<li>Người đang uống thuốc không tự ý ngừng thuốc hay đổi liều; có thắc mắc hãy hỏi bác sĩ.</li>
+<li>Đường dây tư vấn cho lao động nước ngoài: 1955 (miễn phí, có tiếng Việt, 24 giờ).</li>
+</ul>
+</div>
+<p class="foot">Tiêu chuẩn theo Cục Sức khỏe Quốc dân (Bộ Y tế và Phúc lợi Đài Loan) về hội chứng chuyển hóa ở người trưởng thành: vòng eo, huyết áp, đường huyết lúc đói, triglyceride, cholesterol tốt; từ 3/5 mục trở lên là hội chứng chuyển hóa. Công cụ này chỉ dùng để tự kiểm tra, không thay thế chẩn đoán của bác sĩ.</p>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let sex='M';
+const names=['Vòng eo','Huyết áp','Đường huyết lúc đói','Triglyceride','Cholesterol tốt'];
+const num=id=>{const v=$(id).value.trim();return v===''?null:Number(v)};
+const svgNS='http://www.w3.org/2000/svg';
+const segs=[];
+{
+  const s=$('ringSvg'),R=100,r=64,gap=4;
+  const pt=(rad,a)=>[rad*Math.sin(a),-rad*Math.cos(a)];
+  for(let i=0;i<5;i++){
+    const a0=(i*72+gap/2)*Math.PI/180,a1=((i+1)*72-gap/2)*Math.PI/180;
+    const [x0,y0]=pt(R,a0),[x1,y1]=pt(R,a1),[x2,y2]=pt(r,a1),[x3,y3]=pt(r,a0);
+    const p=document.createElementNS(svgNS,'path');
+    p.setAttribute('d',`M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z`);
+    p.setAttribute('fill','var(--line)');
+    s.appendChild(p);segs.push(p);
+  }
+}
+function judge(){
+  const w=num('waist'),sb=num('sbp'),db=num('dbp'),g=num('glu'),t=num('tg'),h=num('hdl');
+  const mb=$('mBp').checked,mg=$('mGlu').checked,mt=$('mTg').checked;
+  const r=[];
+  r[0]=w===null?null:(w>=(sex==='M'?90:80));
+  r[1]=mb?true:(sb===null&&db===null?null:((sb!==null&&sb>=130)||(db!==null&&db>=85)));
+  r[2]=mg?true:(g===null?null:g>=100);
+  r[3]=mt?true:(t===null?null:t>=150);
+  r[4]=h===null?null:(h<(sex==='M'?40:50));
+  return r;
+}
+function render(){
+  $('s0').textContent=sex==='M'?'Nam từ 90 cm trở lên là vượt chuẩn':'Nữ từ 80 cm trở lên là vượt chuẩn';
+  $('s4').textContent=(sex==='M'?'Nam dưới 40':'Nữ dưới 50')+' là vượt chuẩn (trên phiếu thường ghi 高密度脂蛋白 hoặc HDL)';
+  const r=judge();
+  let bad=0,filled=0;
+  r.forEach((v,i)=>{
+    const c=$('c'+i);
+    if(v===null){c.className='chip na';c.textContent='Chưa nhập';segs[i].setAttribute('fill','var(--line)')}
+    else{filled++;if(v)bad++;
+      c.className='chip '+(v?'bad':'ok');c.textContent=v?'Vượt chuẩn':'Bình thường';
+      segs[i].setAttribute('fill',v?'var(--bad)':'var(--ok)')}
+    $('t'+i).classList.toggle('on',v===true);
+  });
+  $('cnt').textContent=bad;
+  const vd=$('verdict');
+  if(filled===0){vd.textContent='Vui lòng nhập chỉ số khám sức khỏe';vd.className='verdict'}
+  else if(bad>=3){vd.textContent='Có '+bad+'/5 mục vượt chuẩn, có thể bị hội chứng chuyển hóa';vd.className='verdict bad'}
+  else if(bad>0){vd.textContent='Có '+bad+' mục vượt chuẩn, chưa đến mức hội chứng chuyển hóa. Thay đổi ngay bây giờ là hiệu quả nhất';vd.className='verdict'}
+  else{vd.textContent=filled===5?'Cả 5 mục đều trong chuẩn, hãy tiếp tục duy trì':'Các mục đã nhập đều trong chuẩn';vd.className='verdict'}
+  const badNames=r.map((v,i)=>v?names[i]:null).filter(Boolean);
+  $('sub').textContent='Đã nhập '+filled+' / 5 mục'+(badNames.length?'; vượt chuẩn: '+badNames.join(', '):'');
+  $('miniTxt').textContent=bad+'/5 mục vượt chuẩn';
+  $('miniDots').textContent=r.map(v=>v===null?'○':v?'●':'◎').join('');
+}
+function setSex(m){sex=m;$('sexM').setAttribute('aria-pressed',m==='M');$('sexF').setAttribute('aria-pressed',m==='F');render()}
+$('sexM').addEventListener('click',()=>setSex('M'));
+$('sexF').addEventListener('click',()=>setSex('F'));
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render));
+document.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',render));
+$('clear').addEventListener('click',()=>{document.querySelectorAll('input').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value=''});render()});
+render();
+}
+</script>
+</body>
+</html>
