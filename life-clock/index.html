@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人生時鐘</title>
+<meta name="claude:search" content="輸入生日與性別，把台灣平均壽命換算成一天 24 小時，看看自己的人生時鐘走到幾點。頁面有即時跳動的出生至今秒數、累積天數與小時、身體估計帳本、一格一個月的人生格子圖、里程碑。深色 12 小時指針時鐘主視覺，外圈是人生進度，類似人生進度條、life calendar、生命倒數計。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f5f4;--card:#ffffff;--ink:#13222b;--mute:#56666e;--line:#dde4e4;--soft:#e6ecec;--acc:#d94f34;--teal:#13807b;
+--hero:#0d1c26;--hink:#eef5f6;--hmute:#a7bcc3;--hcard:#152a36}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a151b;--card:#12222a;--ink:#e8f0f1;--mute:#9db1b7;--line:#20343d;--soft:#1a2d36;--acc:#ff7a5a;--teal:#4cc4bb}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a151b;--card:#12222a;--ink:#e8f0f1;--mute:#9db1b7;--line:#20343d;--soft:#1a2d36;--acc:#ff7a5a;--teal:#4cc4bb}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.num,.big,.time,.secs{font-family:Outfit,"Noto Sans TC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2{line-height:1.15;margin:0}
+h2{font-size:clamp(24px,4.4vw,34px);font-weight:900;margin-bottom:18px}
+p{margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb39f;outline-offset:2px}
+
+/* hero */
+.hero{background:var(--hero);color:var(--hink);color-scheme:dark}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(32px,6vw,48px);font-weight:900;letter-spacing:.02em}
+.quote{color:var(--hmute);font-size:16px;margin-top:6px}
+.quote b{color:var(--hink);font-weight:500}
+.ed{background:var(--hcard);border-radius:20px;padding:18px;margin-top:14px}
+.ed[hidden]{display:none}
+.ed .hint{color:var(--hmute);margin-bottom:12px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.fg label{display:grid;grid-template-rows:auto 48px;gap:4px;font-size:14px;color:var(--hmute)}
+.fg input,.fg select{display:block;-webkit-appearance:none;appearance:none;height:48px;min-height:48px;margin:0;border-radius:12px;border:1.5px solid #2f4a58;background:#0d1c26;color:var(--hink);padding:0 12px;width:100%;max-width:100%;min-width:0;line-height:46px}
+.fg input::-webkit-date-and-time-value{text-align:left;margin:0}
+.fg input::-webkit-datetime-edit{padding:0}
+.fg select{background-image:linear-gradient(45deg,transparent 50%,#a7bcc3 50%),linear-gradient(135deg,#a7bcc3 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pri{background:#ff7a5a;color:#1a0d08}
+.sec{background:transparent;color:var(--hink);border:1.5px solid #2f4a58}
+.danger{background:transparent;color:#ff9c86;border:1.5px solid #6b3b31}
+.err{color:#ffb39f;margin-top:10px;min-height:1em}
+.stage{display:grid;gap:clamp(20px,4vw,48px);align-items:center;margin-top:20px}
+@media(min-width:820px){.stage{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.dial{position:relative;width:min(80vw,380px);aspect-ratio:1;margin:0 auto}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dial .lbl{fill:var(--hink);font-size:20px;font-weight:500;font-family:Outfit,sans-serif}
+.dial .ap{fill:#ff8a6b;font-size:17px;font-weight:700;font-family:"Noto Sans TC",sans-serif}
+.who{color:var(--hmute);font-size:17px}
+.time{font-size:clamp(52px,11vw,92px);font-weight:700;line-height:1;color:#ff8a6b;margin:6px 0 10px;letter-spacing:.01em}
+.time small{font-family:"Noto Sans TC",sans-serif;font-size:.42em;font-weight:900;margin-right:.25em;vertical-align:.18em}
+.say{font-size:17px;color:var(--hink);max-width:36em}
+.bar{position:relative;height:16px;border-radius:99px;margin:20px 0 8px;background:linear-gradient(90deg,#2c3f7a,#e9896a 22%,#ffd49a 30%,#6cc4ff 50%,#ffc27a 72%,#e8604f 79%,#5a3f86 86%,#1e2d5c);overflow:hidden}
+.bar i{position:absolute;top:0;right:0;bottom:0;background:#1a303d}
+.barl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--hmute)}
+.barl b{color:var(--hink);font-weight:500}
+.sbox{margin-top:22px;border-top:1px solid #23404d;padding-top:16px}
+.sbox p{color:var(--hmute);font-size:14px}
+.secs{font-size:clamp(34px,8vw,58px);font-weight:700;line-height:1.1;color:var(--hink);overflow-wrap:anywhere}
+
+/* sections */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border-radius:18px;padding:16px 18px;border:1px solid var(--line)}
+.card h3{margin:0;font-size:14px;font-weight:500;color:var(--mute)}
+.big{font-size:clamp(22px,5vw,30px);font-weight:700;line-height:1.25;margin:4px 0 2px;overflow-wrap:anywhere}
+.big small{font-family:"Noto Sans TC",sans-serif;font-size:.6em;font-weight:700;margin:0 .15em}
+.sub{font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.lead{font-size:17px;margin-bottom:18px;max-width:42em}
+.lead b{color:var(--acc)}
+.rows{display:grid;gap:16px}
+.row .rh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-weight:700}
+.row .rh span:last-child{font-weight:500;color:var(--mute)}
+.track{height:12px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.alt .card{background:var(--bg)}
+
+/* life grid */
+.dec{margin-top:16px}
+.dec h4{margin:0 0 6px;font-size:14px;font-weight:700}
+.cells{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;max-width:720px}
+.cells span{aspect-ratio:1;border-radius:3px;background:var(--soft)}
+.cells span.x{outline:1.5px dashed var(--mute);outline-offset:-1.5px}
+.cells span.now{background:var(--acc)!important;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.cells span.now{animation:none}}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* milestones */
+.ms{display:grid;gap:10px}
+.m{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.m b{font-size:17px}
+.m .d{font-size:14px;color:var(--mute)}
+.m .left{font-family:Outfit,"Noto Sans TC",sans-serif;font-weight:700;color:var(--teal);font-size:18px;text-align:right;grid-row:span 2}
+
+/* family */
+.fam .row .rh b{color:var(--c)}
+.fam .track i{background:var(--c)}
+.facts{margin:18px 0 0;padding-left:1.2em;display:grid;gap:8px}
+
+footer{color:var(--mute);font-size:14px}
+footer a{color:var(--teal)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="hero band">
+ <div class="wrap">
+  <div class="top">
+   <h1>人生時鐘</h1>
+   <p class="quote" id="quote"></p>
+  </div>
+  <section class="ed" id="ed" aria-label="輸入生日">
+   <p class="hint">輸入生日，看看你的人生時鐘走到幾點。輸入的資料不會儲存，也不會上傳。</p>
+   <form id="form" novalidate>
+    <div class="fg">
+     <label>名字（選填）<input id="pName" maxlength="12" autocomplete="off" placeholder="例如：我、媽媽"></label>
+     <label>生日<input id="pDate" type="date" required></label>
+     <label>出生時間（選填）<input id="pTime" type="time"></label>
+     <label>性別<select id="pSex"><option value="f">女</option><option value="m">男</option><option value="a">不指定（用整體平均）</option></select></label>
+    </div>
+    <div class="btns">
+     <button type="submit" class="pri" id="go">看我的時鐘</button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+   </form>
+  </section>
+  <div class="stage" id="stage" hidden>
+   <div class="dial" aria-hidden="true">
+    <svg viewBox="0 0 300 300" id="face"></svg>
+   </div>
+   <div>
+    <p class="who" id="who"></p>
+    <p class="time" id="time"></p>
+    <p class="say" id="say"></p>
+    <div class="bar"><i id="barI"></i></div>
+    <div class="barl" id="barl"></div>
+    <div class="sbox">
+     <p>出生至今總秒數（即時跳動）</p>
+     <div class="secs" id="secs"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main id="res" hidden>
+ <section class="band"><div class="wrap">
+  <h2>出生至今，累積了多少</h2>
+  <div class="grid g3" id="acc"></div>
+ </div></section>
+
+ <section class="band alt"><div class="wrap">
+  <h2>身體的小帳本（估計值）</h2>
+  <div class="grid g4" id="body"></div>
+  <p class="note">依年齡分段估算：心率嬰兒約每分鐘 120 下、成人 72 下；呼吸嬰兒約 40 次、成人 16 次；睡眠嬰兒約 14 小時、成人 7.5 小時；眨眼只算清醒時間，成人約每分鐘 17 次。每個人實際差很多，只是一般值。</p>
+ </div></section>
+
+ <section class="band"><div class="wrap">
+  <h2>和平均壽命對照</h2>
+  <p class="lead" id="lead"></p>
+  <div class="rows" id="cmp"></div>
+  <p class="note">平均壽命是全體人口的統計平均，不是任何一個人的期限。來源：<a id="src" href="https://www.moi.gov.tw/News_Content.aspx?n=4&s=340439">內政部 114 年簡易生命表</a>（115 年 8 月公布）：整體 81.27 歲、男性 77.93 歲、女性 84.75 歲。</p>
+ </div></section>
+
+ <section class="band alt"><div class="wrap">
+  <h2>換個方式看這段人生</h2>
+  <div class="grid g3" id="alt"></div>
+ </div></section>
+
+ <section class="band"><div class="wrap">
+  <h2>人生格子圖：一格一個月</h2>
+  <p class="lead" id="glead"></p>
+  <div id="life"></div>
+  <div class="key" id="gkey"></div>
+ </div></section>
+
+ <section class="band alt"><div class="wrap">
+  <h2>接下來的里程碑</h2>
+  <div class="ms" id="ms"></div>
+ </div></section>
+
+</main>
+
+<footer class="band alt"><div class="wrap">
+ <p>輸入的生日只在這個頁面上計算，不會儲存，也不會傳到任何地方。關掉或重新整理頁面，資料就會清空。</p>
+</div></footer>
+
+<script id="core">
+{
+const YEAR=365.2425*864e5,DAY=864e5;
+const LE={f:84.75,m:77.93,a:81.27};
+const isLeap=y=>y%4==0&&(y%100!=0||y%400==0);
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+const dn=d=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY);
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function addM(b,k){const t=b.getMonth()+k,y=b.getFullYear()+Math.floor(t/12),m=((t%12)+12)%12;return new Date(y,m,Math.min(b.getDate(),dim(y,m)))}
+function bdate(p){const[y,m,d]=p.b.split('-').map(Number);const x=new Date(2000,m-1,d);x.setFullYear(y);return x}
+function bdt(p){const d=bdate(p);if(p.t){const[h,mi]=p.t.split(':').map(Number);d.setHours(h||0,mi||0)}return d}
+function age(b,now){let M=(now.getFullYear()-b.getFullYear())*12+now.getMonth()-b.getMonth();if(dn(addM(b,M))>dn(now))M--;if(M<0)M=0;return{M,y:Math.floor(M/12),m:M%12,d:dn(now)-dn(addM(b,M))}}
+const PH=h=>h<5?'深夜':h<7?'清晨':h<12?'上午':h<13?'中午':h<17?'下午':h<19?'傍晚':'晚上';
+const hm=(h,mi)=>PH(h)+' '+((h%12)||12)+':'+String(mi).padStart(2,'0');
+function clk(f){if(f>=1)return null;const t=Math.floor(f*1440),h=Math.floor(t/60),mi=t%60;return{h,mi,ph:PH(h),txt:hm(h,mi)}}
+function calc(p,now){const b=bdate(p),bt=bdt(p),L=LE[p.g]||LE.a,Lms=L*YEAR,el=Math.max(0,now-bt),f=el/Lms,a=age(b,now),D=dn(now)-dn(b);return{p,b,bt,L,Lms,el,f,a,D}}
+const BANDS=[[0,1,120,40,14,3],[1,3,105,28,12.5,8],[3,6,95,24,11,12],[6,13,85,20,10,15],[13,18,75,16,9,17],[18,1e3,72,16,7.5,17]];
+function body(ay){let hb=0,br=0,sl=0,bl=0;for(const[a0,a1,hr,bre,s,bk]of BANDS){const yrs=Math.max(0,Math.min(ay,a1)-a0);if(!yrs)continue;const days=yrs*365.2425,min=days*1440;hb+=min*hr;br+=min*bre;sl+=days*s;bl+=days*(24-s)*60*bk}return{hb,br,sl,bl}}
+function leaps(b,now){let n=0;for(let y=b.getFullYear();y<=now.getFullYear();y++){if(!isLeap(y))continue;const d=dn(new Date(y,1,29));if(d>=dn(b)&&d<=dn(now))n++}return n}
+function nextBday(c,now){const today=c.a.M>0&&c.a.m==0&&c.a.d==0;const k=c.a.y+1;return{today,age:k,date:addM(c.b,12*k)}}
+function targets(c){return[{lab:'平均壽命 '+c.L+' 歲',t:new Date(c.bt.getTime()+c.Lms)},{lab:'活到 90 歲',t:addM(c.b,1080)},{lab:'活到 100 歲',t:addM(c.b,1200)}]}
+function bdaysUntil(c,t){let n=0,k=c.a.y+1;while(dn(addM(c.b,12*k))<=dn(t)){n++;k++}return n}
+function miles(c,now){const out=[],D=c.D;
+ const k=Math.floor(D/1000)+1;out.push([addD(c.b,k*1000),'滿 '+(k*1000).toLocaleString('zh-TW')+' 天']);
+ const k2=Math.floor(D/10000)+1;if(k2*10000!==k*1000)out.push([addD(c.b,k2*10000),'滿 '+(k2*10000).toLocaleString('zh-TW')+' 天']);
+ const k3=Math.floor(c.el/1e12)+1;out.push([new Date(c.bt.getTime()+k3*1e12),'滿 '+k3*10+' 億秒']);
+ const nb=nextBday(c,now);out.push([nb.date,nb.age+' 歲生日']);
+ if(c.f<1){const h=Math.floor(c.f*24)+1;out.push([new Date(c.bt.getTime()+h/24*c.Lms),h==24?'人生時鐘走到午夜 12:00（平均壽命）':'人生時鐘走到 '+hm(h,0)])}
+ return out.filter(x=>dn(x[0])>dn(now)).sort((x,y)=>x[0]-y[0]).slice(0,5)}
+window.LC={YEAR,DAY,LE,isLeap,dn,addD,addM,bdate,bdt,age,clk,hm,calc,body,leaps,nextBday,targets,bdaysUntil,miles};
+}
+</script>
+<script>
+{
+const{YEAR,DAY,LE,dn,addM,bdate,age,clk,calc,body,leaps,nextBday,targets,bdaysUntil,miles}=window.LC;
+const LEN={f:'台灣女性',m:'台灣男性',a:'台灣整體'};
+const GN={f:'女',m:'男',a:''};
+const COL=['#f28b82','#f2c14e','#4fc3a1','#5fa8e8','#9b8cf0','#ef8fbf','#f0a35e','#7cc6d8','#b7c96a','#d99ad8','#8fb0f5','#e9b872'];
+const QUOTES=['今天也是一格，好好把它填滿就好。','慢一點沒關係，方向對就好。','記得抬頭看看天空，它每天都不一樣。','把時間留給讓你安心的人。','今天做的一件小事，十年後會變成習慣。','累了就休息，休息也是生活的一部分。','能好好吃一頓飯，就是不錯的一天。','別人的時鐘走得快或慢，跟你的無關。','今天說出口的謝謝，比明天的計畫更實在。','走過的路都算數，沒有白費的一格。','給自己留一點空白，故事才有地方寫。','今天比昨天多懂一點點，就夠了。','身體是陪你最久的那一位，對它好一點。','有些事現在不做，就只剩下想。','平凡的一天，也是一生裡獨一無二的一天。','想念一個人，就找個時間去見他。'];
+const SAY={'深夜':'夜還深，故事正在醞釀。','清晨':'天剛亮，正是醒來、出發的時候。','上午':'上午正好，精力最旺的時候。','中午':'日正當中，是光線最亮的一段。','下午':'下午的陽光穩穩的，適合把重要的事做好。','傍晚':'傍晚的光最溫柔，回頭看路也看得清楚。','晚上':'晚上的時間，留給在乎的人和事。'};
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>Math.floor(n).toLocaleString('zh-TW');
+const ds=d=>d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
+const yi=n=>n>=1e8?'約 '+(n/1e8).toFixed(2)+'<small>億</small>':n>=1e4?'約 '+(n/1e4).toFixed(1)+'<small>萬</small>':'約 '+N(n);
+const pct=f=>(f*100).toFixed(1)+'%';
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+function face(f){
+ const P=(deg,R)=>{const q=deg*Math.PI/180;return[(150+R*Math.sin(q)).toFixed(2),(150-R*Math.cos(q)).toFixed(2)]};
+ const C=2*Math.PI*140,fr=Math.min(f,1);
+ let s=`<circle cx="150" cy="150" r="140" fill="none" stroke="#1f3846" stroke-width="12"/><circle cx="150" cy="150" r="140" fill="none" stroke="#ff8a6b" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C*fr).toFixed(1)} ${C}" transform="rotate(-90 150 150)"/><circle cx="150" cy="150" r="126" fill="#172e3b"/>`;
+ for(let m=0;m<60;m++){if(m%5==0)continue;const[x,y]=P(m*6,114);s+=`<circle cx="${x}" cy="${y}" r="1.6" fill="#a7bcc3" fill-opacity=".45"/>`}
+ for(let h=1;h<=12;h++){const[x,y]=P(h*30,100);s+=`<text class="lbl" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central">${h}</text>`}
+ const k=f<1?(()=>{const t=Math.floor(f*1440);return{h:Math.floor(t/60),mi:t%60}})():{h:0,mi:0};
+ s+=`<text class="ap" x="150" y="198" text-anchor="middle">${f<1?(k.h<12?'上午':'下午'):'加場'}</text>`;
+ const ha=((k.h%12)+k.mi/60)*30,ma=k.mi*6,[hx,hy]=P(ha,62),[mx,my]=P(ma,92),[tx,ty]=P(ha+180,14),[ux,uy]=P(ma+180,18);
+ s+=`<line x1="${tx}" y1="${ty}" x2="${hx}" y2="${hy}" stroke="#eef5f6" stroke-width="8" stroke-linecap="round"/><line x1="${ux}" y1="${uy}" x2="${mx}" y2="${my}" stroke="#ff8a6b" stroke-width="4.5" stroke-linecap="round"/><circle cx="150" cy="150" r="8" fill="#ff8a6b"/><circle cx="150" cy="150" r="3" fill="#172e3b"/>`;
+ $('face').innerHTML=s;
+}
+function render(){
+ const now=new Date(),c=calc(P,now),name=P.n?esc(P.n):'你',k=clk(c.f);
+ const doy=Math.floor((dn(now)-dn(new Date(now.getFullYear(),0,1))));
+ $('quote').innerHTML=`今日一句 · ${ds(now)}　<b>${QUOTES[(now.getFullYear()*7+doy)%QUOTES.length]}</b>`;
+ face(c.f);
+ $('who').innerHTML=`${name}的人生時鐘現在是`;
+ const over=c.el/YEAR-c.L;
+ if(k){$('time').innerHTML=`<small>${k.ph}</small>${(k.h%12)||12}:${String(k.mi).padStart(2,'0')}`;
+  $('say').textContent=`把${LEN[c.p.g]}平均壽命 ${c.L} 歲換算成一天 24 小時，已經走過 ${pct(c.f)}。${SAY[k.ph]}`}
+ else{const oy=Math.floor(over),om=Math.floor((over-oy)*12);$('time').innerHTML=`<small>加場</small>+${oy}年${om?om+'月':''}`;
+  $('say').textContent=`已經走過${LEN[c.p.g]}平均壽命 ${c.L} 歲，多出 ${oy} 年 ${om} 個月。之後的每一天，都是加場。`}
+ $('barI').style.width=(100-Math.min(c.f,1)*100)+'%';
+ $('barl').innerHTML=`<span>${ds(c.b)} 出生</span><span>已走 <b>${(Math.min(c.f,9.99)*100).toFixed(2)}%</b></span><span>平均壽命 ${c.L} 歲</span>`;
+
+ // accumulated
+ const nb=nextBday(c,now),lp=leaps(c.b,now),cross=now.getFullYear()-c.b.getFullYear();
+ const ageTxt=c.a.y?`${c.a.y}<small>歲</small>${c.a.m}<small>個月</small>${c.a.d}<small>天</small>`:`${c.a.m}<small>個月</small>${c.a.d}<small>天</small>`;
+ const bdSub=nb.today?'今天就是生日，生日快樂':`下一個 ${ds(nb.date)}，還有 ${N(dn(nb.date)-dn(now))} 天`;
+ const leapNote=c.b.getMonth()==1&&c.b.getDate()==29?'；2/29 出生，平年以 2/28 算滿歲（民法第 121 條）':'';
+ $('acc').innerHTML=[
+  ['年齡',ageTxt,'依日曆計算，到今天'],
+  ['總天數',`${N(c.D)}<small>天</small>`,`第 ${N(c.D+1)} 天進行中`],
+  ['總小時',`${N(c.el/36e5)}<small>小時</small>`,c.p.t?'從出生時刻算起':'沒填出生時間，從出生日 0 點算'],
+  ['總分鐘',`${N(c.el/6e4)}<small>分鐘</small>`,''],
+  ['過過的生日',`${c.a.y}<small>次</small>`,bdSub+leapNote],
+  ['跨過的年',`${cross}<small>次跨年</small>`,`經歷 ${lp} 個閏日（2/29）`]
+ ].map(([h,b,s])=>`<div class="card"><h3>${h}</h3><p class="big num">${b}</p>${s?`<p class="sub">${s}</p>`:''}</div>`).join('');
+
+ // body
+ const bd=body(c.el/YEAR);
+ $('body').innerHTML=[
+  ['心跳次數',yi(bd.hb)+'<small>次</small>'],['呼吸次數',yi(bd.br)+'<small>次</small>'],
+  ['睡掉的時間',`約 ${(bd.sl/24/365.2425).toFixed(1)}<small>年</small>`,`約 ${N(bd.sl)} 小時`],['眨眼次數',yi(bd.bl)+'<small>次</small>']
+ ].map(([h,b,s])=>`<div class="card"><h3>${h}</h3><p class="big num">${b}</p>${s?`<p class="sub">${s}</p>`:''}</div>`).join('');
+
+ // compare
+ const T=targets(c),t0=T[0].t,rem=dn(t0)-dn(now);
+ $('lead').innerHTML=rem>0?`${LEN[c.p.g]}平均壽命 <b>${c.L} 歲</b>。照這個刻度，${name}還有約 <b>${N(rem)} 天</b>、約 <b>${N(rem/7)} 個週末</b>、<b>${bdaysUntil(c,t0)} 個生日</b>。`
+  :`${name}已經走過${LEN[c.p.g]}平均壽命 ${c.L} 歲，多出 <b>${N(-rem)} 天</b>。`;
+ $('cmp').innerHTML=T.map(x=>{const tot=x.t-c.bt,f=Math.min(c.el/tot,1),r=dn(x.t)-dn(now);
+  return`<div class="row"><div class="rh"><span>${x.lab}</span><span>${r>0?`走了 ${pct(c.el/tot)} · 還剩 ${N(r)} 天`:r==0?'就是今天':`已超過 ${N(-r)} 天`}</span></div><div class="track"><i style="width:${(f*100).toFixed(2)}%"></i></div></div>`}).join('');
+
+ // alt views
+ if(k){const mo=Math.floor(c.f*12)+1,se=['春','夏','秋','冬'][Math.floor((mo-1)/3)],day=Math.floor(c.f*365)+1;
+  $('alt').innerHTML=[
+   ['縮成一年',`${se}天 · 第 ${mo} 個月`,`把 ${c.L} 歲縮成一年（一到三月算春天），今天是這一年的第 ${day} 天`],
+   ['縮成一本書',`第 ${Math.max(1,Math.ceil(c.f*480))} / 480 頁`,`一年一章，第 ${c.a.y+1} 章進行中，全書約 ${Math.ceil(c.L)} 章`],
+   ['縮成一場電影',`播到第 ${Math.max(1,Math.ceil(c.f*120))} 分鐘`,'全片 120 分鐘']
+  ].map(([h,b,s])=>`<div class="card"><h3>${h}</h3><p class="big">${b}</p><p class="sub">${s}</p></div>`).join('')}
+ else $('alt').innerHTML=`<div class="card"><h3>縮成一年、一本書、一場電影</h3><p class="big">全都播完了，現在是彩蛋</p><p class="sub">平均的那一份已經走完，接下來的都是加映。</p></div>`;
+
+ // life grid
+ const TM=Math.round(c.L*12),cells=Math.max(TM,c.a.M+1);let g='';
+ for(let d=0;d*120<cells;d++){let s='';for(let j=d*120;j<Math.min(cells,(d+1)*120);j++){const lived=j<c.a.M,cls=(j==c.a.M?'now':'')+(j>=TM?' x':'');s+=`<span class="${cls}"${lived?` style="background:${COL[d%COL.length]}"`:''}></span>`}
+  g+=`<div class="dec"><h4 style="color:${COL[d%COL.length]}">${d*10}–${d*10+9} 歲</h4><div class="cells">${s}</div></div>`}
+ $('life').innerHTML=g;
+ $('glead').textContent=`以平均壽命 ${c.L} 歲為總長，共 ${N(TM)} 格，一列兩年。有顏色的是走過的月份，閃爍的是現在這一格，留白的是還沒寫的故事。`+(cells>TM?'虛線框是超過平均壽命的加場月份。':'');
+ $('gkey').innerHTML=`<span><i style="background:${COL[0]}"></i>走過的月份</span><span><i style="background:var(--acc)"></i>現在</span><span><i style="background:var(--soft)"></i>還沒走到</span>`;
+
+ // milestones
+ $('ms').innerHTML=miles(c,now).map(([d,l])=>`<div class="m"><b>${l}</b><span class="left">${N(dn(d)-dn(now))} 天後</span><span class="d">${ds(d)}</span></div>`).join('');
+
+ tick();
+}
+function tick(){if(P)$('secs').textContent=N(calc(P,new Date()).el/1000)}
+let P=null;
+{const d=new Date(),doy=dn(d)-dn(new Date(d.getFullYear(),0,1));$('quote').innerHTML=`今日一句 · ${ds(d)}　<b>${QUOTES[(d.getFullYear()*7+doy)%QUOTES.length]}</b>`}
+$('pDate').max=todayStr();
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();$('err').textContent='';
+ const b=$('pDate').value,t=$('pTime').value,n=$('pName').value.trim(),g=$('pSex').value;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(b)){$('err').textContent='請選擇生日。';return}
+ if(+b.slice(0,4)<1900){$('err').textContent='生日請填 1900 年以後。';return}
+ const p={n,b,t,g};if(window.LC.bdt(p)>new Date()){$('err').textContent='生日不能在未來。';return}
+ P=p;$('stage').hidden=false;$('res').hidden=false;$('go').textContent='重新計算';render();
+ try{$('stage').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}catch(x){}
+});
+setInterval(tick,1000);
+let lastMin=new Date().getMinutes();
+setInterval(()=>{const m=new Date().getMinutes();if(m!==lastMin){lastMin=m;if(P)render()}},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&P)render()});
+}
+</script>
+</body>
+</html>
