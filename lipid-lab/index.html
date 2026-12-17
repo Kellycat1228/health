@@ -75,7 +75,7 @@ function show(html){cancelAnimationFrame(frame);main.innerHTML=html;main.focus({
 function next(label,fn){return '<button class="cta" onclick="'+fn+'">'+label+'</button>'}
 function home(){
 tips=[];scene=0
-show('<section class="hero"><div><span class="tag">✦　看圖懂血脂・約 3 分鐘</span><h1>明明吃得很清淡，<br>為什麼血脂還是<em>紅字</em>？</h1><p>跟著小美的健檢報告，<br>看看肝臟怎麼影響健檢上的數字。</p>'+next('先認識血脂','learn()')+'</div>'+art+'</section><nav>'+['認識血脂','人體總覽','從血液看紅字','小美的故事','解讀健檢單'].map((t,i)=>'<div><i>0'+(i+1)+'</i>'+t+'</div>').join('')+'</nav>')
+show('<section class="hero"><div><span class="tag">✦　看圖懂血脂・約 5 分鐘</span><h1>明明吃得很清淡，<br>為什麼血脂還是<em>紅字</em>？</h1><p>跟著小美的健檢報告，<br>看看肝臟怎麼影響健檢上的數字。</p>'+next('先認識血脂','learn()')+'</div>'+art+'</section><nav>'+['認識血脂','人體總覽','從血液看紅字','小美的故事','解讀健檢單'].map((t,i)=>'<div><i>0'+(i+1)+'</i>'+t+'</div>').join('')+'</nav>')
 }
 function page(n,title,body){show('<article><div class="bar"><div style="width:'+n*20+'%"></div></div><span class="tag">'+title+'</span>'+body+'</article>')}
 function quiz(){
