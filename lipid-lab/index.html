@@ -47,11 +47,34 @@ mark{color:#153f35;font-weight:800;background:linear-gradient(transparent 54%,#f
 @media(min-width:900px){.simple{max-width:920px;display:grid;grid-template-columns:45% 1fr;column-gap:30px;grid-template-rows:auto auto auto auto auto auto auto auto;align-items:start}.simple .bar,.simple h1,.simple .tag{grid-column:1/-1}.simple .tag{justify-self:start}.simple .anatomy{grid-column:1;grid-row:4/6;align-self:center}.simple .source{grid-column:1;grid-row:6/8}.simple .take,.simple .example,.simple details{grid-column:2}.simple .cta{grid-column:2;grid-row:7;justify-self:start}.simple>button:last-child{grid-column:1;grid-row:8;justify-self:start}.film4 .stage{max-width:490px;margin:auto}}
 @media(max-width:620px){.simple,.film4{padding:16px 13px}.film4 h1,.simple h1{font-size:clamp(20px,5.7vw,26px);margin:12px 0}.key{font-size:14px;flex-wrap:wrap;gap:4px}.key small{font-size:12px}.key span{width:13px;height:13px}.film4 .bar{margin-bottom:9px}.film4 .tag{font-size:14px}
 #explain{padding:12px;min-height:150px}#explain h2{font-size:18px}#explain p,.simple p{font-size:16px}.back .cta{font-size:15px;padding:11px 13px}.simple .take{padding:12px}.simple .source{font-size:13px}.back{flex-wrap:wrap;gap:2px}}
+.unit5,.visit5,.link5{padding:14px 17px;border-radius:15px;background:#f7f2e4;margin:12px 0}
+#error{color:#9a3024;font-weight:bold}
+.results5{padding:26px 34px}.resultHead{display:flex;align-items:center;justify-content:space-between;gap:4px}.resultHead>div{flex:none;width:19%;max-width:106px}.resultHead h1{margin:13px 0;line-height:1.35;text-wrap:balance}
+.read5{border:1.5px solid #579985;background:#e5f4ea;border-radius:19px;padding:17px 21px;margin:8px 0 12px;animation:arrive5 .35s ease-out}
+@keyframes arrive5{from{opacity:.65;transform:translateY(5px)}}
+.watch5{background:#fff1cd;border-color:#d0a24b}.urgent5{background:#ffebe1;border-color:#ce6b45}
+.headline5,.pick5{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.headline5 b{font-size:19px}.badge5{font-size:14px;font-weight:bold;background:#225c4c;color:white;border-radius:30px;padding:4px 13px}
+.watch5 .badge5{background:#845512}.urgent5 .badge5{background:#a33922}
+.value5{font:800 48px/1.2 system-ui,sans-serif;letter-spacing:-.04em;margin:5px 0;overflow-wrap:anywhere}
+.value5 small{font-weight:500;letter-spacing:.01em}
+.read5 p,.visit5 p,.steps5 p{margin:6px 0;line-height:1.6}
+.rest5 .read5{background:#fffef9;border-color:#c6d7ce;padding:13px 16px}
+.rest5 .value5{font-size:28px;display:inline-block}.rest5 p{font-size:16px;margin:0}.results5 h2{font-size:21px}.link5{background:#f5f1e5;font-size:16px}
+.visit5{background:#dfefe6;margin-bottom:0}.visit5 p{font-size:19px}.edit5{font-size:15px;text-decoration:underline}
+.steps5{border-top:2px dashed #c5d3c8;margin-top:14px;padding:10px 0}.steps5 p{font-size:16px}
+.pick5{padding:14px;width:100%;margin:12px 0;background:white;border:1.5px solid #55937f;border-radius:13px;text-align:left;flex-wrap:nowrap}
+.pick5[aria-pressed=true]{background:#e4f5dc;border-color:#145843}
+#planImage{display:block;width:min(100%,420px);margin:12px auto;border-radius:14px}
+#download5,.clear5{display:block;text-align:center;border:1px solid #205e4c;border-radius:32px;color:#184639;padding:11px;width:100%;margin:15px 0 4px;font-weight:bold}
+#download5{background:#155443;color:white;text-decoration:none;margin:12px 0}
+@media(max-width:620px){.results5{padding:17px 14px}.results5 .bar{margin-bottom:16px}.resultHead h1{font-size:23px}.headline5 b{font-size:17px}.read5{padding:14px}.badge5{font-size:13px;padding:3px 9px}.results5,.pick5{font-size:16px}.value5{font-size:40px}.visit5 p{font-size:17px}.rest5 .read5{padding:12px}.results5 h2{font-size:19px}}
+.jump5{display:flex;justify-content:space-between;gap:6px}.steps5{margin-top:0;padding:2px 0 12px}.peek5{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.peek5 a{font-size:14px;padding:4px 10px;background:#eff5ee;border-radius:9px}.rest5 summary{font-size:15px;padding:4px 0}
 </style>
 <header><span><svg width="34" height="38" viewBox="0 0 36 40" aria-hidden="true"><path d="M10 3H26M13 3V16L3 30Q0 37 8 37H28Q36 37 33 30L23 16V3" fill="#fff" stroke="#173f37" stroke-width="3" stroke-linecap="round"/><path d="M10 23Q16 20 26 23L32 33Q32 36 27 36H8Q3 36 5 32" fill="#69c29b"/><circle cx="16" cy="28" r="2" fill="white"/></svg>血脂真相研究所</span><div><button class="small" onclick="glossary.showModal()">血脂小抄</button><button class="small" id="top" onclick="info.showModal()">活動說明</button></div></header><dialog id="glossary"><form method="dialog"><button class="close" aria-label="關閉">×</button></form><h2>血脂小抄</h2><div id="words"></div></dialog>
 <main tabindex="-1" style="outline:none"><noscript>請開啟 JavaScript 以參加活動。</noscript></main>
 <footer>成人健康衛教・不能取代醫療診斷<button class="small" onclick="info.showModal()">資料來源與隱私說明 ↗</button></footer>
-<dialog id="info"><b>活動說明</b><p>看完人體圖與動畫後，只有一道情境題，不計分。動畫可暫停、拖曳進度或重播。健檢數值可跳過。若有紅字、正在服藥或有慢性病，請帶報告向醫師確認目標，勿自行停藥。</p><p>本頁不傳送或儲存作答與健檢資料，也沒有追蹤程式。主機仍可能記錄一般連線資訊。共用裝置使用完請關閉分頁。</p><b>延伸閱讀（英文，需連網）</b><p><a href="https://www.health.harvard.edu/heart-health/how-its-made-cholesterol-production-in-your-body" target="_blank" rel="noreferrer">哈佛健康出版・膽固醇的來源與比例</a><br><a href="https://themedicalbiochemistrypage.org/cholesterol-synthesis-metabolism-and-regulation/" target="_blank" rel="noreferrer">醫學生化學・膽固醇合成與調節</a><br><a href="https://medlineplus.gov/genetics/condition/familial-hypercholesterolemia/" target="_blank" rel="noreferrer">MedlinePlus・遺傳與膽固醇清除</a><br><a href="https://www.nhs.uk/medicines/statins/" target="_blank" rel="noreferrer">英國國民保健署・史他汀類藥物</a><br><a href="https://www.heart.org/en/health-topics/cholesterol/about-cholesterol" target="_blank" rel="noreferrer">美國心臟協會・認識膽固醇</a><br><a href="https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html" target="_blank" rel="noreferrer">MedlinePlus・膽固醇數值</a><br><a href="https://www.nhlbi.nih.gov/health/high-blood-triglycerides" target="_blank" rel="noreferrer">美國 NHLBI・高三酸甘油脂</a></p><form method="dialog"><button class="cta">知道了</button></form></dialog>
+<dialog id="info"><b>活動說明</b><p>看完人體圖與動畫後，只有一道情境題，不計分。動畫可暫停、拖曳進度或重播。健檢數值可跳過。若有紅字、正在服藥或有慢性病，請帶報告向醫師確認目標，勿自行停藥。</p><p>本頁不傳送或儲存作答與健檢資料，也沒有追蹤程式。主機仍可能記錄一般連線資訊。可選擇儲存不含檢驗數值的行動卡，圖片會留在你選的裝置。共用裝置請勿存圖，使用完請清除結果並關閉分頁。</p><b>延伸閱讀（英文，需連網）</b><p><a href="https://www.health.harvard.edu/heart-health/how-its-made-cholesterol-production-in-your-body" target="_blank" rel="noreferrer">哈佛健康出版・膽固醇的來源與比例</a><br><a href="https://themedicalbiochemistrypage.org/cholesterol-synthesis-metabolism-and-regulation/" target="_blank" rel="noreferrer">醫學生化學・膽固醇合成與調節</a><br><a href="https://medlineplus.gov/genetics/condition/familial-hypercholesterolemia/" target="_blank" rel="noreferrer">MedlinePlus・遺傳與膽固醇清除</a><br><a href="https://www.nhs.uk/medicines/statins/" target="_blank" rel="noreferrer">英國國民保健署・史他汀類藥物</a><br><a href="https://www.heart.org/en/health-topics/cholesterol/about-cholesterol" target="_blank" rel="noreferrer">美國心臟協會・認識膽固醇</a><br><a href="https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html" target="_blank" rel="noreferrer">MedlinePlus・膽固醇數值</a><br><a href="https://www.nhlbi.nih.gov/health/high-blood-triglycerides" target="_blank" rel="noreferrer">美國 NHLBI・高三酸甘油脂</a></p><form method="dialog"><button class="cta">知道了</button></form></dialog>
 <template id="mascot">
 <svg class="art" viewBox="0 0 460 400" role="img" aria-label="戴著偵探帽的小肝拿放大鏡找線索">
 <circle cx="237" cy="202" r="178" fill="#fff6d6"/><ellipse cx="230" cy="357" rx="141" ry="14" fill="#b5d9bc"/>
@@ -70,11 +93,11 @@ mark{color:#153f35;font-weight:800;background:linear-gradient(transparent 54%,#f
 <path d="M392 83l13-26m7 43 28-10" stroke-width="7"/></g></g></svg></template>
 <script>
 const main=document.querySelector('main'),art=document.querySelector('#mascot').innerHTML
-let tips=[],scene=0
+let scene=0
 function show(html){cancelAnimationFrame(frame);main.innerHTML=html;main.focus({preventScroll:true});scrollTo(0,0)}
 function next(label,fn){return '<button class="cta" onclick="'+fn+'">'+label+'</button>'}
 function home(){
-tips=[];scene=0
+draft=null;card=null;scene=0
 show('<section class="hero"><div><span class="tag">✦　看圖懂血脂・約 5 分鐘</span><h1>明明吃得很清淡，<br>為什麼血脂還是<em>紅字</em>？</h1><p>跟著小美的健檢報告，<br>看看肝臟怎麼影響健檢上的數字。</p>'+next('先認識血脂','learn()')+'</div>'+art+'</section><nav>'+['認識血脂','人體總覽','從血液看紅字','小美的故事','解讀健檢單'].map((t,i)=>'<div><i>0'+(i+1)+'</i>'+t+'</div>').join('')+'</nav>')
 }
 function page(n,title,body){show('<article><div class="bar"><div style="width:'+n*20+'%"></div></div><span class="tag">'+title+'</span>'+body+'</article>')}
@@ -282,27 +305,134 @@ const people=[
 function examples(){
  return '<details><summary>再看三個健檢案例（選讀）</summary><small>虛構案例，空腹數值單位為 mg/dL</small>'+people.map(p=>'<div class="note"><b>'+p[0]+'　'+p[1]+'</b><br>壞膽固醇 '+p[2]+'，三酸甘油脂 '+p[3]+'<p>'+p[4]+'</p></div>').join('')+'</details>'
 }
+let draft=null,card=null
+const labels=['壞膽固醇','三酸甘油脂','總膽固醇','好膽固醇']
 function report(){
-page(4.4,'05　解讀健檢單','<h1>在報告上找找這四個數字</h1><p>限成人，單位需為 mg/dL。可只填一項，也可全部跳過。資料只在本頁運算。</p><form autocomplete="off" onsubmit="interpret(event)"><div class="grid">'+[terms[0],terms[2],terms[3],terms[1]].map(t=>t[0]+"<br><small>"+t[1]+"</small>").map((t,i)=>'<label><b>'+t+'</b><br><small>'+['控制目標因人而異','受糖分、酒精和進食時間影響','血液裡各類膽固醇的總量','數值高也無法抵銷壞膽固醇過高的風險'][i]+'</small><input type="text" inputmode="decimal" placeholder="選填" maxlength="8"></label>').join('')+'</div><label><input type="checkbox" id="fast"> 這份報告是空腹抽血</label><label><input type="checkbox" id="risk"> 我曾心肌梗塞、缺血性中風或做過冠狀動脈支架手術</label><small>以下提示只涵蓋部分常見情況，無法判定你是否已達標。</small><div role="alert" id="error"></div><button class="cta">查看我的提示 →</button><button type="button" onclick="tips=[];finish()">沒有報告，直接看重點</button></form>')
+ page(4.4,'05　換我看健檢單',`<h1>我的血脂，先看哪一項？</h1>
+ <p>照著報告填一項就能看解讀。最後可以做一張<b>不含數值的行動卡</b>。</p>
+ <div class="unit5">限成人使用　·　單位 <b>mg/dL</b><br><small>請先看報告單位。若是 mmol/L，請勿直接填入。只在這一頁計算，不上傳。</small></div>
+ <form autocomplete="off" onsubmit="interpret(event)">
+ <div class="grid">${[0,2,3,1].map((k,i)=>`<label class="field5"><b>${labels[i]}</b> <small>${['LDL-C','TG','TC','HDL-C'][i]}</small><br><small>${i===0||i===3?terms[k][0]:i===1?'也叫三酸甘油酯':'各類膽固醇的合計'}</small><input type="text" inputmode="decimal" placeholder="選填" maxlength="9" aria-describedby="error"></label>`).join('')}</div>
+ <label><input type="checkbox" id="fast"> 這次是空腹抽血（不確定可留白）</label>
+ <label><input type="checkbox" id="risk"> 我曾發生心肌梗塞、缺血性中風，或做過冠狀動脈支架手術</label>
+ <small>這裡提供衛教參考。個人控制目標還要考慮其他病史和用藥，請和醫師確認。</small>
+ <div role="alert" id="error"></div>
+ <button class="cta">看我的血脂解讀</button><button type="button" onclick="draft=null;summary5()">沒有報告，先選一個行動</button></form>`)
+ if(draft){
+  document.querySelectorAll('.field5 input').forEach((e,i)=>e.value=draft.values[i]||'')
+  el('risk').checked=draft.risk;el('fast').checked=draft.fast
+ }
 }
 function interpret(e){
-e.preventDefault()
-const fields=[...document.querySelectorAll('input[type=text]')]
-for(let f of fields){let v=f.value.trim();if(v&&(!/^[0-9]+([.][0-9]+)?$/.test(v)||+v<=0)){document.querySelector('#error').innerText='請填大於零的數字，或留白。';f.focus();return}}
-let [l,t,c,h]=fields.map(f=>Number(f.value)),r=document.querySelector('#risk').checked
-tips=[]
-if(t>=500)tips.push('三酸甘油脂達 500 mg/dL 以上，胰臟炎風險增加。請儘快就醫，若出現劇烈上腹痛或持續嘔吐，請立即急診。')
-if(l>=190)tips.push('壞膽固醇達 190 mg/dL 以上，請儘快看診評估原因、家族史及治療方式，別只等下次健檢。')
-if(r)tips.push('有心血管病史，即使沒紅字，也請和原照護團隊確認壞膽固醇目標與用藥。')
-if(l&&l<190)tips.push('壞膽固醇的目標需考量病史、血壓、血糖、腎功能與吸菸狀況。請問醫師「我的目標是多少？目前還差多少？」')
-if(t&&t<500)tips.push(document.querySelector('#fast').checked?(t>=150?'空腹三酸甘油脂達 150 以上，建議減少含糖飲料與酒精，並和醫師討論追蹤。':'空腹三酸甘油脂低於 150，仍需一起看壞膽固醇和其他風險。'):'若未空腹或不確定，請向醫師確認三酸甘油脂是否需空腹複檢，尤其是報告有紅字時。')
-if(c)tips.push(c>=200?'總膽固醇達 200 以上，請對照壞膽固醇、好膽固醇並與醫師討論。':'即使總膽固醇低於 200，也要個別確認壞膽固醇目標。')
-if(h)tips.push(h<40?'好膽固醇低於 40，建議和醫師討論整體風險，從規律運動、避免吸菸開始。':'好膽固醇請對照報告的性別參考值（女性通常建議 50 以上），不宜單看它判斷風險。')
-if(!tips.length){document.querySelector('#error').innerText='請填至少一項數值、勾選病史，或直接略過。';return}
-finish()
+ e.preventDefault()
+ const fields=[...document.querySelectorAll('.field5 input')],values=[]
+ function problem(i,msg){fields[i].focus();el('error').textContent=msg;el('error').scrollIntoView({block:'nearest'})}
+ for(const [i,f] of fields.entries()){
+  let v=f.value.trim().normalize('NFKC')
+  if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(v))v=v.replace(/,/g,'')
+  if(v&&(!/^\d+(\.\d+)?$/.test(v)||+v<=0))return problem(i,labels[i]+'請只填大於零的數字，或留白。')
+  values.push(+v)
+ }
+ if(!values.some(Boolean))return problem(0,'請填至少一項血脂數字，或點「沒有報告」。')
+ const [l,t,c,h]=values
+ if(c&&(c<l||c<h))return problem(2,'總膽固醇比單項膽固醇低，請先核對欄位和單位。不確定的欄位可留白。')
+ draft={values,fast:el('fast').checked,risk:el('risk').checked}
+ summary5()
 }
-function finish(){
-page(5,'帶走一個觀念','<div class="mini">'+art+'</div><h1>吃得清淡，也要看身體清除得快不快。</h1><p>壞膽固醇偏高，不一定是你不夠努力。繼續調整飲食，也別錯過追蹤。</p><h2>我的健檢提醒</h2><small>血脂數值單位為 mg/dL</small>'+(tips.length?'<div class="note">'+tips.map(t=>'<p>• '+t+'</p>').join('')+'</div>':'<p>先找出最近一次的壞膽固醇。即使飲食清淡，遺傳和肝臟清除壞膽固醇的能力也會影響數值。</p>')+'<small>如有紅字或疑慮，請帶報告就醫。勿自行調藥。</small><br><button onclick="report()">重新填寫健檢單 ↗</button>'+examples()+'<h2>這週，我想試試…</h2>'+['找出健檢報告，圈出壞膽固醇和三酸甘油脂','問家人是否曾年輕就發生心肌梗塞','預約門診，確認控制目標與複檢時間','把下午的含糖飲料換成無糖茶'].map(t=>'<label><input type="checkbox" onchange="plan.innerText=document.querySelectorAll(\'article input:checked\').length?\'選好了！記得把行動寫進自己的行事曆。\':\'\'"> '+t+'</label>').join('')+'<p id="plan" role="status"></p>'+next('清除結果，回首頁','home()'))
+function assess({values,fast,risk}){
+ const [l,t,c,h]=values
+ let items=[]
+ const add=(id,rank,state,note,q,habit)=>items.push({id,rank,state,note,q,habit})
+ const booking='今天聯絡門診，安排儘快評估'
+ const ask='預約門診，帶上這次和上次的報告'
+ const check='找出上次報告，對照兩次的數字'
+ const diet='下次吃便當，把一份肥肉換成豆腐或魚'
+ const drink='這週把午餐的含糖飲料換成無糖茶'
+ if(l){
+  let state,note,rank
+  if(l>=190){rank=9;state='儘快就醫';note='已達 190，建議儘快評估原因，包括遺傳和其他疾病。別等明年健檢。'}
+  else if(l>=160){rank=7;state='建議看診';note='這次已達 160 以上。長期偏高容易在動脈壁形成斑塊。建議安排門診，尤其是家人年輕時就曾心肌梗塞。'}
+  else if(l>=100){rank=4;state='確認目標';note='一般成人常以低於 100 作參考。你的目標還要看血壓、血糖、腎功能和病史。'}
+  else{rank=1;state='低於 100';note='低於一般成人常用的參考值。若有心血管疾病，醫師可能建議更低的目標。'}
+  if(risk){rank=Math.max(rank,8);if(l<160){state='與醫師確認';note='你有心血管病史，即使沒有紅字，也要請原照護團隊確認更嚴格的控制目標。'}}
+  add(0,rank,state,note,l>=190?'我需要評估家族性高膽固醇或其他原因嗎？我的控制目標是多少？':'我的壞膽固醇要控制在多少？下次什麼時候複檢？',diet)
+ }
+ if(t){
+  let rank,state,note
+  if(t>=500){rank=10;state='儘快就醫';note='已達 500，胰臟炎風險增加，請儘快就醫。若有劇烈上腹痛或持續嘔吐，請立即到急診。'}
+  else if(!fast){rank=t>=200?6: t>=150?3:1;state=t>=200?'建議追蹤':'確認空腹狀態';note=(t>=200?'這次數值值得追蹤。':'')+'進食會影響結果。未確認空腹，請先對照報告，詢問是否需要空腹複檢。'}
+  else if(t>=150){rank=t>=200?6:5;state='空腹偏高';note='空腹一般以低於 150 作參考。先留意含糖飲料和酒精，與醫師討論複檢及血糖狀況。'}
+  else{rank=1;state='空腹低於 150';note='在常用空腹參考範圍內。維持少糖、規律活動，也別忘了看壞膽固醇。'}
+  add(1,rank,state,note,t>=500?'需要立即做哪些檢查或治療？':'我需要空腹複檢三酸甘油脂嗎？要一起檢查血糖嗎？',drink)
+ }
+ if(c)add(2,c>=200?3:1,c>=200?'再看細項':'低於 200',c>=200?'已達 200。總數包含好、壞膽固醇，請分開看，別單靠總數判定風險。':'低於一般成人常用的 200 參考值。仍要另外看壞膽固醇和三酸甘油脂。','總膽固醇裡，哪一項最需要我注意？',check)
+ if(h)add(3,h<40?4:h<50?2:1,h<40?'偏低':h<50?'核對參考值':'達 50 以上',h<40?'低於 40，建議和醫師一起看整體心血管風險。':h<50?'成人男性一般以至少 40、女性至少 50 作參考。請對照自己的報告。':'好膽固醇即使較高，也無法抵銷壞膽固醇過高的風險。','我的好膽固醇和其他數值合起來，應該注意什麼？','依體力安排一次飯後散步')
+ items.sort((a,b)=>b.rank-a.rank)
+ const top=items[0],urgent=top.rank>=9,review=top.rank>=5||risk
+ const title=urgent?'請儘快帶報告就醫':risk?'先確認個人控制目標':top.rank>1?'先看'+labels[top.id]:items.length===1?'這次的'+labels[top.id]:'先把這次和上次比一比'
+ const question=risk&&!urgent?'依我的病史，壞膽固醇要控制在多少？什麼時候回診？':top.q
+ const actions=urgent?[booking]:[...new Set([review?ask:top.habit,review?top.habit:check,ask])].slice(0,2)
+ return {items,title,question,actions,urgent,review}
 }
+function summary5(){
+ let info=draft?assess(draft):{items:[],title:'下次拿到報告，先找這兩項',question:'我的壞膽固醇和三酸甘油脂各是多少？多久追蹤一次？',actions:['找出健檢單，圈出壞膽固醇和三酸甘油脂','向健檢單位詢問如何取得報告']}
+ const {items,title,question,actions,urgent}=info
+ const top=items[0]
+ const view=(item,compact=false)=>`<section class="read5 ${item.rank>=9?'urgent5':item.rank>=3?'watch5':'base5'}">
+ <div class="headline5"><b>${labels[item.id]}</b><span class="badge5">${item.state}</span></div>
+ <div class="value5">${draft.values[item.id]} <small>mg/dL</small></div>
+ ${compact?'<details><summary>怎麼看這一項？</summary><p>'+item.note+'</p></details>':'<p>'+item.note+'</p>'}</section>`
+ const key=items.filter((x,i)=>!i||x.rank>=9)
+ const rest=items.slice(key.length)
+ page(5,'我的血脂解讀',`<div class="resultHead"><h1>${title}</h1><div>${art}</div></div>
+ ${top?key.map(x=>view(x)).join(''):'<p>先找<b>壞膽固醇</b>和<b>三酸甘油脂</b>。沒有輸入數字，這次只提供看報告的方法。</p>'}
+ ${draft?.risk&&(top.id!==0||top.rank>=9)?'<p class="unit5">你勾選了心血管病史。請和照護團隊確認壞膽固醇目標，即使沒有紅字也要追蹤。</p>':''}
+ ${rest.length?'<div class="peek5">'+rest.map(x=>'<a href="#more5" onclick="event.preventDefault();document.querySelector(&quot;#more5&quot;).scrollIntoView()">'+labels[x.id]+' <b>'+draft.values[x.id]+'</b></a>').join('')+'</div>':''}<small>一般參考值不等於個人目標。有紅字或疑慮請就醫，勿自行調藥。</small><div class="jump5"><button class="edit5" onclick="report()">← ${draft?'修改數值':'填寫健檢單'}</button><button class="edit5" onclick="el('steps5').scrollIntoView({block:'start'})">選擇行動 ↓</button></div>
+ <section class="steps5" id="steps5"><h2>${urgent?'今天就做這件事':'選一件這週做得到的事'}</h2><p>點選後會產生一張可以存到手機的提醒卡，不含檢驗數值。</p>
+ ${actions.map((a,i)=>`<button class="pick5" aria-pressed="false" onclick="choose5(${i})"><span>${a}</span><b aria-hidden="true">＋</b></button>`).join('')}
+ <div class="visit5"><b>看診時，可以這樣問</b><p>「${question}」</p></div><div id="keepsake" aria-live="polite"></div></section>
+ ${rest.length?'<h2 id="more5">我的其他數值</h2><div class="rest5">'+rest.map(x=>view(x,true)).join('')+'</div>':''}
+ ${draft&&draft.values[0]>=100?'<p class="link5"><b>還記得小美的黃點嗎？</b>壞膽固醇留在血中，可能和飲食、製造量或清除速度有關。單看這次數字，找不出是哪一個原因。</p>':''}
+
+
+
+ ${examples()}
+ <button class="clear5" onclick="home()">清除這次資料，回到首頁</button>`)
+ main.querySelector('article').classList.add('results5')
+ card={actions,question}
+}
+function choose5(i){
+ const {question,actions}=card
+ document.querySelectorAll('.pick5').forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);b.lastElementChild.textContent=j===i?'✓':'＋'})
+ const space=el('keepsake')
+ space.innerHTML='<p><b>✓ 我的行動卡做好了</b></p><img id="planImage" alt="我的行動卡"><a download="健康行動卡.png" id="download5">儲存行動卡圖片 ↓</a><small>手機也可長按圖片儲存。卡片含健康提醒，請自行保管。</small>'
+ const canvas=document.createElement('canvas')
+ canvas.width=1020;canvas.height=870
+ const ctx=canvas.getContext('2d')
+ const ink='#173f37'
+ ctx.fillStyle='#fff8e6';ctx.fillRect(0,0,1020,870)
+ ctx.fillStyle=ink;ctx.fillRect(0,0,1020,166)
+ ctx.fillStyle='#ffda74';ctx.beginPath();ctx.arc(101,84,49,0,Math.PI*2);ctx.fill()
+ ctx.lineWidth=12;ctx.strokeStyle=ink;ctx.beginPath();ctx.moveTo(77,83);ctx.lineTo(95,102);ctx.lineTo(126,65);ctx.stroke()
+ function line(s,x,y,size,bold=false,color=ink){
+  ctx.fillStyle=color;ctx.font=(bold?'bold ':'')+size+'px "PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif'
+  let buf=''
+  for(const ch of s){if(ctx.measureText(buf+ch).width>890){ctx.fillText(buf,x,y);buf='';y+=size*1.45}buf+=ch}
+  ctx.fillText(buf,x,y)
+ }
+ line('我的健康行動卡',182,108,64,true,'#fffaf0')
+ line('我的下一步',64,254,41,true,'#27735b')
+ line(actions[i],64,340,58,true)
+ ctx.fillStyle='#deefe5';ctx.fillRect(0,475,1020,292)
+ line('看診時，我想問',64,550,41,true,'#27735b')
+ line(question,64,628,48)
+ line('血脂真相研究所',64,835,35,true)
+ const png=canvas.toDataURL('image/png')
+ el('planImage').src=png;el('planImage').alt=actions[i]+'。看診時，我想問：'+question
+ el('download5').href=png
+ space.scrollIntoView({block:'nearest'})
+}
+window.addEventListener('pagehide',()=>{if(draft||card||el('risk'))home()})
+
 home()
 </script></html>
