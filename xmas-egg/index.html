@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#eff4fc">
 <title>聖誕雪精靈</title>
 <meta name="description" content="在初雪的山谷裡，輕敲一顆雪蛋。養一隻專屬的小精靈，收下平安夜的聖誕卡。">
@@ -68,6 +69,97 @@ html{background:#eef4fc}body{margin:0;min-height:100svh;display:grid;place-items
 #frost-forest button[disabled]{text-decoration:none;opacity:.7}
 @media(max-width:360px){#frost-forest .paper{padding-inline:12px}#frost-forest .pick{font-size:14px}#frost-forest .options{gap:5px}#frost-forest .status{font-size:13px}}
 @media(hover:hover){#frost-forest button:not(.art):hover{box-shadow:0 3px 16px #678abb36}}
+/* The standalone page gets the visible browser height. The chat embed is sized by width. */
+#frost-forest{max-width:620px}
+#frost-forest .art{aspect-ratio:auto;height:100%}
+#frost-forest #vista{position:absolute;inset:0;width:100%;height:100%}
+#frost-forest .stageWrap{height:auto;min-height:0;aspect-ratio:6/5}
+#frost-forest .paper{padding:7px 4% 18px}
+#frost-forest .pick{font-size:clamp(16px,4.55vw,21px);min-height:94px;gap:6px}
+#frost-forest .pick svg{width:48px;height:42px}
+#frost-forest .pick canvas{width:56px;height:56px}
+#frost-forest .pick .swatch{width:36px;height:36px}
+#frost-forest .status,#frost-forest .sub,#frost-forest .smallBtn,#frost-forest .tale{font-size:clamp(15px,4.2vw,18px)}
+#frost-forest .under,#frost-forest .plain{font-size:clamp(14px,4vw,17px)}
+#frost-forest h1{font-size:clamp(29px,8vw,40px)}
+#frost-forest h2{font-size:clamp(20px,5.65vw,28px)}
+#frost-forest .eyebrow{font-size:clamp(14px,3.85vw,17px)}
+#frost-forest .primary{min-height:56px;font-size:20px;width:min(94%,400px)}
+#frost-forest .panel .pick canvas{height:auto;width:100%}
+#frost-forest .panel .pick{font-size:15px}
+#frost-forest .under{margin:5px auto -6px}
+#frost-forest .options{margin-top:14px}
+#frost-forest .status{margin-top:5px}
+#frost-forest .twins .smallBtn{min-width:0;white-space:nowrap}
+#frost-forest .twins input{min-width:50%;flex:2}
+@media(max-width:355px){
+ #frost-forest .options,#frost-forest .twins{gap:5px}
+ #frost-forest .twins .smallBtn{font-size:14px;padding-inline:2px}
+ #frost-forest .paper{padding-inline:10px}
+}
+html{
+ color-scheme:only light;
+ --top:max(env(safe-area-inset-top,0px),8px);
+ --bottom:max(env(safe-area-inset-bottom,0px),10px);
+ --left:max(env(safe-area-inset-left,0px),8px);
+ --right:max(env(safe-area-inset-right,0px),8px);
+ --screen:100vh;
+ --room:calc(var(--screen) - var(--top) - var(--bottom));
+}
+@supports(height:100dvh){html{--screen:100dvh}}
+body{padding:var(--top) var(--right) var(--bottom) var(--left);min-height:var(--screen);grid-template-columns:minmax(0,1fr);align-items:center}
+#frost-forest .stageWrap{aspect-ratio:auto}
+#frost-forest #journey:not([data-phase=end]){
+ display:grid;grid-template-rows:minmax(195px,1fr) auto;
+ height:min(calc(var(--room) - var(--rim,0px)),1050px);
+}
+#frost-forest #journey[data-phase=end] .stageWrap{height:330px;height:clamp(235px,min(48dvh,100vw),490px)}
+#frost-forest .paper{display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding-block:clamp(8px,1.65dvh,22px) clamp(16px,3dvh,32px)}
+#frost-forest #journey:not([data-phase=end]) .paper{min-height:clamp(185px,36dvh,345px)}
+#frost-forest .eyebrow{margin:0 auto clamp(6px,1.3dvh,15px)}
+#frost-forest .primary{align-self:center;min-height:clamp(53px,8.5dvh,70px);border-radius:40px;font-size:clamp(19px,5vw,23px);margin-top:clamp(15px,3.3dvh,32px)}
+#frost-forest .paper .pick{min-height:clamp(92px,15dvh,145px);gap:clamp(5px,1.15dvh,12px)}
+#frost-forest .paper .pick svg{height:clamp(38px,6.8dvh,66px);width:65%}
+#frost-forest .paper .pick canvas{width:clamp(50px,8.2dvh,82px);height:auto}
+#frost-forest .paper .pick .swatch{width:clamp(35px,5.7dvh,55px);height:auto;aspect-ratio:1}
+#frost-forest .options{margin-top:clamp(12px,2.5dvh,27px)}
+#frost-forest .under{width:100%;margin:6px 0 -10px}
+#frost-forest .sub{margin-top:9px}
+#frost-forest .status{margin-top:5px}
+#frost-forest .twins{margin-top:14px}
+#frost-forest .smallBtn,#frost-forest input{min-height:48px}
+#frost-forest .winter{overflow:visible}
+#frost-forest .stageWrap,#frost-forest .art{border-radius:inherit}
+#frost-forest #journey{border-radius:22px 22px 0 0}
+#frost-forest .paper{border-radius:0 0 22px 22px}
+@media(min-width:680px){#frost-forest{--rim:10px}}
+@media(max-height:620px){
+ #frost-forest .paper{padding-block:5px 14px}
+ #frost-forest .eyebrow{margin-bottom:4px}
+ #frost-forest .options{margin-top:9px}
+ #frost-forest .paper .pick{min-height:85px;padding-block:6px;gap:4px}
+ #frost-forest .under{margin-top:2px}
+}
+@media(orientation:landscape) and (min-width:565px) and (max-height:650px){
+ body{align-items:center}
+ #frost-forest{max-width:1050px}
+ #frost-forest #journey:not([data-phase=end]),#frost-forest #journey[data-phase=end]{
+  display:grid;grid-template-columns:minmax(0,1fr) max(305px,47%);grid-template-rows:auto;
+  height:auto;min-height:min(calc(var(--room) - var(--rim,0px)),520px);
+  border-radius:22px;overflow:hidden
+ }
+ #frost-forest #journey[data-phase=end] .stageWrap{height:100%;max-height:490px}
+ #frost-forest .art::after{inset:0 0 0 auto;width:8%;height:auto;background:linear-gradient(to right,transparent,white)}
+ #frost-forest .paper{padding:13px 10px 12px}
+ #frost-forest .stageWrap{border-radius:0}
+ #frost-forest h2{font-size:20px}
+ #frost-forest h1{font-size:29px}
+ #frost-forest .under,#frost-forest .smallBtn,#frost-forest .plain,#frost-forest .eyebrow{font-size:14px}
+ #frost-forest .status,#frost-forest .sub,#frost-forest .paper .pick{font-size:16px}
+ #frost-forest .options{gap:6px}
+ #frost-forest #sound{left:calc(100% - max(305px,47%) - 54px);right:auto}
+ #frost-forest:has(#journey[hidden]) #sound{left:auto;right:10px}
+}
 </style>
 <div class="winter">
 <button type="button" id="sound" data-act="sound" data-state="ready" aria-pressed="false" aria-label="開啟音樂與音效">
@@ -211,33 +303,61 @@ function fairy(c,g,p,x,y,h,features=true){
   glow(c,x+w*.48,y,ww*.64,10,'#59679680');piece(c,8+g.hand,x+w*.48,y-hh*.5,ww)
  }
 }
+// The photo export keeps its own landscape framing. Fit the live scene to
+// the space left by the controls, positioning friends and gifts separately.
 function paint(){
- const c=ctx;c.setTransform(2,0,0,2,0,0);
- c.clearRect(0,0,600,374);
- if(images.landscape?.naturalWidth)c.drawImage(images.landscape,0,-8,600,400);
+ const canvas=ctx.canvas,box=$('view');
+ if(!box.clientWidth||!box.clientHeight)return;
+ const h=Math.round(600*box.clientHeight/box.clientWidth);
+ if(canvas.height!==2*h)canvas.height=2*h;
+ ctx.setTransform(2,0,0,2,0,0);
+ ctx.clearRect(0,0,600,h);
+ drawScene(ctx,h)
+}
+function drawScene(c,h){
  const end=st.phase==='end',egg=st.phase==='egg',gift=st.phase==='gift',duo=guest&&(egg||end);
+ const zoom=Math.max(.68,Math.min(1.7,h/374)),foot=h*.823;
+ const landscape=images.landscape;
+ if(landscape?.naturalWidth){
+  const width=Math.max(600,Math.min(786,h*1.5));
+  c.drawImage(landscape,(600-width)/2,-h*.021,width,h*1.07)
+ }
  if(end&&st.t[2]!=null&&images.voyage?.naturalWidth){
   const atlas=images.voyage,j=st.t[2],tw=atlas.naturalWidth/3,th=atlas.naturalHeight/3;
-  c.drawImage(atlas,j%3*tw+2,Math.floor(j/3)*th+2,tw-4,th-4,0,0,600,374);
-  glow(c,300,173,202,170,'#fffbf651')
+  const w=Math.max(600,Math.min(700,h*1.5));
+  c.drawImage(atlas,j%3*tw+2,Math.floor(j/3)*th+2,tw-4,th-4,(600-w)/2,0,w,h);
+  glow(c,300,h*.46,242,h*.5,'#fffbf651')
  }
  if(egg){
-  const x=duo?174:300;
-  glow(c,x,308,134,23,'#4c527f9e');glow(c,x,210,183,173,'#fff5cdde');
-  const h=duo?204:245;const w=h*.75;
-  if(images.egg?.naturalWidth)c.drawImage(images.egg,x-w/2,309-h,w,h);
+  const scale=Math.min(zoom,duo?1.21:1.74);
+  const x=duo?161:300;
+  c.save();c.translate(x,foot);c.scale(scale,scale);
+  glow(c,0,-1,134,23,'#4c527f9e');glow(c,0,-99,183,173,'#fff5cdde');
+  const size=duo?204:245,w=size*.75;
+  if(images.egg?.naturalWidth)c.drawImage(images.egg,-w/2,-size,w,size);
   for(let i=0;i<11+st.hit*8;i++){
-   const a=i*2.35;spark(c,x+Math.cos(a)*(103+i%4*10),187+Math.sin(a)*(114+i%5*7),4+i%6,'#fffdf5')
+   const a=i*2.35;spark(c,Math.cos(a)*(103+i%4*10),-122+Math.sin(a)*(114+i%5*7),4+i%6,'#fffdf5')
   }
-  if(st.hit){glow(c,x,309-h*.437,st.hit*60,st.hit*65,'#fff6c6ee');spark(c,x,309-h*.437,st.hit*23)}
+  if(st.hit){glow(c,0,-size*.437,st.hit*60,st.hit*65,'#fff6c6ee');spark(c,0,-size*.437,st.hit*23)}
+  c.restore()
  }else{
-  const size=duo?161:end?188:st.g.shape==null?160:205;
-  fairy(c,st.g,st.pat,duo?167:gift?236:300,309,size);
-  if(st.t[0]!=null)fairy(c,{shape:st.t[0]-1<0?null:st.t[0]-1},0,duo?67:gift?99:135,320,duo?67:85);
-  if(gift){glow(c,416,302,84,14,'#525e8b88');piece(c,9,418,235,142);spark(c,454,175,16)}
-  if(st.g.mouth!=null)for(let i=0;i<3;i++)spark(c,(duo?167:300)+size*.45+i*15,206-16*i,5+(i+st.g.mouth)%6)
+  const x=duo?158:gift?240:300;
+  const size=duo?Math.min(170,161*zoom):gift?Math.min(247,205*zoom):
+    end?Math.min(300,188*zoom):st.g.shape==null?160*zoom:Math.min(322,205*zoom);
+  fairy(c,st.g,st.pat,x,foot,size);
+  if(st.t[0]!=null){
+   const friendX=duo?52:gift?67:Math.max(76,300-size*.81);
+   const friendSize=duo?70:gift?Math.min(100,85*zoom):Math.min(122,85*zoom);
+   fairy(c,{shape:st.t[0]===0?null:st.t[0]-1},0,friendX,foot+16,friendSize)
+  }
+  if(gift){
+   const k=Math.min(1.31,zoom);
+   c.save();c.translate(473,foot);c.scale(k,k);
+   glow(c,0,-7,84,14,'#525e8b88');piece(c,9,0,-74,142);spark(c,36,-134,16);c.restore()
+  }
+  if(st.g.mouth!=null)for(let i=0;i<3;i++)spark(c,x+size*.45+i*15,foot-size*.5-16*i,5+(i+st.g.mouth)%6)
  }
- if(duo)fairy(c,guest.g,guest.p,435,309,165)
+ if(duo)fairy(c,guest.g,guest.p,434,foot,Math.min(178,165*zoom))
 }
 function paintChoices(){
  root.querySelectorAll('canvas[data-type]').forEach(el=>{
@@ -475,6 +595,7 @@ function option(key,i,k){
 const optionGrid=s=>'<div class="options">'+s+'</div>';
 function render(){
  const n=current(),p=$('paper'),g=st.g;
+ $('journey').dataset.phase=st.phase;
  $('panel').hidden=true;$('journey').hidden=false;
  $('library').hidden=!album.length||st.phase!=='egg';
  $('view').setAttribute('aria-label',({egg:'輕敲雪蛋',gift:'打開禮物',find:'尋找旅伴',trip:'選擇目的地'})[st.phase]||'摸摸雪精靈');
@@ -514,6 +635,7 @@ function grow(i){
  else next(['毛茸茸的，帶著'+food[i]+'香氣。',species[i+1]+'剛在雪地裡打了個滾。','','牠眨了眨'+eyes[i]+'色的眼睛。','寶石在雪光裡閃了一下。','','兩頰沾著細細的'+signs[i]+'。','牠的第一首歌，是唱給你聽的。'][n])
 }
 function act(action,i){
+ if(!INLINE&&['restore','new','close','visit'].includes(action))window.scrollTo(0,0);
  if(action==='close'){render();return}
  if(action==='album'){book();return}
  if(action==='card'){card();return}
@@ -551,7 +673,8 @@ root.addEventListener('click',event=>{
 function panel(title,content){
  $('journey').hidden=true;
  $('panel').innerHTML=btn('close','回到雪境','plain')+'<h2>'+title+'</h2>'+content;
- $('panel').hidden=false
+ $('panel').hidden=false;
+ if(!INLINE)window.scrollTo(0,0)
 }
 function book(){
  panel('我的雪精靈',optionGrid(album.map((a,i)=>btn('restore','<canvas width="270" height="240" data-type="album" data-i="'+i+'"></canvas>'+textSafe(a.name||titleFor(readTicket(a.code).g)),'pick','data-i="'+i+'"')).join('')));
@@ -569,7 +692,7 @@ function share(){
 }
 function card(){
  const a=document.createElement('canvas');a.width=1200;a.height=1500;
- const c=a.getContext('2d');c.fillStyle='#f8faff';c.fillRect(0,0,1200,1500);c.drawImage($('vista'),0,0);
+ const c=a.getContext('2d');c.fillStyle='#f8faff';c.fillRect(0,0,1200,1500);c.save();c.scale(2,2);drawScene(c,374);c.restore();
  const line=(text,y,size,color)=>{c.fillStyle=color;c.font='500 '+size+'px "Songti TC",serif';c.textAlign='center';c.fillText(text,600,y,1072)};
  line('M E R R Y   C H R I S T M A S',847,32,'#937240');
  line(st.name||titleFor(st.g),957,73,'#344e72');
@@ -607,6 +730,10 @@ function loadSaved(){
  }catch{}
  if(!INLINE)guest=readTicket(location.hash.slice(1))
 }
+if(!INLINE&&!CSS.supports('height','100dvh')){
+ const fitScreen=()=>document.documentElement.style.setProperty('--screen',window.innerHeight+'px');
+ fitScreen();window.addEventListener('resize',fitScreen)
+}
 if(!INLINE)document.body.style.setProperty('--winterscene','url('+assets.landscape+')');
 loadSaved();
 for(const [key,src] of Object.entries(assets)){
@@ -614,6 +741,10 @@ for(const [key,src] of Object.entries(assets)){
  im.onload=()=>{paint();paintChoices()};im.src=src
 }
 try{render()}catch{st=fresh();guest=null;render()}
+if('ResizeObserver' in window){
+ const stageObserver=new ResizeObserver(()=>paint());
+ stageObserver.observe($('view'))
+}else window.addEventListener('resize',paint);
 
 })();
 </script>
