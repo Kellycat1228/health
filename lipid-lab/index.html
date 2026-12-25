@@ -70,6 +70,7 @@ mark{color:#153f35;font-weight:800;background:linear-gradient(transparent 54%,#f
 #download5{background:#155443;color:white;text-decoration:none;margin:12px 0}
 @media(max-width:620px){.results5{padding:17px 14px}.results5 .bar{margin-bottom:16px}.resultHead h1{font-size:23px}.headline5 b{font-size:17px}.read5{padding:14px}.badge5{font-size:13px;padding:3px 9px}.results5,.pick5{font-size:16px}.value5{font-size:40px}.visit5 p{font-size:17px}.rest5 .read5{padding:12px}.results5 h2{font-size:19px}}
 .jump5{display:flex;justify-content:space-between;gap:6px}.steps5{margin-top:0;padding:2px 0 12px}.peek5{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.peek5 a{font-size:14px;padding:4px 10px;background:#eff5ee;border-radius:9px}.rest5 summary{font-size:15px;padding:4px 0}
+.quick{display:block;width:max-content;max-width:100%;margin:6px 0 0;padding:12px 4px;min-height:44px;box-sizing:border-box;color:#175747;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 </style>
 <header><span><svg width="34" height="38" viewBox="0 0 36 40" aria-hidden="true"><path d="M10 3H26M13 3V16L3 30Q0 37 8 37H28Q36 37 33 30L23 16V3" fill="#fff" stroke="#173f37" stroke-width="3" stroke-linecap="round"/><path d="M10 23Q16 20 26 23L32 33Q32 36 27 36H8Q3 36 5 32" fill="#69c29b"/><circle cx="16" cy="28" r="2" fill="white"/></svg>血脂真相研究所</span><div><button class="small" onclick="glossary.showModal()">血脂小抄</button><button class="small" id="top" onclick="info.showModal()">活動說明</button></div></header><dialog id="glossary"><form method="dialog"><button class="close" aria-label="關閉">×</button></form><h2>血脂小抄</h2><div id="words"></div></dialog>
 <main tabindex="-1" style="outline:none"><noscript>請開啟 JavaScript 以參加活動。</noscript></main>
@@ -98,7 +99,7 @@ function show(html){cancelAnimationFrame(frame);main.innerHTML=html;main.focus({
 function next(label,fn){return '<button class="cta" onclick="'+fn+'">'+label+'</button>'}
 function home(){
 draft=null;card=null;scene=0
-show('<section class="hero"><div><span class="tag">✦　看圖懂血脂・約 5 分鐘</span><h1>明明吃得很清淡，<br>為什麼血脂還是<em>紅字</em>？</h1><p>跟著小美的健檢報告，<br>看看肝臟怎麼影響健檢上的數字。</p>'+next('先認識血脂','learn()')+'</div>'+art+'</section><nav>'+['認識血脂','人體總覽','從血液看紅字','小美的故事','解讀健檢單'].map((t,i)=>'<div><i>0'+(i+1)+'</i>'+t+'</div>').join('')+'</nav>')
+show('<section class="hero"><div><span class="tag">✦　看圖懂血脂・約 5 分鐘</span><h1>明明吃得很清淡，<br>為什麼血脂還是<em>紅字</em>？</h1><p>跟著小美的健檢報告，<br>看看肝臟怎麼影響健檢上的數字。</p>'+next('先認識血脂','learn()')+'<a class="quick" href="#" onclick="event.preventDefault();report()">已有健檢報告？直接看我的血脂解讀 →</a></div>'+art+'</section><nav>'+['認識血脂','人體總覽','從血液看紅字','小美的故事','解讀健檢單'].map((t,i)=>'<div><i>0'+(i+1)+'</i>'+t+'</div>').join('')+'</nav>')
 }
 function page(n,title,body){show('<article><div class="bar"><div style="width:'+n*20+'%"></div></div><span class="tag">'+title+'</span>'+body+'</article>')}
 function quiz(){
@@ -352,7 +353,7 @@ function assess({values,fast,risk}){
   let state,note,rank
   if(l>=190){rank=9;state='儘快就醫';note='已達 190，建議儘快評估原因，包括遺傳和其他疾病。別等明年健檢。'}
   else if(l>=160){rank=7;state='建議看診';note='這次已達 160 以上。長期偏高容易在動脈壁形成斑塊。建議安排門診，尤其是家人年輕時就曾心肌梗塞。'}
-  else if(l>=100){rank=4;state='確認目標';note=(l<130?'不少健檢報告以 130 為界，所以這個數字可能沒有紅字。':'')+'一般成人較理想是低於 100。你的目標還要看血壓、血糖、腎功能和病史。'}
+  else if(l>=100){rank=4;state='確認目標';note=(l<130?'這個數字在部分健檢報告上可能沒有紅字，但':'')+'每個人的控制目標不同。請依血壓、血糖、腎功能及心血管病史，與醫師確認適合自己的目標。'}
   else{rank=1;state='低於 100';note='低於一般成人常用的參考值。若有心血管疾病，醫師可能建議更低的目標。'}
   if(risk){rank=Math.max(rank,8);if(l<160){state='與醫師確認';note='你有心血管病史，即使沒有紅字，也要請原照護團隊確認更嚴格的控制目標。'}}
   add(0,rank,state,note,l>=190?'我需要評估家族性高膽固醇或其他原因嗎？我的控制目標是多少？':'我的壞膽固醇要控制在多少？下次什麼時候複檢？',diet)
