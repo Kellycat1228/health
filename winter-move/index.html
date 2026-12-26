@@ -41,6 +41,22 @@ h1{font-size:clamp(40px,12vw,64px);letter-spacing:.02em}
 .care b{color:var(--ink)}
 .by{margin-top:10px;font-size:13px;color:var(--soft)}
 
+/* 語言切換 */
+.lang{display:flex;gap:6px;margin-bottom:12px}
+.lang button{min-height:44px;padding:0 16px;font-size:16px;background:#ffffffb0}
+.lang [aria-pressed=true]{background:var(--ink);color:#fff}
+/* 越南文字串較長，標題縮小一級 */
+:lang(vi) h1{font-size:clamp(30px,8.6vw,48px);letter-spacing:0}
+:lang(vi) #name{font-size:clamp(26px,7.4vw,40px)}
+:lang(vi) .row button{padding:6px;line-height:1.25;font-size:16px}
+:lang(vi) .sec-left{flex:none;font-size:clamp(44px,13vw,72px)}
+:lang(vi) .sec-left small{font-size:16px}
+:lang(vi) .bars div{font-size:13px;white-space:nowrap}
+:lang(vi) #flag{font-size:18px;padding:4px 12px}
+:lang(vi) #home .head{padding-top:16px}
+:lang(vi) #home .fig{min-height:205px}
+:lang(vi) .care{font-size:14px;line-height:1.5}
+
 /* 跟著做 */
 .bars{display:grid;gap:8px}
 .bars div{font-size:14px;font-weight:700;color:var(--soft)}
@@ -78,10 +94,12 @@ h1{font-size:clamp(40px,12vw,64px);letter-spacing:.02em}
  .view{grid-template-columns:46% 1fr}
  .head{padding:8px 0 0 calc(16px + env(safe-area-inset-left,0px))}
  .sheet{margin:8px 0 8px calc(16px + env(safe-area-inset-left,0px));padding:12px 14px;border-radius:18px}
- h1{font-size:34px}.lead{font-size:16px;margin:0}
+ .lang{margin-bottom:4px}.lang button{padding:0 14px}
+ h1{font-size:34px}:lang(vi) h1{font-size:24px}.lead{font-size:16px;margin:0}
  button,.pri{min-height:46px;padding:0 8px;font-size:16px}
  .care{font-size:14px;margin-top:8px;line-height:1.5}.by{margin-top:4px}
  #name,#done h2{font-size:28px}.sec-left{font-size:44px}#cue{font-size:16px;min-height:3.2em;margin-top:4px}.next{margin-bottom:8px;font-size:15px}
+ :lang(vi) #name{font-size:22px}:lang(vi) .sec-left{font-size:40px}:lang(vi) #home .head{padding-top:8px}:lang(vi) #home .fig{min-height:0}
 }
 </style>
 </head>
@@ -90,18 +108,22 @@ h1{font-size:clamp(40px,12vw,64px);letter-spacing:.02em}
 
 <main id="home" class="view">
   <div class="head">
-    <h1>天冷更要動</h1>
-    <p class="lead">跟著小人動 3 分鐘，站著就能完成</p>
+    <div class="lang" role="group" aria-label="語言 / Ngôn ngữ">
+      <button data-lang="zh" lang="zh-Hant-TW" aria-pressed="true">中文</button>
+      <button data-lang="vi" lang="vi" aria-pressed="false">Tiếng Việt</button>
+    </div>
+    <h1 data-t="h1">天冷更要動</h1>
+    <p class="lead" data-t="lead">跟著小人動 3 分鐘，站著就能完成</p>
   </div>
   <div class="fig"></div>
   <div class="sheet">
-    <button class="pri" data-go="3">開始 3 分鐘</button>
+    <button class="pri" data-go="3" data-t="go3">開始 3 分鐘</button>
     <div class="row">
-      <button class="sec" data-go="15">15 分鐘版</button>
+      <button class="sec" data-go="15" data-t="go15">15 分鐘版</button>
       <button class="sec" id="voice" aria-pressed="false">語音提示：關</button>
     </div>
-    <p class="care">椅子推好，工具收好，周圍留一步的空間。身體還沒暖，就多熱身一下。<br><b>有心臟病、血壓控制不好或懷孕中，先問過醫師再開始。</b></p>
-    <p class="by">勞工健康服務護理師製作</p>
+    <p class="care" data-t="care">椅子推好，工具收好，周圍留一步的空間。身體還沒暖，就多熱身一下。<br><b>有心臟病、血壓控制不好或懷孕中，先問過醫師再開始。</b></p>
+    <p class="by" data-t="by">勞工健康服務護理師製作</p>
   </div>
 </main>
 
@@ -110,13 +132,13 @@ h1{font-size:clamp(40px,12vw,64px);letter-spacing:.02em}
   <div class="fig"></div>
   <p id="flag" hidden>換邊</p>
   <div class="sheet">
-    <div class="now"><h2 id="name" aria-live="polite"></h2><div class="sec-left"><span id="left"></span><small>秒</small></div></div>
+    <div class="now"><h2 id="name" aria-live="polite"></h2><div class="sec-left"><span id="left"></span><small data-t="sec">秒</small></div></div>
     <p id="cue"></p>
     <p class="next" id="next"></p>
     <div class="row">
       <button class="pri" id="pause">暫停</button>
       <button class="sec" id="skip">下一個</button>
-      <button class="sec" id="quit">結束</button>
+      <button class="sec" id="quit" data-t="quit">結束</button>
     </div>
   </div>
 </main>
@@ -126,11 +148,11 @@ h1{font-size:clamp(40px,12vw,64px);letter-spacing:.02em}
   <div class="fig"></div>
   <div class="sheet">
     <h2 id="doneT" tabindex="-1"></h2>
-    <p>喝口水，外套放在手邊，覺得涼就穿上。</p>
+    <p data-t="water">喝口水，外套放在手邊，覺得涼就穿上。</p>
     <p id="doneP"></p>
     <div class="row">
-      <button class="pri" id="again">再做一次</button>
-      <button class="sec" id="back">回首頁</button>
+      <button class="pri" id="again" data-t="again">再做一次</button>
+      <button class="sec" id="back" data-t="back">回首頁</button>
     </div>
   </div>
 </main>
@@ -157,7 +179,46 @@ const MOVES={
   side :{n:'伸展腰背',c:'雙手往上伸，身體慢慢往兩邊彎，不要憋氣。'},
   calf :{n:'伸展小腿',c:'雙手扶牆，後腳膝蓋伸直，腳跟踩在地上。',half:1}
 };
-const PHASE=['熱身','動起來','收操'];
+/* ---------- 中文／越南文 ---------- */
+const ZH={title:document.title,speech:'zh-TW',html:'zh-Hant-TW',phase:['熱身','動起來','收操'],
+  next:'下一個：',last:'這是最後一個',skip:'下一個',end:'做完了',pause:'暫停',go:'繼續',ready:'準備',swap:'換邊',
+  voice:['語音提示：關','語音提示：開'],voiceOn:'語音提示已打開',begin:'準備開始，',stop:'。',cheer:'完成了，做得很好。',done:' 分鐘，完成！',
+  warn:'胸悶、胸痛、喘不過氣、冒冷汗或頭暈，立即停止運動並告知身旁同事。疑似心臟病發作，立即撥打 119。',
+  p3:'開工前、午休、下班前各做一次，一天就多動 9 分鐘。每週累積 150 分鐘中等強度活動，微喘、能說話但不能唱歌。',
+  p15:'每週累積 150 分鐘中等強度活動，快走、爬樓梯也可以。微喘、能說話但不能唱歌。',
+  moves:Object.fromEntries(Object.entries(MOVES).map(([k,m])=>[k,[m.n,m.c]])),t:{}};
+document.querySelectorAll('[data-t]').forEach(n=>ZH.t[n.dataset.t]=n.innerHTML);
+const VI={title:'Trời lạnh càng phải vận động｜Tập theo 3 phút',speech:'vi-VN',html:'vi',phase:['Khởi động','Vận động','Thả lỏng'],
+  next:'Tiếp theo: ',last:'Đây là động tác cuối cùng',skip:'Tiếp theo',end:'Xong rồi',pause:'Tạm dừng',go:'Tiếp tục',ready:'Chuẩn bị',swap:'Đổi bên',
+  voice:['Giọng nói: Tắt','Giọng nói: Bật'],voiceOn:'Đã bật hướng dẫn bằng giọng nói',begin:'Chuẩn bị bắt đầu. ',stop:'. ',cheer:'Hoàn thành rồi, bạn làm rất tốt.',done:' phút, hoàn thành!',
+  warn:'Tức ngực, đau ngực, khó thở, đổ mồ hôi lạnh hoặc chóng mặt: dừng vận động ngay và báo cho đồng nghiệp bên cạnh. Nếu nghi ngờ có cơn đau tim, gọi ngay 119.',
+  p3:'Tập một lần trước khi bắt đầu làm việc, một lần giờ nghỉ trưa và một lần trước khi tan làm, mỗi ngày bạn vận động thêm được 9 phút. Mục tiêu mỗi tuần là 150 phút vận động cường độ vừa phải: thở hơi gấp, vẫn nói chuyện được nhưng không thể hát.',
+  p15:'Mục tiêu mỗi tuần là 150 phút vận động cường độ vừa phải, đi bộ nhanh hoặc leo cầu thang cũng được: thở hơi gấp, vẫn nói chuyện được nhưng không thể hát.',
+  moves:{
+    shrug:['Nhún vai thư giãn','Hai tay buông tự nhiên, nhẹ nhàng nâng vai lên rồi từ từ hạ xuống.'],
+    chest:['Mở rộng ngực','Hai tay khép trước ngực, mở khuỷu tay sang hai bên rồi từ từ khép lại.'],
+    march:['Bước chân tại chỗ','Đặt chân xuống nhẹ nhàng, tay đánh trước sau theo nhịp.'],
+    knee:['Nâng cao gối','Đổi chân trái phải, nâng đến độ cao thấy thoải mái. Đứng không vững thì vịn tường.'],
+    heel:['Kiễng gót chân','Vịn mặt bàn, từ từ nâng gót chân lên rồi từ từ hạ xuống.'],
+    slow:['Bước chậm lại','Bước chậm dần để nhịp thở dịu xuống.'],
+    turn:['Xoay đầu sang trái phải','Giữ yên vai, cằm hơi thu vào. Từ từ xoay đầu, thấy hơi căng thì quay về giữa rồi đổi bên.'],
+    neck:['Giãn vai gáy','Từ từ nghiêng tai về phía vai, giữ yên và thở bình thường.'],
+    side:['Giãn lưng eo','Hai tay vươn lên cao, từ từ nghiêng người sang hai bên, không nín thở.'],
+    calf:['Giãn bắp chân','Hai tay chống tường, chân sau duỗi thẳng gối, gót chân chạm đất.']},
+  t:{h1:'Trời lạnh càng phải vận động',lead:'Đứng tại chỗ, tập theo trong 3 phút',go3:'Bắt đầu 3 phút',go15:'Bản 15 phút',
+    care:'Đẩy ghế vào gọn, cất dụng cụ, chừa khoảng trống một bước chân xung quanh. Người chưa ấm thì khởi động thêm.<br><b>Người mắc bệnh tim, huyết áp chưa kiểm soát tốt hoặc đang mang thai: hỏi ý kiến bác sĩ trước khi bắt đầu.</b>',
+    by:'Do điều dưỡng dịch vụ sức khỏe lao động biên soạn',sec:'giây',quit:'Kết thúc',water:'Uống một ngụm nước, để áo khoác gần tay, thấy lạnh thì mặc vào.',again:'Tập lại',back:'Trang đầu'}};
+let L=ZH;
+function setLang(v){
+  L=v==='vi'?VI:ZH;document.documentElement.lang=L.html;document.title=L.title;
+  document.querySelectorAll('[data-t]').forEach(n=>n.innerHTML=L.t[n.dataset.t]);
+  for(const k in MOVES)[MOVES[k].n,MOVES[k].c]=L.moves[k];
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lang==='vi')===(L===VI)));
+  $('voice').textContent=L.voice[+voice];
+}
+// 選過就記住；沒選過時，手機是越南文就直接顯示越南文。
+function firstLang(){let v=null;try{v=localStorage.getItem('winter-move-lang')}catch(e){}
+  return v||(/^vi\b/i.test(navigator.language||'')?'vi':'zh')}
 const PLAN={
   3:[['shrug',20,0],['chest',20,0],['march',30,1],['knee',25,1],['heel',25,1],['neck',20,2],['side',20,2],['calf',20,2]],
   15:[['shrug',40,0],['chest',40,0],['march',40,0],
@@ -458,47 +519,49 @@ function show(v){
 function pose(n){if(n!==shown){from=cur;shown=n;blendAt=clock}}
 function beep(f=660,d=.12){if(!voice||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;
   o.frequency.value=f;v.gain.setValueAtTime(.12,n);v.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(v).connect(ac.destination);o.start(n);o.stop(n+d)}
-function say(s){if(!voice||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='zh-TW';speechSynthesis.speak(u)}
+function say(s){if(!voice||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=L.speech;speechSynthesis.speak(u)}
 const buzz=n=>{try{navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&navigator.vibrate(n)}catch(e){}};
 async function awake(on){try{if(on){if(navigator.wakeLock&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}else if(lock){await lock.release();lock=null}}catch(e){lock=null}}
 
 function enter(i){
   idx=i;el=0;halfDone=false;lastBeep=0;
   const m=MOVES[plan[i][0]];$('name').textContent=m.n;$('cue').textContent=m.c;
-  $('next').textContent=plan[i+1]?'下一個：'+MOVES[plan[i+1][0]].n:'這是最後一個';
-  $('skip').textContent=plan[i+1]?'下一個':'做完了';
+  $('next').textContent=plan[i+1]?L.next+MOVES[plan[i+1][0]].n:L.last;
+  $('skip').textContent=plan[i+1]?L.skip:L.end;
   pose(plan[i][0]);
 }
 function start(n){
   mode=n;plan=PLAN[n];ready=3;paused=false;
-  $('bars').innerHTML='';$('bars').style.gridTemplateColumns=PHASE.map((_,p)=>plan.filter(m=>m[2]===p).reduce((a,m)=>a+m[1],0)).map(v=>`minmax(56px,${v}fr)`).join(' ');
-  PHASE.forEach(p=>{const d=document.createElement('div');d.innerHTML='<i><u></u></i>';d.append(p);$('bars').append(d)});
+  $('bars').innerHTML='';$('bars').style.gridTemplateColumns=L.phase.map((_,p)=>plan.filter(m=>m[2]===p).reduce((a,m)=>a+m[1],0)).map(v=>`minmax(${L===VI?66:56}px,${v}fr)`).join(' ');
+  L.phase.forEach(p=>{const d=document.createElement('div');d.innerHTML='<i><u></u></i>';d.append(p);$('bars').append(d)});
   if(voice&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
   if(ac&&ac.state==='suspended')ac.resume();
-  setPause(false);show('play');enter(0);awake(true);say('準備開始，'+MOVES[plan[0][0]].n+'。'+MOVES[plan[0][0]].c);
+  setPause(false);show('play');enter(0);awake(true);say(L.begin+MOVES[plan[0][0]].n+L.stop+MOVES[plan[0][0]].c);
 }
 function advance(){
-  if(idx+1<plan.length){enter(idx+1);beep(880,.25);buzz(120);const m=MOVES[plan[idx][0]];say(m.n+'。'+m.c)}
+  if(idx+1<plan.length){enter(idx+1);beep(880,.25);buzz(120);const m=MOVES[plan[idx][0]];say(m.n+L.stop+m.c)}
   else finish();
 }
 function finish(){
-  $('doneT').textContent=mode+' 分鐘，完成！';
-  $('doneP').textContent=mode===3?'開工前、午休、下班前各做一次，一天就多動 9 分鐘。每週累積 150 分鐘中等強度活動，微喘、能說話但不能唱歌。'
-    :'每週累積 150 分鐘中等強度活動，快走、爬樓梯也可以。微喘、能說話但不能唱歌。';
-  $('flag').hidden=true;show('done');pose('yay');awake(false);beep(1046,.5);buzz([120,80,200]);say('完成了，做得很好。');$('doneT').focus({preventScroll:true});
+  $('doneT').textContent=mode+L.done;
+  $('doneP').textContent=mode===3?L.p3:L.p15;
+  $('flag').hidden=true;show('done');pose('yay');awake(false);beep(1046,.5);buzz([120,80,200]);say(L.cheer);$('doneT').focus({preventScroll:true});
 }
 function setPause(p){
-  paused=p;$('pause').textContent=p?'繼續':'暫停';
+  paused=p;$('pause').textContent=p?L.go:L.pause;
   if(view!=='play'&&!p)return;
-  $('cue').textContent=p?'胸悶、胸痛、喘不過氣、冒冷汗或頭暈，立即停止運動並告知身旁同事。疑似心臟病發作，立即撥打 119。':MOVES[plan[idx][0]].c;
+  $('cue').textContent=p?L.warn:MOVES[plan[idx][0]].c;
   if(p&&'speechSynthesis' in window)speechSynthesis.cancel();
   awake(!p);
 }
 function home(){awake(false);if('speechSynthesis' in window)speechSynthesis.cancel();$('flag').hidden=true;show('home');pose('cold')}
 
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>start(+b.dataset.go));
-$('voice').onclick=()=>{voice=!voice;$('voice').textContent='語音提示：'+(voice?'開':'關');$('voice').setAttribute('aria-pressed',voice);
-  if(voice){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}say('語音提示已打開')}else if('speechSynthesis' in window)speechSynthesis.cancel()};
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  setLang(b.dataset.lang);try{localStorage.setItem('winter-move-lang',b.dataset.lang)}catch(e){}});
+$('voice').onclick=()=>{voice=!voice;$('voice').textContent=L.voice[+voice];$('voice').setAttribute('aria-pressed',voice);
+  if(voice){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}say(L.voiceOn)}else if('speechSynthesis' in window)speechSynthesis.cancel()};
 $('pause').onclick=()=>setPause(!paused);
 $('skip').onclick=()=>{if(paused)setPause(false);ready=0;advance()};
 $('quit').onclick=$('back').onclick=home;
@@ -514,7 +577,7 @@ function tick(){
     if(ready>0)ready=Math.max(0,ready-dt);
     else{
       el+=dt;const m=plan[idx];
-      if(MOVES[m[0]].half&&!halfDone&&el>=m[1]/2){halfDone=true;beep(880,.2);buzz(120);say('換邊')}
+      if(MOVES[m[0]].half&&!halfDone&&el>=m[1]/2){halfDone=true;beep(880,.2);buzz(120);say(L.swap)}
       const l=Math.ceil(m[1]-el);if(l<=3&&l>0&&l!==lastBeep){lastBeep=l;beep()}
       if(el>=m[1])advance();
     }
@@ -522,10 +585,10 @@ function tick(){
   if(view==='play'){
     const m=plan[idx],left=ready>0?Math.ceil(ready):Math.max(1,Math.ceil(m[1]-el));
     if($('left').textContent!=left)$('left').textContent=left;
-    const half=MOVES[m[0]].half&&el>=m[1]/2&&el<m[1]/2+2.5,f=ready>0?'準備':half?'換邊':'';
+    const half=MOVES[m[0]].half&&el>=m[1]/2&&el<m[1]/2+2.5,f=ready>0?L.ready:half?L.swap:'';
     $('flag').hidden=!f;if(f)$('flag').textContent=f;
     const done=before(idx)+el;let acc=0;
-    PHASE.forEach((_,p)=>{const d=plan.filter(x=>x[2]===p).reduce((a,x)=>a+x[1],0),n=$('bars').children[p];
+    L.phase.forEach((_,p)=>{const d=plan.filter(x=>x[2]===p).reduce((a,x)=>a+x[1],0),n=$('bars').children[p];
       n.querySelector('u').style.transform=`scaleX(${clamp((done-acc)/d)})`;n.className=m[2]===p?'on':'';acc+=d});
     const cool=plan.filter(x=>x[2]<2).reduce((a,x)=>a+x[1],0);wt=clamp(done/cool);
   }else wt=view==='done'?1:0;
@@ -544,7 +607,7 @@ function draw(){
   room(ox,oy,s,warm,clock,coat?0:1,r.top);
   figure(cur,ox,oy,s,coat,clock,view==='home'?1:0,shown==='chest'||shown==='cold');
 }
-measure();last=performance.now()/1000;tick();
+setLang(firstLang());measure();last=performance.now()/1000;tick();
 })();
 </script>
 </body>
