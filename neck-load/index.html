@@ -107,7 +107,7 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
   <div class="sheet">
     <div class="read">
       <p>頸椎約承受<br><strong id="kg">22</strong><small>公斤</small></p>
-      <p><span id="r2">腰椎壓力約站立的</span><br><strong id="ratio">1.7</strong><small id="r2u">倍</small></p>
+      <p><span id="r2">腰椎壓力約坐正的</span><br><strong id="ratio">1.5</strong><small id="r2u">倍</small></p>
     </div>
     <div id="main">
     <div class="sl"><label for="neck">低頭角度</label><output id="neckO" for="neck"></output><input type="range" id="neck" min="0" max="60" step="1" value="45"></div>
@@ -155,7 +155,7 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
       <li>手腳突然無力、走路不穩、大小便控制不住，或跨下發麻：立刻去急診。</li>
     </ul>
   </div>
-  <p class="src">數字是衛教用的估計值，每個人的體型和姿勢不同，不能拿來診斷。頸椎：Hansraj（2014）電腦模型，低頭 0、15、30、45、60 度約為 5、12、18、22、27 公斤，中間角度為推算。腰椎：Nachemson（1981）椎間盤壓力，以站立為 1 倍，不靠椅背坐正約 1.4 倍，坐著往前彎約 1.85 倍，中間為推算；不同研究測到的數值有差異。番外篇的天數是「每天時數 × 365 ÷ 24」換算，手機高度對應的低頭角度為示意。</p>
+  <p class="src">數字是衛教用的估計值，每個人的體型和姿勢不同，不能拿來診斷。頸椎：Hansraj（2014）電腦模型，低頭 0、15、30、45、60 度約為 5、12、18、22、27 公斤，中間角度為推算。腰椎：Wilke 等人（1999）在一位受試者身上實測的椎間盤壓力，不靠椅背放鬆坐著 0.46、坐著彎到底 0.83 MPa，約 1.8 倍，中間為推算。番外篇的天數是「每天時數 × 365 ÷ 24」換算，手機高度對應的低頭角度為示意。</p>
   <p class="src">肌肉顏色是示意，越紅表示越吃力。勞工健康服務護理師製作</p>
 </section>
 </main>
@@ -171,7 +171,7 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- 數字 ---------- */
 const KG=[5,12,18,22,27];                       // 0、15、30、45、60 度
 const neckKg=a=>{const x=clamp(a/15,0,4),i=Math.min(3,Math.floor(x));return mix(KG[i],KG[i+1],x-i)};
-const backX=h=>1.4+.45*h;                       // h：0 坐正～1 彎到底
+const backX=h=>1+.8*h;                       // h：0 坐正～1 彎到底
 
 const PRE={phone:{n:60,h:55,prop:1},near:{n:15,h:80,prop:0},paper:{n:45,h:70,prop:2}};
 const goal={n:45,h:.65,prop:2,yaw:0,set:'work'},cur={n:45,h:.65,yaw:0};
@@ -184,7 +184,7 @@ function mode(on){
   if(on){saved={n:goal.n,h:goal.h,prop:goal.prop};phone()}else Object.assign(goal,saved,{set:'work'});
   $('main').hidden=on;$('bonus').hidden=$('extra').hidden=!on;
   $('ttl').textContent=on?'低頭滑手機':'低頭有多重';$('sub').textContent=on?'下班了，脖子還在加班':'拉滑桿，看脖子扛多重';
-  $('swap').textContent=on?'回正篇':'番外篇';$('r2').textContent=on?'一年下來滑了約':'腰椎壓力約站立的';$('r2u').textContent=on?'天':'倍';
+  $('swap').textContent=on?'回正篇':'番外篇';$('r2').textContent=on?'一年下來滑了約':'腰椎壓力約坐正的';$('r2u').textContent=on?'天':'倍';
   ui()}
 
 function ui(){
