@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>低頭有多重</title>
+<meta name="claude:search" content="互動式 3D 坐姿模型。拖曳滑桿調整低頭角度與彎腰駝背程度，半透明的 3D 小人會跟著彎，顯示頸椎約承受幾公斤、腰椎壓力約為站立的幾倍，以及哪些肌肉變紅吃力。頭頂用米袋堆疊呈現重量，另附坐姿調整建議與就醫提醒。">
+<meta name="description" content="拉一拉滑桿，看看低頭時脖子扛了幾公斤。">
+<meta name="theme-color" content="#c9dfe9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only;--ink:#16303b;--soft:#3c5661;--go:#b8371f;--sky:#c9dfe9}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--sky);font:500 17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+h1,h2,h3{font-weight:900;line-height:1.2;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:46px;padding:0 8px;border-radius:14px;font-weight:700;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+#stage{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(330px,1fr) auto}
+.head{grid-area:1/1;position:relative;z-index:1;pointer-events:none;padding:18px 20px 0}
+h1{font-size:clamp(34px,9.4vw,46px);letter-spacing:.02em}
+.head p{font-size:16px}
+.fig{grid-area:1/1/3/2;position:relative;overflow:hidden;cursor:grab;touch-action:pan-y}
+.fig:active{cursor:grabbing}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:absolute;left:0;top:0;display:flex;align-items:center;pointer-events:none;white-space:nowrap;font-size:14px;font-weight:700;line-height:1.3}
+.tag b{background:#fff;border-radius:10px;padding:4px 10px;text-align:center}
+.tag b span{display:block;font-weight:700;color:var(--soft)}
+.tag i{width:var(--w,26px);height:2px;background:var(--ink)}
+.tag u{width:9px;height:9px;border-radius:9px;background:#fff;border:2px solid var(--ink);margin-left:-1px}
+.tag.hot b{background:var(--go);color:#fff}.tag.hot b span{color:#fff}
+.views{position:absolute;right:16px;bottom:14px;display:flex;background:#ffffffd9;border-radius:14px;padding:3px}
+.views button{min-height:44px;min-width:58px;background:none;border-radius:11px;font-size:15px}
+.views [aria-pressed=true]{background:var(--ink);color:#fff}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px}
+
+.sheet{grid-area:3/1;position:relative;background:#fff;border-radius:24px 24px 0 0;padding:16px 20px 18px}
+.read{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:8px}
+.read p{font-size:15px;font-weight:700;color:var(--soft);line-height:1.3}
+.read strong{font-weight:900;font-size:clamp(42px,12.5vw,60px);line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.read small{font-size:18px;font-weight:700;color:var(--ink);margin-left:4px}
+.sl{display:grid;grid-template-columns:1fr auto;font-weight:700;font-size:16px}
+.sl output{font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:-4px 0 0;background:none;cursor:pointer;touch-action:pan-y}
+input::-webkit-slider-runnable-track{height:12px;border-radius:12px;background:linear-gradient(90deg,#2b8c86,#efb441 45%,#d4472b)}
+input::-moz-range-track{height:12px;border-radius:12px;background:linear-gradient(90deg,#2b8c86,#efb441 45%,#d4472b)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}
+.pre button{background:#e6eef1;font-size:clamp(14px,4vw,16px);padding:0 2px;white-space:nowrap}
+.pre button:not([aria-pressed=true]):hover{background:#d7e4e9}
+.pre [aria-pressed=true]{background:var(--ink);color:#fff}
+#sit{width:100%;background:var(--go);color:#fff;font-size:20px;min-height:56px}
+#sit:hover{background:#9d2d18}
+
+.more{background:#fff;padding:26px max(20px,calc(50vw - 560px)) 40px}
+.more h2{font-size:clamp(28px,7vw,40px);margin-bottom:18px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px}
+.tips h3{font-size:20px;margin-bottom:4px}
+.act{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:28px 0;background:#efb441;border-radius:20px;padding:20px}
+.act p{font-size:20px;font-weight:900}
+.act a{background:var(--ink);color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:12px 22px}
+.doc h3{font-size:20px;color:var(--go);margin-bottom:6px}
+.doc ul{padding-left:1.2em}
+.src{margin-top:22px;font-size:14px;color:var(--soft);max-width:60em}
+.src+.src{margin-top:8px}
+
+@media(min-width:760px) and (orientation:landscape){
+ #stage{grid-template-columns:minmax(340px,40%) 1fr;grid-template-rows:auto auto;align-content:center;min-height:max(100vh,620px)}
+ .head{padding:0 0 0 clamp(20px,5vw,72px)}
+ h1{font-size:clamp(38px,4.6vw,64px)}
+ .sheet{grid-area:2/1;border-radius:24px;margin:18px 0 0 clamp(20px,5vw,72px);padding:22px}
+ .fig{grid-area:auto;position:absolute;inset:0 0 0 40%}
+}
+@media(orientation:landscape) and (max-height:520px){.read strong{font-size:36px}#sit{min-height:46px}.sheet{margin-top:8px;padding:12px 16px}input[type=range]{height:36px}}
+</style>
+</head>
+<body>
+<main>
+<section id="stage">
+  <div class="head">
+    <h1>低頭有多重</h1>
+    <p>拉滑桿，看脖子扛多重</p>
+  </div>
+  <div class="fig" id="fig">
+    <p id="msg">3D 小人準備中…</p>
+    <div class="views" id="views" role="group" aria-label="觀看角度"><button type="button" data-v="side" aria-pressed="true">側面</button><button type="button" data-v="back" aria-pressed="false">背面</button></div>
+  </div>
+  <div class="sheet">
+    <div class="read">
+      <p>頸椎約承受<br><strong id="kg">22</strong><small>公斤</small></p>
+      <p>腰椎壓力約站立的<br><strong id="ratio">1.7</strong><small>倍</small></p>
+    </div>
+    <div class="sl"><label for="neck">低頭角度</label><output id="neckO" for="neck"></output><input type="range" id="neck" min="0" max="60" step="1" value="45"></div>
+    <div class="sl"><label for="hunch">彎腰駝背</label><output id="hunchO" for="hunch"></output><input type="range" id="hunch" min="0" max="100" step="1" value="65"></div>
+    <div class="pre" id="pre" role="group" aria-label="常見姿勢">
+      <button type="button" data-p="phone">滑手機</button><button type="button" data-p="near">湊近螢幕</button><button type="button" data-p="sample">低頭看樣品</button>
+    </div>
+    <button type="button" id="sit">坐正，把重量放下</button>
+  </div>
+</section>
+
+<section class="more">
+  <h2>讓脖子和腰少扛一點</h2>
+  <div class="tips">
+    <div><h3>用電腦：螢幕墊高</h3><p>螢幕上緣和眼睛差不多高，離眼睛約一個手臂遠。筆電墊高後，另外接鍵盤。</p></div>
+    <div><h3>看樣品：把東西拿高</h3><p>樣品墊高或拿近眼前，燈光打亮，不用一直彎腰湊過去看。</p></div>
+    <div><h3>滑手機：舉高一點</h3><p>手機拿到接近眼睛的高度，手肘靠著桌面或身體，比較不累。</p></div>
+    <div><h3>坐著：屁股坐到底</h3><p>背靠椅背，腰後可以放小靠墊，兩腳踩平。再好的姿勢，也不要一直不動。</p></div>
+  </div>
+  <div class="act"><p>坐了 30 分鐘，起來動一動</p><a href="../winter-move/">跟著小人動 3 分鐘</a></div>
+  <div class="doc">
+    <h3>有這些情況，不要只靠調整姿勢</h3>
+    <ul>
+      <li>痠痛超過兩週沒有改善，或晚上痛到睡不著：找醫師檢查。</li>
+      <li>手或腳發麻、一直痛到手臂或小腿：儘快就醫。</li>
+      <li>手腳突然無力、走路不穩、大小便控制不住，或跨下發麻：立刻去急診。</li>
+    </ul>
+  </div>
+  <p class="src">數字是衛教用的估計值，每個人的體型和姿勢不同，不能拿來診斷。頸椎：Hansraj（2014）電腦模型，低頭 0、15、30、45、60 度約為 5、12、18、22、27 公斤，中間角度為推算。腰椎：Nachemson（1981）椎間盤壓力，以站立為 1 倍，不靠椅背坐正約 1.4 倍，坐著往前彎約 1.85 倍，中間為推算；不同研究測到的數值有差異。</p>
+  <p class="src">肌肉顏色是示意，越紅表示越吃力。富爾達勞工健康服務護理師製作</p>
+</section>
+</main>
+
+<script src="three-r160.min.js"></script>
+<script>
+{
+'use strict';
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,k)=>a+(b-a)*k,D=Math.PI/180;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- 數字 ---------- */
+const KG=[5,12,18,22,27];                       // 0、15、30、45、60 度
+const neckKg=a=>{const x=clamp(a/15,0,4),i=Math.min(3,Math.floor(x));return mix(KG[i],KG[i+1],x-i)};
+const backX=h=>1.4+.45*h;                       // h：0 坐正～1 彎到底
+
+const PRE={phone:{n:60,h:55,prop:1},near:{n:15,h:80,prop:0},sample:{n:45,h:70,prop:2}};
+const goal={n:45,h:.65,prop:2,yaw:0},cur={n:45,h:.65,yaw:0};
+let pick='sample',view='side';
+
+function ui(){
+  $('kg').textContent=Math.round(neckKg(goal.n));
+  $('ratio').textContent=backX(goal.h).toFixed(1);
+  $('neck').value=goal.n;$('hunch').value=Math.round(goal.h*100);
+  $('neckO').textContent=goal.n+' 度';
+  const w=goal.h<.1?'坐正':goal.h<.45?'有點駝':goal.h<.9?'明顯駝背':'彎到底';
+  $('hunchO').textContent=w;
+  $('hunch').setAttribute('aria-valuetext',w);$('neck').setAttribute('aria-valuetext',goal.n+' 度，頸椎約 '+Math.round(neckKg(goal.n))+' 公斤');
+  document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pick));
+  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+}
+$('neck').addEventListener('input',e=>{goal.n=+e.target.value;pick='';ui()});
+$('hunch').addEventListener('input',e=>{goal.h=e.target.value/100;pick='';ui()});
+$('pre').addEventListener('click',e=>{const k=e.target.dataset.p;if(!k)return;const p=PRE[k];goal.n=p.n;goal.h=p.h/100;goal.prop=p.prop;pick=k;ui()});
+$('sit').addEventListener('click',()=>{goal.n=0;goal.h=0;goal.prop=0;pick='';ui()});
+ui();
+
+/* ---------- 3D ---------- */
+function start(){
+  const T=THREE,fig=$('fig');
+  const R=new T.WebGLRenderer({antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','坐在桌前的半透明 3D 小人，可看到脊椎與肌肉');
+  fig.prepend(R.domElement);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(24,1,.1,60);
+
+  // 柔光箱：讓公仔表面有乾淨的反光
+  {
+    const e=new T.Scene();e.background=new T.Color('#8fa6b0');
+    const box=(c,k,x,y,z,w,h)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+    box('#ffffff',5,0,6,2,7,5);box('#fff1dc',3,-6,2,4,3,6);box('#ffffff',2,6,2,3,3,6);box('#d8c4a8',1,0,-6,0,12,12);
+    const g=new T.PMREMGenerator(R);scene.environment=g.fromScene(e,.04).texture;
+  }
+  scene.add(new T.HemisphereLight('#ffffff','#c9b7a5',.55));
+  const sun=new T.DirectionalLight('#fff4e4',1.7);sun.position.set(-2.4,6,4);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;
+  Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-5,near:.5,far:18});scene.add(sun);
+
+  const fill=new T.DirectionalLight('#fff3e8',.95);fill.position.set(5,1.2,5);scene.add(fill);
+
+  const mat=(c,r=.55,o)=>new T.MeshPhysicalMaterial({color:c,roughness:r,clearcoat:.25,clearcoatRoughness:.5,envMapIntensity:.55,...o});
+  const M={skin:mat('#ffcfb0'),hair:mat('#4a2f2c',.45),teal:mat('#2b8c86'),jean:mat('#34587e',.7),white:mat('#fbfaf5'),ink:mat('#16303b',.4),
+    wood:mat('#e9c79a',.6),bone:mat('#fff6e2',.5),cheek:new T.MeshBasicMaterial({color:'#ff9f8c',transparent:true,opacity:.7}),
+    screen:new T.MeshBasicMaterial({color:'#dff3f4'}),bag:mat('#fffdf6',.8),red:mat('#cf4229')};
+  const root=new T.Group();scene.add(root);
+  const add=(p,g,m,x=0,y=0,z=0,sh=1)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=!!sh;p.add(o);return o};
+  const ball=new T.SphereGeometry(1,40,28);
+  // 圓角方塊
+  const rbox=(w,h,d,r)=>{const s=new T.Shape(),x=w/2-r,y=h/2-r;s.absarc(x,y,r,0,Math.PI/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.absarc(-x,-y,r,Math.PI,1.5*Math.PI);s.absarc(x,-y,r,1.5*Math.PI,2*Math.PI);
+    const b=Math.min(r,.03,d/3),g=new T.ExtrudeGeometry(s,{depth:d-2*b,bevelSize:b,bevelThickness:b,bevelOffset:-b,bevelSegments:4,curveSegments:10});g.translate(0,0,-d/2+b);return g};
+  const cyl=(a,b,h,n=40)=>new T.CylinderGeometry(a,b,h,n);
+
+  /* 場景：圓台、圓凳、桌子 */
+  const FLOOR=-1.12;
+  add(root,cyl(2.05,2.05,.14,96),mat('#dccfba',.95,{envMapIntensity:.25,clearcoat:0}),.62,FLOOR-.07,0);
+  add(root,cyl(2.14,2.14,.1,96),M.teal,.62,FLOOR-.17,0);
+  const cushion=add(root,ball,M.teal,0,-.29,0);cushion.scale.set(.52,.13,.52);
+  add(root,cyl(.06,.06,.62),M.white,0,-.68,0);add(root,cyl(.38,.42,.07),M.white,0,FLOOR+.04,0);
+  const DESK=.46;
+  add(root,rbox(1.42,.08,1.5,.035),M.wood,1.58,DESK-.04,0);
+  for(const z of[-.6,.6])add(root,cyl(.04,.032,1.5),M.white,2.12,DESK-.08-.75,z);
+  add(root,cyl(.04,.032,1.5),M.white,1.25,DESK-.08-.75,-.62);
+
+  /* 道具：0 電腦、1 手機、2 樣品 */
+  const props=[0,1,2].map(()=>{const g=new T.Group();root.add(g);return g});
+  {
+    const g=props[0];g.position.set(1.85,DESK,0);
+    add(g,cyl(.2,.22,.035),M.ink,0,.018,0);add(g,rbox(.05,1.1,.1,.02),M.ink,.05,.57,0);
+    add(g,rbox(.06,.82,1.24,.025),M.ink,-.01,1.32,0);
+    const s=add(g,new T.PlaneGeometry(1.16,.74),M.screen,-.043,1.32,0,0);s.rotation.y=-Math.PI/2;
+    [[.2,.36,'#2b8c86'],[.06,.6,'#efb441'],[-.08,.46,'#a9c6d2']].forEach(([y,w,c])=>{const b=add(g,new T.PlaneGeometry(w,.07),new T.MeshBasicMaterial({color:c}),-.046,1.32+y,-.45+w/2,0);b.rotation.y=-Math.PI/2});
+    add(g,rbox(.28,.03,.8,.014),M.white,-.74,.016,0);
+    for(let i=0;i<3;i++)add(g,rbox(.06,.02,.7,.009),mat('#c6d7de'),-.82+i*.08,.038,0);
+  }
+  {const g=props[1];const p=add(g,rbox(.19,.36,.03,.03),M.ink);const s=add(p,new T.PlaneGeometry(.165,.32),M.screen,0,0,.017,0);s.castShadow=false}
+  {
+    const g=props[2];g.position.set(1.32,DESK,0);
+    add(g,rbox(.62,.02,.84,.009),M.teal,0,.01,0);
+    ['#cf4229','#efb441','#fbfaf5','#34587e','#a9c6d2'].forEach((c,i)=>{const h=new T.Group();h.position.set(-.16,.03+i*.013,-.02);h.rotation.y=(i-2)*.3;g.add(h);add(h,rbox(.44,.011,.15,.005),mat(c,.75),.2,0,0)});
+    add(g,cyl(.16,.14,.2),M.white,.6,.1,-.34);add(g,new T.TorusGeometry(.07,.02,10,24),M.white,.6,.11,-.17).rotation.y=Math.PI/2;
+  }
+
+  /* 可即時變形的管子：路徑點＋每圈半徑 */
+  class Tube{
+    constructor(rings,seg,m,rib=0){
+      this.n=rings;this.s=seg;this.rib=rib;const g=this.g=new T.BufferGeometry(),idx=[];
+      this.p=new Float32Array(rings*(seg+1)*3);g.setAttribute('position',new T.BufferAttribute(this.p,3));
+      for(let i=0;i<rings-1;i++)for(let j=0;j<seg;j++){const a=i*(seg+1)+j,b=a+seg+1;idx.push(a,b,a+1,b,b+1,a+1)}
+      g.setIndex(idx);this.mesh=new T.Mesh(g,m);this.mesh.frustumCulled=false;root.add(this.mesh);
+    }
+    // f(i) 回傳 [中心, 軸A, 軸B, 半徑A, 半徑B]
+    set(f){
+      let k=0;const p=this.p,s=this.s;
+      for(let i=0;i<this.n;i++){const[c,a,b,ra,rb]=f(i);
+        for(let j=0;j<=s;j++){const w=j/s*Math.PI*2,q=1+this.rib*Math.cos(w*7),x=Math.cos(w)*ra*q,y=Math.sin(w)*rb*q;
+          p[k++]=c.x+a.x*x+b.x*y;p[k++]=c.y+a.y*x+b.y*y;p[k++]=c.z+a.z*x+b.z*y}}
+      this.g.attributes.position.needsUpdate=true;this.g.computeVertexNormals();
+      const N=this.g.attributes.normal;                     // 縫合接縫的法線
+      for(let i=0;i<this.n;i++){const a=i*(s+1),b=a+s,x=N.getX(a)+N.getX(b),y=N.getY(a)+N.getY(b),z=N.getZ(a)+N.getZ(b),l=Math.hypot(x,y,z)||1;N.setXYZ(a,x/l,y/l,z/l);N.setXYZ(b,x/l,y/l,z/l)}
+    }
+  }
+  const V=(x,y,z)=>new T.Vector3(x,y,z);
+  // 沿任意路徑長出的管子（手臂、肌肉）
+  function along(t,pts,rad,flat=1){
+    const c=new T.CatmullRomCurve3(pts,false,'centripetal'),up=V(0,0,1),n=t.n-1;
+    t.set(i=>{const u=i/n,p=c.getPoint(u),d=c.getTangent(u),a=V().crossVectors(d,up);if(a.lengthSq()<1e-4)a.set(1,0,0);a.normalize();const b=V().crossVectors(d,a).normalize(),r=rad(u);return[p,b,a,r,r*flat]});
+  }
+
+  /* 果凍外套：邊緣較實、中間透明 */
+  const jelly=o=>{
+    const m=mat('#ffffff',.28,{transparent:true,depthWrite:false,envMapIntensity:.7,clearcoat:.6,clearcoatRoughness:.2,...o});
+    m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),1.7);diffuseColor.a=mix(.2,.93,clamp(fr*1.25,0.,1.));\n#include <opaque_fragment>')};
+    return m};
+  const jacket=jelly({color:'#f5b32e'}),shellMat=jelly({vertexColors:true});
+
+  /* 脊椎：0–4 腰椎、5–16 胸椎、17–23 頸椎 */
+  const N=24,LEN=i=>i<5?.108:i<17?.077:.062,SIZE=i=>i<5?mix(.112,.1,i/4):i<17?mix(.098,.07,(i-5)/11):mix(.066,.055,(i-17)/6);
+  const lathe=new T.LatheGeometry([[0,-.5],[.86,-.5],[1,-.42],[.98,-.3],[.82,0],[.98,.3],[1,.42],[.86,.5],[0,.5]].map(p=>new T.Vector2(...p)),28);
+  const spur=new T.CapsuleGeometry(.24,1,6,14),wing=new T.CapsuleGeometry(.2,1.9,6,14);
+  const bones=[];
+  for(let i=0;i<N;i++){
+    const g=new T.Group(),s=SIZE(i),L=LEN(i);root.add(g);
+    add(g,lathe,M.bone).scale.set(s,L*.72,s);
+    const a=add(g,spur,M.bone,-s*1.45,-s*.22,0);a.scale.setScalar(s*.85);a.rotation.z=Math.PI/2+(i<5?.12:.5);
+    const b=add(g,wing,M.bone,-s*.72,0,0);b.scale.setScalar(s*.8);b.rotation.x=Math.PI/2;
+    const dm=mat('#59b7c4',.35);const d=add(g,cyl(1,1,1,28),dm,0,L*.5,0);d.scale.set(s*.95,L*.3,s*.95);
+    bones.push({g,dm});
+  }
+  // 骨盆
+  const pel=new T.Group();root.add(pel);
+  const sac=add(pel,ball,M.bone,-.05,-.05,0);sac.scale.set(.09,.14,.12);
+  for(const z of[-1,1]){const w=add(pel,new T.TorusGeometry(.13,.05,14,30,4.4),M.bone,.06,-.03,z*.18);w.rotation.set(0,z*.5,.6);w.scale.set(1,1,1.1)}
+
+  /* 身體外殼 */
+  const shell=new Tube(64,56,shellMat);shell.mesh.renderOrder=5;
+  {const c=new Float32Array(shell.p.length),A=new T.Color('#f5b32e'),B=new T.Color('#ffc09a');let k=0;
+   for(let i=0;i<64;i++)for(let j=0;j<=56;j++){const q=i/63>.795?B:A;c[k++]=q.r;c[k++]=q.g;c[k++]=q.b}
+   shell.g.setAttribute('color',new T.BufferAttribute(c,3))}
+  // [脊椎位置, 半寬, 半深]
+  const PROF=[[-2.3,.05,.05],[-2.1,.27,.24],[-1.5,.4,.33],[0,.43,.35],[3,.385,.31],[7,.42,.33],[11,.47,.35],[14,.485,.33],[16,.42,.28],[17.4,.27,.215],[18.6,.185,.172],[21,.165,.16],[24,.17,.17]];
+  const prof=u=>{let i=0;while(i<PROF.length-2&&u>PROF[i+1][0])i++;const a=PROF[i],b=PROF[i+1];let k=clamp((u-a[0])/(b[0]-a[0]));k=k*k*(3-2*k)*.5+k*.5;return[mix(a[1],b[1],k),mix(a[2],b[2],k)]};
+
+  /* 肌肉 */
+  const COLD=new T.Color('#e79a8c'),HOT=new T.Color('#e0220f');
+  const mus=k=>{const m=mat('#e79a8c',.42,{clearcoat:.5});return{k,m,t:[-1,1].map(()=>{const t=new Tube(34,42,m,.05);t.mesh.castShadow=true;return t})}};
+  const neckM=mus('neck'),trapM=mus('trap'),upM=mus('up'),lowM=mus('low');
+
+  /* 手腳 */
+  const arms=[-1,1].map(s=>{const t=new Tube(44,28,jacket);t.mesh.renderOrder=s>0?6:4;const h=new T.Group();root.add(h);
+    const p=add(h,ball,M.skin);p.scale.set(.105,.07,.085);
+    for(let i=0;i<4;i++){const f=add(h,new T.CapsuleGeometry(.024,.07,6,12),M.skin,.105,-.012,(i-1.5)*.042);f.rotation.z=Math.PI/2-.25}
+    const th=add(h,new T.CapsuleGeometry(.026,.06,6,12),M.skin,.05,.01,-s*.085);th.rotation.set(0,s*.7,Math.PI/2);
+    const cuff=add(h,new T.TorusGeometry(.083,.026,12,28),M.teal,-.095,0,0);cuff.rotation.y=Math.PI/2;return{s,t,h}});
+  for(const z of[-.21,.21]){
+    const t=new Tube(60,30,M.jean);t.mesh.castShadow=t.mesh.receiveShadow=true;
+    along(t,[V(-.12,-.05,z*.8),V(.2,-.06,z),V(.72,-.04,z*1.05),V(.93,-.14,z*1.08),V(.96,-.4,z*1.08),V(.95,-.9,z*1.08)],u=>u<.02?.02:mix(.215,.135,clamp(u*1.05)));
+    const s=add(root,ball,M.white,1.05,FLOOR+.1,z*1.1);s.scale.set(.235,.115,.13);
+    const so=add(root,rbox(.46,.05,.25,.02),M.red,1.05,FLOOR+.027,z*1.1);so.castShadow=true;
+  }
+
+  /* 頭 */
+  const head=new T.Group();root.add(head);
+  const HR=.47,sk=add(head,ball,M.skin);sk.scale.set(HR,HR*.97,HR*.96);
+  const hair=new T.Group();head.add(hair);hair.rotation.z=1.02;
+  const cut=1.66,HX=HR+.04;add(hair,new T.SphereGeometry(HX,56,40,0,Math.PI*2,0,cut),M.hair);
+  const rim=add(hair,new T.TorusGeometry(Math.sin(cut)*(HX-.02),.034,14,60),M.hair,0,Math.cos(cut)*(HX-.02),0);rim.rotation.x=Math.PI/2;
+  // 側分瀏海、鬢角與丸子頭
+  for(const [az,el,ry,rz,tilt] of[[.5,.72,.27,.15,.35],[-.42,.78,.24,.14,-.4]]){const b=add(head,ball,M.hair);b.position.setFromSphericalCoords(HR-.035,Math.PI/2-el,Math.PI/2-az);b.lookAt(b.position.clone().multiplyScalar(2));b.rotateZ(-tilt);b.scale.set(ry,rz,.075)}
+  for(const z of[-1,1]){const b=add(head,ball,M.hair,.12,-.12,z*(HR-.03));b.scale.set(.045,.17,.05);b.rotation.z=.12}
+  const bun=add(head,ball,M.hair,-.56,.2,0);bun.scale.set(.2,.21,.21);
+  const tie=add(head,new T.TorusGeometry(.12,.036,12,32),M.teal,-.46,.165,0);tie.rotation.set(0,Math.PI/2,0);
+  const on=(az,el,r)=>V(Math.cos(el)*Math.cos(az)*r,Math.sin(el)*r,Math.cos(el)*Math.sin(az)*r);
+  const eyes=[],brows=[];
+  for(const s of[-1,1]){
+    const e=add(head,ball,M.ink);e.position.copy(on(s*.52,-.04,HR-.005));e.scale.set(.03,.052,.036);e.rotation.y=-s*.52;eyes.push(e);
+    const gl=add(e,ball,M.screen,.7,.45,.2,0);gl.scale.setScalar(.3);
+    const c=add(head,new T.CircleGeometry(.062,28),M.cheek,0,0,0,0);c.position.copy(on(s*.82,-.3,HR+.006));c.lookAt(c.position.clone().multiplyScalar(3));
+    const b=add(head,new T.CapsuleGeometry(.012,.075,6,10),M.hair);b.position.copy(on(s*.53,.17,HR+.004));brows.push([b,s]);
+    const ear=add(head,ball,M.skin,.0,-.07,s*(HR+.03));ear.scale.set(.07,.095,.045);
+  }
+  const nose=add(head,ball,M.skin);nose.position.copy(on(0,-.13,HR+.005));nose.scale.set(.035,.028,.034);
+  const mouth=new Tube(20,10,M.ink);head.add(mouth.mesh);
+  const sweat=add(head,ball,mat('#7cc9e8',.1),0,0,0);sweat.scale.set(.03,.05,.03);
+
+  /* 米袋：1 袋 5 公斤，堆在頭頂 */
+  const bagG=new T.SphereGeometry(1,48,32);{const p=bagG.attributes.position,q=(v,e)=>Math.sign(v)*Math.abs(v)**e;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);p.setXYZ(i,q(x,.5),q(y,.8)*(1-.35*Math.max(Math.abs(x),Math.abs(z))**6),q(z,.5))}bagG.computeVertexNormals()}
+  const lab=(()=>{const c=document.createElement('canvas');c.width=256;c.height=96;const g=c.getContext('2d');
+    const draw=()=>{g.fillStyle='#cf4229';g.fillRect(0,0,256,96);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='900 62px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';g.fillText('米 5kg',128,52)};draw();
+    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;document.fonts?.load('900 62px "Noto Sans TC"','米').then(()=>{draw();t.needsUpdate=true}).catch(()=>{});return new T.MeshStandardMaterial({map:t,roughness:.8,envMapIntensity:.5})})();
+  const BH=.168,bags=[...Array(6)].map((_,i)=>{const g=new T.Group();root.add(g);const b=add(g,bagG,M.bag);b.scale.set(.3,BH/2+.006,.24);
+    // 標籤往外鼓一點，貼著袋身
+    for(const s of[-1,1]){const pg=new T.PlaneGeometry(.29,.105,16,1),p=pg.attributes.position;for(let k=0;k<p.count;k++)p.setZ(k,-.2*p.getX(k)**2);const l=add(g,pg,lab,0,0,s*.246,0);if(s<0)l.rotation.y=Math.PI}
+    g.rotation.y=[.05,-.13,.1,-.06,.14,-.1][i];return g});
+
+  /* 標籤 */
+  const tags=[['neck','後頸肌肉'],['trap','肩頸（斜方肌）'],['low','下背肌肉']].map(([k,n])=>{const e=document.createElement('div');e.className='tag';e.innerHTML='<b>'+n+'<span></span></b><i></i><u></u>';fig.append(e);return{k,e,s:e.querySelector('span'),p:V()}});
+  const word=h=>h<.22?'放鬆':h<.5?'有點緊':h<.8?'吃力':'非常吃力';
+
+  /* ---------- 擺姿勢 ---------- */
+  const hand={x:1.2,y:DESK+.08,z:.2,r:0},propK=[0,0,1],heat={};
+  function pose(t){
+    const h=cur.h,n=cur.n;
+    // 每節的傾斜角（正值往前）
+    const l0=mix(16,-16,h),l1=mix(-12,20,h),t1=mix(20,50,h)+n*.12,c1=mix(-4,-14,h)+n*.92;
+    const breath=still?0:Math.sin(t*1.7)*.6;
+    const P=[],A=[];let p=V(-.1,.02,0);
+    for(let i=0;i<=N;i++){
+      let a;if(i<5)a=mix(l0,l1,i/4);else if(i<17){const k=(i-4)/12;a=mix(l1,t1,k)+breath*Math.sin(k*3)}else{const k=clamp((i-16)/7);a=mix(t1,c1,k*k*(3-2*k)*.6+k*.4)}
+      a*=D;P.push(p.clone());A.push(a);p=p.clone().add(V(Math.sin(a),Math.cos(a),0).multiplyScalar(LEN(Math.min(i,N-1))));
+    }
+    const at=u=>{ // 取任意高度的位置與方向
+      if(u<0){const a=A[0]*.4;return{p:P[0].clone().add(V(Math.sin(a),Math.cos(a),0).multiplyScalar(u*.1)),a}}
+      const i=Math.min(N-1,Math.floor(u)),k=Math.min(1,u-i);return{p:P[i].clone().lerp(P[i+1],k),a:mix(A[i],A[i+1],k)}};
+    const off=(u,b,z)=>{const q=at(u);return q.p.add(V(-Math.cos(q.a)*b,Math.sin(q.a)*b,z))}; // b：往背後
+    bones.forEach((b,i)=>{const q=at(i+.5);b.g.position.copy(q.p);b.g.rotation.z=-q.a});
+    pel.position.copy(P[0]);pel.rotation.z=-A[0]*.8;
+
+    heat.neck=clamp(n/60*.92+h*.1);heat.trap=clamp(n/60*.6+h*.42);heat.up=clamp(h*.6+n/60*.25);heat.low=clamp(h*.95);
+    bones.forEach((b,i)=>{const k=i<5?heat.low:i<16?heat.up*.5:heat.neck;b.dm.color.set('#59b7c4').lerp(HOT,k*k*.95);b.dm.emissive.copy(HOT);b.dm.emissiveIntensity=k*k*.35});
+
+    // 外殼：脊椎靠近背側
+    const ax=V(0,0,1);
+    shell.set(i=>{const u=mix(-2.3,23.6,i/63),q=at(u),[w,d]=prof(u),f=u>18?mix(.0,.0,0):0;
+      const o=u<16?d-.235:mix(d-.235,.0,clamp((u-16)/2.6))+f;
+      return[q.p.add(V(Math.cos(q.a)*o,-Math.sin(q.a)*o,0)),V(Math.cos(q.a),-Math.sin(q.a),0),ax,d,w]});
+
+    // 肌肉路徑
+    const belly=(r,m=.35)=>u=>r*(m+(1-m)*Math.sin(Math.PI*clamp(u,.02,.98))**.75)*(u<.01||u>.99?.05:1);
+    [-1,1].forEach((s,j)=>{
+      const path=(a,b,bk,z,c=7)=>Array.from({length:c},(_,i)=>{const k=i/(c-1);return off(mix(a,b,k),typeof bk==='function'?bk(k):bk,s*(typeof z==='function'?z(k):z))});
+      along(lowM.t[j],path(-.6,7.5,.1,k=>mix(.13,.1,k)),belly(.075*(1+heat.low*.18)));
+      along(upM.t[j],path(6.5,16.5,.095,.085,9),belly(.05));
+      along(neckM.t[j],path(16.2,23.8,k=>mix(.085,.075,k),k=>mix(.06,.075,k)),belly(.052*(1+heat.neck*.2)));
+      const a=off(21.5,.07,s*.09),b=off(18.4,.09,s*.14),c=off(16.4,.05,s*.3),e=off(15.2,-.05,s*.43);
+      along(trapM.t[j],[a,b,c,e],belly(.066*(1+heat.trap*.2),.3),.75);
+    });
+    for(const m of[neckM,trapM,upM,lowM]){const k=heat[m.k],pul=still?0:Math.sin(t*4)*.12*k;m.m.color.copy(COLD).lerp(HOT,k);m.m.emissive.copy(HOT);m.m.emissiveIntensity=clamp(k*.42+pul*k,0,.6)}
+
+    // 頭
+    const c=at(23.6),ha=n*D,up=V(Math.sin(ha),Math.cos(ha),0),fw=V(Math.cos(ha),-Math.sin(ha),0);
+    head.position.copy(c.p).addScaledVector(up,.36).addScaledVector(fw,.13);head.rotation.z=-ha;
+    const pain=Math.max(heat.neck,heat.low*.8);
+    const bl=!still&&t%3.7<.13?.12:1;eyes.forEach(e=>e.scale.y=mix(.054,.036,pain)*bl);
+    brows.forEach(([b,s])=>{b.rotation.set(0,0,0);b.rotation.order='YXZ';b.rotation.y=-s*.53;b.rotation.x=Math.PI/2-s*mix(-.12,.42,pain)*1});
+    along(mouth,Array.from({length:7},(_,i)=>{const k=i/3-1;return on(k*.17,-.335+mix(.075,-.05,pain)*(k*k-.4)+(pain>.55?Math.sin(k*7)*.02*(pain-.55)*2:0),HR+.002)}),()=>.011);
+    const sw=(t*.35)%1;sweat.visible=pain>.5;sweat.position.copy(on(.95,mix(.3,.02,still?.4:sw),HR+.03));
+
+    // 手臂（兩段 IK）
+    const tp=goal.prop===1?{x:.8,y:.86,z:.13,r:.75}:goal.prop===2?{x:1.17,y:DESK+.12,z:.2,r:-.15}:{x:1.06,y:DESK+.12,z:.2,r:-.1};
+    const kf=still||!t?1:.13;for(const k in hand)hand[k]=mix(hand[k],tp[k],kf);
+    arms.forEach(({s,t:tb,h:hd})=>{
+      const sh=off(14.6,-.09,s*.47),g=V(hand.x-.1,hand.y,s*hand.z),U=.62,F=.62,d=g.clone().sub(sh),L=Math.min(d.length(),(U+F)*.985);d.normalize();
+      const w=sh.clone().addScaledVector(d,L),c=(U*U+L*L-F*F)/(2*L),hh=Math.sqrt(Math.max(0,U*U-c*c)),pole=V(-.35,-1,s*.35);pole.addScaledVector(d,-pole.dot(d)).normalize();
+      const el=sh.clone().addScaledVector(d,c).addScaledVector(pole,hh);
+      const inn=sh.clone().add(V(0,.045,-s*.1));
+      along(tb,[inn,sh.clone().lerp(el,.12),sh.clone().lerp(el,.6),el,el.clone().lerp(w,.45),w],u=>u<.012?.03:mix(.158,.082,u**.75));
+      const dir=w.clone().sub(el).normalize();
+      hd.position.copy(w).addScaledVector(dir,.085);hd.rotation.set(0,s*Math.atan2(hand.z<.17?.3:.1,1),mix(Math.atan2(dir.y,dir.x),hand.r,.45),'YZX');
+    });
+    props.forEach((g,i)=>{propK[i]=mix(propK[i],goal.prop===i?1:0,still||!t?1:.16);const k=propK[i];g.visible=k>.02;g.scale.setScalar(Math.max(k,.001))});
+    props[1].position.set(hand.x+.09,hand.y+.13,0);props[1].rotation.set(0,-Math.PI/2,0);props[1].children[0].rotation.x=-.55;
+
+    // 米袋永遠疊在頭的最高點
+    const kg=neckKg(n)/5;let y=head.position.y+HR+.035;
+    bags.forEach((b,i)=>{const k=clamp(kg-i),v=k<.08?0:k;b.visible=v>0;const f=mix(.55,1,v);b.scale.set(f,Math.max(v,.35),f);const e=BH*Math.max(v,.35);
+      const sway=still?0:Math.sin(t*1.7+i*.5)*.006*i;b.position.set(head.position.x+sway+[0,.03,-.02,.025,-.03,.01][i],y+e/2,0);if(v)y+=e*.95});
+
+    tags[0].p.copy(off(20.5,.13,.06));tags[1].p.copy(off(16.6,.12,.24));tags[2].p.copy(off(3,.18,.13));
+  }
+
+  /* ---------- 鏡頭與畫面 ---------- */
+  let W=0,H=0,headH=0;
+  function size(){W=fig.clientWidth;H=fig.clientHeight;headH=document.querySelector('.head').offsetHeight;if(!W||!H)return;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+  const ro=new ResizeObserver(size);ro.observe(fig);size();
+  const SIDE=.26,BACK=-1.12;goal.yaw=cur.yaw=SIDE;
+  const v=V(),cold=new T.Color('#c9dfe9'),warm=new T.Color('#f4c3ae'),bg=new T.Color();
+  let sky='';
+  function frame(ms){
+    const t=ms/1000,k=still?1:.11;
+    cur.n=mix(cur.n,goal.n,k);cur.h=mix(cur.h,goal.h,k);cur.yaw=mix(cur.yaw,goal.yaw,k);
+    if(Math.abs(cur.n-goal.n)<.02)cur.n=goal.n;
+    pose(t);
+    const a=cam.aspect,tan=Math.tan(12*D),wide=a>1.05,vis=wide?Math.max(4.75,3.7/a):Math.max(4.5,3.5/a),low=wide?-1.42:Math.max(-1.42,3.16-vis+headH/H*vis),need=vis/2/tan,cx=.42*Math.cos(cur.yaw),y=low+vis/2;
+    const dx=Math.sin(cur.yaw),dz=Math.cos(cur.yaw);
+    cam.position.set(cx+dx*need,y+need*.1,dz*need);cam.lookAt(cx,y,0);
+    R.render(scene,cam);
+    bg.copy(cold).lerp(warm,clamp(Math.max(heat.neck,heat.low*.85)*1.05-.05));const s='#'+bg.getHexString();if(s!==sky){sky=s;document.documentElement.style.setProperty('--sky',s)}
+    // 標籤避免互相重疊
+    let last=-99;
+    tags.map(g=>{v.copy(g.p).project(cam);return{g,x:(v.x+1)/2*W,y:(1-v.y)/2*H}}).sort((a,b)=>a.y-b.y).forEach(({g,x,y})=>{
+      const h=heat[g.k];g.s.textContent=word(h);g.e.classList.toggle('hot',h>=.5);
+      const w=g.bw||(g.bw=g.e.firstChild.offsetWidth),line=clamp(x-w-14,8,W>700?70:44);g.e.style.setProperty('--w',line+'px');
+      const yy=Math.max(y,last+50);last=yy;g.e.style.transform=`translate(${x-w-line-4}px,${yy-23}px)`;
+    });
+  }
+  document.fonts?.ready.then(()=>tags.forEach(g=>g.bw=0));
+  let seen=true,raf=0;
+  const loop=ms=>{raf=0;frame(ms);if(seen&&!document.hidden)raf=requestAnimationFrame(loop)};
+  const go=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+  const io=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)go()});io.observe(fig);
+  document.addEventListener('visibilitychange',go);
+  frame(0);$('msg').remove();go();
+
+  /* 轉動 */
+  let drag=null;
+  fig.addEventListener('pointerdown',e=>{if(e.target.closest('.views'))return;drag={x:e.clientX,y:goal.yaw};fig.setPointerCapture(e.pointerId)});
+  fig.addEventListener('pointermove',e=>{if(!drag)return;goal.yaw=clamp(drag.y-(e.clientX-drag.x)*.009,-1.9,1.2);if(Math.abs(e.clientX-drag.x)>6&&view){view='';ui()}});
+  for(const n of['pointerup','pointercancel'])fig.addEventListener(n,()=>drag=null);
+  $('views').addEventListener('click',e=>{const k=e.target.dataset.v;if(!k)return;view=k;goal.yaw=k==='side'?SIDE:BACK;ui()});
+}
+try{start()}catch(e){console.error(e);const m=$('msg');if(m)m.textContent='這支手機或瀏覽器無法顯示 3D 小人，下面的滑桿和數字仍可使用。';$('views').hidden=true}
+}
+</script>
+</body>
+</html>
