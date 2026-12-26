@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>低頭有多重</title>
-<meta name="claude:search" content="互動式 3D 坐姿模型。拖曳滑桿調整低頭角度與彎腰駝背程度，半透明的 3D 小人會跟著彎，顯示頸椎約承受幾公斤、腰椎壓力約為站立的幾倍，以及哪些肌肉變紅吃力。頭頂用米袋堆疊呈現重量，另附坐姿調整建議與就醫提醒。">
+<meta name="claude:search" content="互動式 3D 坐姿模型。拖曳滑桿調整低頭角度與彎腰駝背程度，半透明的 3D 小人會跟著彎，顯示頸椎約承受幾公斤、腰椎壓力約為站立的幾倍，以及哪些肌肉變紅吃力。頭頂用米袋堆疊呈現重量，另附坐姿調整建議與就醫提醒，還有滑手機番外篇：馬桶上、搭車時、配飯看、沙發上四個場景，拉高手機就能看脖子變輕鬆。">
 <meta name="description" content="拉一拉滑桿，看看低頭時脖子扛了幾公斤。">
 <meta name="theme-color" content="#c9dfe9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,6 +36,9 @@ h1{font-size:clamp(34px,9.4vw,46px);letter-spacing:.02em}
 .tag i{width:var(--w,26px);height:2px;background:var(--ink)}
 .tag u{width:9px;height:9px;border-radius:9px;background:#fff;border:2px solid var(--ink);margin-left:-1px}
 .tag.hot b{background:var(--go);color:#fff}.tag.hot b span{color:#fff}
+.swap{position:absolute;right:16px;top:20px;pointer-events:auto;background:var(--ink);color:#fff;font-size:15px;padding:0 16px;border-radius:99px;min-height:44px}
+.say{position:absolute;white-space:pre-line;left:0;top:0;width:max-content;max-width:6.4em;background:#fff;border-radius:14px 14px 14px 3px;padding:7px 10px;font-size:14px;font-weight:700;line-height:1.35;pointer-events:none}
+[hidden]{display:none!important}
 .views{position:absolute;right:16px;bottom:14px;display:flex;background:#ffffffd9;border-radius:14px;padding:3px}
 .views button{min-height:44px;min-width:58px;background:none;border-radius:11px;font-size:15px}
 .views [aria-pressed=true]{background:var(--ink);color:#fff}
@@ -51,19 +54,26 @@ h1{font-size:clamp(34px,9.4vw,46px);letter-spacing:.02em}
 input[type=range]{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:-4px 0 0;background:none;cursor:pointer;touch-action:pan-y}
 input::-webkit-slider-runnable-track{height:12px;border-radius:12px;background:linear-gradient(90deg,#2b8c86,#efb441 45%,#d4472b)}
 input::-moz-range-track{height:12px;border-radius:12px;background:linear-gradient(90deg,#2b8c86,#efb441 45%,#d4472b)}
+#lift::-webkit-slider-runnable-track{background:linear-gradient(270deg,#2b8c86,#efb441 55%,#d4472b)}
+#lift::-moz-range-track{background:linear-gradient(270deg,#2b8c86,#efb441 55%,#d4472b)}
+#hours::-webkit-slider-runnable-track{background:linear-gradient(90deg,#c9c5e6,#5a5296)}
+#hours::-moz-range-track{background:linear-gradient(90deg,#c9c5e6,#5a5296)}
 input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
 input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
 .pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}
 .pre button{background:#e6eef1;font-size:clamp(14px,4vw,16px);padding:0 2px;white-space:nowrap}
 .pre button:not([aria-pressed=true]):hover{background:#d7e4e9}
 .pre [aria-pressed=true]{background:var(--ink);color:#fff}
-#sit{width:100%;background:var(--go);color:#fff;font-size:20px;min-height:56px}
-#sit:hover{background:#9d2d18}
+#four{grid-template-columns:repeat(4,1fr)}
+#sit,#raise{width:100%;background:var(--go);color:#fff;font-size:20px;min-height:56px}
+#sit:hover,#raise:hover{background:#9d2d18}
 
 .more{background:#fff;padding:26px max(20px,calc(50vw - 560px)) 40px}
 .more h2{font-size:clamp(28px,7vw,40px);margin-bottom:18px}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px}
 .tips h3{font-size:20px;margin-bottom:4px}
+.extra{margin-bottom:34px;background:#dcd9ef;border-radius:20px;padding:22px 20px}
+.extra>p{margin-bottom:16px}
 .act{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:28px 0;background:#efb441;border-radius:20px;padding:20px}
 .act p{font-size:20px;font-weight:900}
 .act a{background:var(--ink);color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:12px 22px}
@@ -79,15 +89,16 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
  .sheet{grid-area:2/1;border-radius:24px;margin:18px 0 0 clamp(20px,5vw,72px);padding:22px}
  .fig{grid-area:auto;position:absolute;inset:0 0 0 40%}
 }
-@media(orientation:landscape) and (max-height:520px){.read strong{font-size:36px}#sit{min-height:46px}.sheet{margin-top:8px;padding:12px 16px}input[type=range]{height:36px}}
+@media(orientation:landscape) and (max-height:520px){.read strong{font-size:36px}#sit,#raise{min-height:46px}.sheet{margin-top:8px;padding:12px 16px}input[type=range]{height:36px}}
 </style>
 </head>
 <body>
 <main>
 <section id="stage">
   <div class="head">
-    <h1>低頭有多重</h1>
-    <p>拉滑桿，看脖子扛多重</p>
+    <h1 id="ttl">低頭有多重</h1>
+    <p id="sub">拉滑桿，看脖子扛多重</p>
+    <button type="button" class="swap" id="swap">番外篇</button>
   </div>
   <div class="fig" id="fig">
     <p id="msg">3D 小人準備中…</p>
@@ -96,18 +107,38 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
   <div class="sheet">
     <div class="read">
       <p>頸椎約承受<br><strong id="kg">22</strong><small>公斤</small></p>
-      <p>腰椎壓力約站立的<br><strong id="ratio">1.7</strong><small>倍</small></p>
+      <p><span id="r2">腰椎壓力約站立的</span><br><strong id="ratio">1.7</strong><small id="r2u">倍</small></p>
     </div>
+    <div id="main">
     <div class="sl"><label for="neck">低頭角度</label><output id="neckO" for="neck"></output><input type="range" id="neck" min="0" max="60" step="1" value="45"></div>
     <div class="sl"><label for="hunch">彎腰駝背</label><output id="hunchO" for="hunch"></output><input type="range" id="hunch" min="0" max="100" step="1" value="65"></div>
     <div class="pre" id="pre" role="group" aria-label="常見姿勢">
       <button type="button" data-p="phone">滑手機</button><button type="button" data-p="near">湊近螢幕</button><button type="button" data-p="paper">低頭看文件</button>
     </div>
     <button type="button" id="sit">坐正，把重量放下</button>
+    </div>
+    <div id="bonus" hidden>
+    <div class="sl"><label for="lift">手機拿多高</label><output id="liftO" for="lift"></output><input type="range" id="lift" min="0" max="100" step="1" value="10"></div>
+    <div class="sl"><label for="hours">一天滑多久</label><output id="hoursO" for="hours"></output><input type="range" id="hours" min="0.5" max="10" step="0.5" value="3"></div>
+    <div class="pre" id="four" role="group" aria-label="滑手機的地方">
+      <button type="button" data-s="wc">馬桶上</button><button type="button" data-s="bus">搭車時</button><button type="button" data-s="eat">配飯看</button><button type="button" data-s="sofa">沙發上</button>
+    </div>
+    <button type="button" id="raise">把手機舉到眼前</button>
+    </div>
   </div>
 </section>
 
 <section class="more">
+  <div class="extra" id="extra" hidden>
+    <h2>番外篇：手機照滑，脖子少扛</h2>
+    <p>不用戒手機，換個拿法就差很多。</p>
+    <div class="tips">
+      <div><h3>手舉痠了就找靠山</h3><p>手肘靠著抱枕、包包或桌面，手機就能拿高，手也比較不累。</p></div>
+      <div><h3>上廁所：手機留在外面</h3><p>坐馬桶太久容易長痔瘡，腳也會麻。上完就起來。</p></div>
+      <div><h3>配飯看：手機立起來</h3><p>用支架立在前面，頭不用一直低。麵也記得趁熱吃。</p></div>
+      <div><h3>每看完一段，抬頭一下</h3><p>看看遠方，肩膀轉一轉。走路和過馬路時，手機先收起來。</p></div>
+    </div>
+  </div>
   <h2>讓脖子和腰少扛一點</h2>
   <div class="tips">
     <div><h3>用電腦：螢幕墊高</h3><p>螢幕上緣和眼睛差不多高，離眼睛約一個手臂遠。筆電墊高後，另外接鍵盤。</p></div>
@@ -124,7 +155,7 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
       <li>手腳突然無力、走路不穩、大小便控制不住，或跨下發麻：立刻去急診。</li>
     </ul>
   </div>
-  <p class="src">數字是衛教用的估計值，每個人的體型和姿勢不同，不能拿來診斷。頸椎：Hansraj（2014）電腦模型，低頭 0、15、30、45、60 度約為 5、12、18、22、27 公斤，中間角度為推算。腰椎：Nachemson（1981）椎間盤壓力，以站立為 1 倍，不靠椅背坐正約 1.4 倍，坐著往前彎約 1.85 倍，中間為推算；不同研究測到的數值有差異。</p>
+  <p class="src">數字是衛教用的估計值，每個人的體型和姿勢不同，不能拿來診斷。頸椎：Hansraj（2014）電腦模型，低頭 0、15、30、45、60 度約為 5、12、18、22、27 公斤，中間角度為推算。腰椎：Nachemson（1981）椎間盤壓力，以站立為 1 倍，不靠椅背坐正約 1.4 倍，坐著往前彎約 1.85 倍，中間為推算；不同研究測到的數值有差異。番外篇的天數是「每天時數 × 365 ÷ 24」換算，手機高度對應的低頭角度為示意。</p>
   <p class="src">肌肉顏色是示意，越紅表示越吃力。勞工健康服務護理師製作</p>
 </section>
 </main>
@@ -143,25 +174,49 @@ const neckKg=a=>{const x=clamp(a/15,0,4),i=Math.min(3,Math.floor(x));return mix(
 const backX=h=>1.4+.45*h;                       // h：0 坐正～1 彎到底
 
 const PRE={phone:{n:60,h:55,prop:1},near:{n:15,h:80,prop:0},paper:{n:45,h:70,prop:2}};
-const goal={n:45,h:.65,prop:2,yaw:0},cur={n:45,h:.65,yaw:0};
-let pick='paper',view='side';
+const goal={n:45,h:.65,prop:2,yaw:0,set:'work'},cur={n:45,h:.65,yaw:0};
+let pick='paper',view='side',bonus=false,spot='sofa',saved=null;
+const SPOT={wc:{h:.8,say:'腳麻了\n才想起來'},bus:{h:.55,say:'啊，\n坐過站了'},eat:{h:.6,say:'麵都涼了'},sofa:{h:.95,say:'說好只看\n五分鐘'}};
+function phone(){ // 番外篇：手機越低，頭越低、背越彎
+  const k=1-$('lift').value/100;goal.n=Math.round(60*k);goal.h=SPOT[spot].h*k;goal.prop=1;goal.set=spot}
+function mode(on){
+  if(on===bonus)return;bonus=on;
+  if(on){saved={n:goal.n,h:goal.h,prop:goal.prop};phone()}else Object.assign(goal,saved,{set:'work'});
+  $('main').hidden=on;$('bonus').hidden=$('extra').hidden=!on;
+  $('ttl').textContent=on?'低頭滑手機':'低頭有多重';$('sub').textContent=on?'下班了，脖子還在加班':'拉滑桿，看脖子扛多重';
+  $('swap').textContent=on?'回正篇':'番外篇';$('r2').textContent=on?'一年下來滑了約':'腰椎壓力約站立的';$('r2u').textContent=on?'天':'倍';
+  ui()}
 
 function ui(){
   $('kg').textContent=Math.round(neckKg(goal.n));
-  $('ratio').textContent=backX(goal.h).toFixed(1);
+  const hr=+$('hours').value,lift=+$('lift').value;
+  $('ratio').textContent=bonus?Math.round(hr*365/24):backX(goal.h).toFixed(1);
+  if(bonus){
+    $('hoursO').textContent=hr+' 小時';$('liftO').textContent=lift<20?'放在腿上':lift<50?'肚子前':lift<80?'胸口前':'眼睛前';
+    $('hours').setAttribute('aria-valuetext',hr+' 小時');$('lift').setAttribute('aria-valuetext',$('liftO').textContent+'，頸椎約 '+Math.round(neckKg(goal.n))+' 公斤');
+    document.querySelectorAll('#four button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===spot));return views()}
   $('neck').value=goal.n;$('hunch').value=Math.round(goal.h*100);
   $('neckO').textContent=goal.n+' 度';
   const w=goal.h<.1?'坐正':goal.h<.45?'有點駝':goal.h<.9?'明顯駝背':'彎到底';
   $('hunchO').textContent=w;
   $('hunch').setAttribute('aria-valuetext',w);$('neck').setAttribute('aria-valuetext',goal.n+' 度，頸椎約 '+Math.round(neckKg(goal.n))+' 公斤');
   document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pick));
+  views()}
+function views(){
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
 }
 $('neck').addEventListener('input',e=>{goal.n=+e.target.value;pick='';ui()});
 $('hunch').addEventListener('input',e=>{goal.h=e.target.value/100;pick='';ui()});
 $('pre').addEventListener('click',e=>{const k=e.target.dataset.p;if(!k)return;const p=PRE[k];goal.n=p.n;goal.h=p.h/100;goal.prop=p.prop;pick=k;ui()});
 $('sit').addEventListener('click',()=>{goal.n=0;goal.h=0;goal.prop=0;pick='';ui()});
-ui();
+$('lift').addEventListener('input',()=>{phone();ui()});$('hours').addEventListener('input',ui);
+$('four').addEventListener('click',e=>{const k=e.target.dataset.s;if(!k)return;spot=k;$('lift').value=10;phone();ui()});
+$('raise').addEventListener('click',()=>{$('lift').value=100;phone();ui()});
+// 網址加 #phone 可直接打開番外篇
+const byHash=()=>mode(location.hash==='#phone');
+$('swap').addEventListener('click',()=>{const on=!bonus;try{history.replaceState(null,'',on?'#phone':location.pathname+location.search)}catch(e){}mode(on)});
+addEventListener('hashchange',byHash);
+ui();byHash();
 
 /* ---------- 3D ---------- */
 function start(){
@@ -203,12 +258,43 @@ function start(){
   const FLOOR=-1.12;
   add(root,cyl(2.05,2.05,.14,96),mat('#dccfba',.95,{envMapIntensity:.25,clearcoat:0}),.62,FLOOR-.07,0);
   add(root,cyl(2.14,2.14,.1,96),M.teal,.62,FLOOR-.17,0);
-  const cushion=add(root,ball,M.teal,0,-.29,0);cushion.scale.set(.52,.13,.52);
-  add(root,cyl(.06,.06,.62),M.white,0,-.68,0);add(root,cyl(.38,.42,.07),M.white,0,FLOOR+.04,0);
-  const DESK=.46;
-  add(root,rbox(1.42,.08,1.5,.035),M.wood,1.58,DESK-.04,0);
-  for(const z of[-.6,.6])add(root,cyl(.04,.032,1.5),M.white,2.12,DESK-.08-.75,z);
-  add(root,cyl(.04,.032,1.5),M.white,1.25,DESK-.08-.75,-.62);
+  const DESK=.46,set={};for(const k of['stool','desk','wc','bus','eat','sofa']){set[k]=new T.Group();root.add(set[k])}
+  {
+    let g=set.stool;const c=add(g,ball,M.teal,0,-.29,0);c.scale.set(.52,.13,.52);
+    add(g,cyl(.06,.06,.62),M.white,0,-.68,0);add(g,cyl(.38,.42,.07),M.white,0,FLOOR+.04,0);
+    g=set.desk;add(g,rbox(1.42,.08,1.5,.035),M.wood,1.58,DESK-.04,0);
+    for(const z of[-.6,.6])add(g,cyl(.04,.032,1.5),M.white,2.12,DESK-.08-.75,z);
+    add(g,cyl(.04,.032,1.5),M.white,1.25,DESK-.08-.75,-.62);
+    const turn=(p,m,x,y,z)=>add(p,new T.LatheGeometry(p.pts.map(q=>new T.Vector2(...q)),48),m,x,y,z);
+    // 馬桶、水箱、捲筒衛生紙
+    g=set.wc;g.pts=[[0,-.92],[.3,-.92],[.31,-.86],[.23,-.6],[.25,-.45],[.44,-.3],[.47,-.24],[0,-.22]];turn(g,M.white,.02,0,0).scale.set(1.12,1,.95);
+    const seat=add(g,new T.TorusGeometry(.4,.05,14,48),M.teal,.02,-.21,0);seat.rotation.x=Math.PI/2;seat.scale.set(1.12,.95,1);
+    add(g,rbox(.3,.74,.92,.07),M.white,-.75,.12,0);add(g,rbox(.36,.07,.98,.03),M.white,-.75,.52,0);add(g,cyl(.07,.07,.04),M.teal,-.75,.57,0);
+    add(g,rbox(.3,.7,.5,.06),M.white,-.72,-.6,0);
+    add(g,cyl(.025,.025,1.1),M.ink,1.72,FLOOR+.55,-.5);add(g,cyl(.18,.2,.04),M.ink,1.72,FLOOR+.02,-.5);
+    const roll=add(g,cyl(.16,.16,.26),M.white,1.72,-.1,-.32);roll.rotation.x=Math.PI/2;const core=add(g,cyl(.055,.055,.27),M.wood,1.72,-.1,-.32);core.rotation.x=Math.PI/2;
+    add(g,rbox(.012,.26,.24,.004),M.white,1.56,-.24,-.32);
+    // 車上座椅、扶手桿、腳邊提袋
+    g=set.bus;add(g,rbox(.86,.14,2.3,.06),M.teal,-.05,-.28,0);const bk=add(g,rbox(.14,1.02,2.3,.06),M.teal,-.68,.2,0);bk.rotation.z=.1;
+    add(g,rbox(.5,.7,2.1,.05),M.white,-.2,-.72,0);
+    add(g,cyl(.045,.045,3.7),M.bag.clone(),1.75,FLOOR+1.85,-.6).material.color.set('#efb441');
+    add(g,rbox(.5,.5,.26,.05),M.red,1.72,FLOOR+.25,.35);const hd=add(g,new T.TorusGeometry(.13,.02,10,28,Math.PI),M.ink,1.72,FLOOR+.5,.35);hd.castShadow=true;
+    // 一碗麵
+    g=set.eat;g.position.set(1.5,DESK,0);g.pts=[[0,0],[.13,0],[.14,.04],[.24,.12],[.3,.26],[.28,.26],[.22,.14],[0,.1]];turn(g,M.red,0,0,0);
+    add(g,cyl(.262,.24,.03),M.bag.clone(),0,.2,0).material.color.set('#e8b765');
+    for(let i=0;i<6;i++){const n=add(g,new T.TorusGeometry(.07+i%3*.045,.014,8,30),M.bone,(i%2-.5)*.1,.222+i*.004,(i%3-1)*.06);n.rotation.x=Math.PI/2+(i-2.5)*.04}
+    const egg=add(g,ball,M.white,-.1,.235,.12);egg.scale.set(.075,.03,.06);const yolk=add(g,ball,M.wood,-.1,.255,.12);yolk.scale.set(.035,.018,.035);yolk.material=mat('#f2a13a');
+    for(const z of[.0,.05]){const c=add(g,cyl(.013,.009,.72,12),M.ink,.12,.29,-.1+z);c.rotation.set(0,.25,1.42)}
+    // 沙發、抱枕、立燈
+    g=set.sofa;const plum=mat('#6f69a8',.8),plum2=mat('#8a84c0',.8);
+    add(g,rbox(1.2,.42,2.2,.12),plum,-.12,-.42,0);const sb=add(g,rbox(.36,1.5,2.2,.14),plum,-.84,.06,0);sb.rotation.z=.12;
+    add(g,rbox(1.25,.82,.28,.12),plum2,-.15,-.34,-1.12);
+    for(const x of[-.7,.36])for(const z of[-.95,.95])add(g,cyl(.045,.03,.48),M.wood,x,FLOOR+.24,z);
+    const pil=add(g,rbox(.2,.56,.56,.09),M.bag.clone(),-.42,.08,-.72);pil.material.color.set('#efb441');pil.rotation.z=.25;
+    add(g,cyl(.028,.028,2.7),M.ink,1.75,FLOOR+1.35,-.75);add(g,cyl(.26,.28,.05),M.ink,1.75,FLOOR+.03,-.75);
+    const sh=add(g,new T.CylinderGeometry(.2,.36,.4,40,1,true),new T.MeshBasicMaterial({color:'#ffe9b0',side:2}),1.75,FLOOR+2.8,-.75,0);sh.castShadow=false;
+  }
+  const WITH={work:['stool','desk'],wc:['wc'],bus:['bus'],eat:['stool','desk','eat'],sofa:['sofa']},setK={stool:1,desk:1,wc:0,bus:0,eat:0,sofa:0};
 
   /* 道具：0 電腦、1 手機、2 文件 */
   const props=[0,1,2].map(()=>{const g=new T.Group();root.add(g);return g});
@@ -348,6 +434,7 @@ function start(){
 
   /* 標籤 */
   const tags=[['neck','後頸'],['trap','肩頸'],['low','下背']].map(([k,n])=>{const e=document.createElement('div');e.className='tag';e.innerHTML='<b>'+n+'<span></span></b><i></i><u></u>';fig.append(e);return{k,e,s:e.querySelector('span'),p:V()}});
+  const say=document.createElement('div');say.className='say';say.hidden=true;fig.append(say);
   const word=h=>h<.22?'放鬆':h<.5?'有點緊':h<.8?'吃力':'非常吃力';
 
   /* ---------- 擺姿勢 ---------- */
@@ -400,7 +487,7 @@ function start(){
     const sw=(t*.35)%1;sweat.visible=pain>.5;sweat.position.copy(on(.95,mix(.3,.02,still?.4:sw),HR+.03));
 
     // 手臂（兩段 IK）
-    const tp=goal.prop===1?{x:.8,y:.86,z:.13,r:.75}:goal.prop===2?{x:1.17,y:DESK+.12,z:.2,r:-.15}:{x:1.06,y:DESK+.12,z:.2,r:-.1};
+    const up1=1-clamp(n/60),tp=goal.set!=='work'?{x:mix(.8,.93,up1),y:mix(.74,1.72,up1),z:.13,r:mix(.7,1.1,up1)}:goal.prop===1?{x:.8,y:.86,z:.13,r:.75}:goal.prop===2?{x:1.17,y:DESK+.12,z:.2,r:-.15}:{x:1.06,y:DESK+.12,z:.2,r:-.1};
     const kf=still||!t?1:.13;for(const k in hand)hand[k]=mix(hand[k],tp[k],kf);
     arms.forEach(({s,t:tb,h:hd})=>{
       const sh=off(14.6,-.09,s*.47),g=V(hand.x-.1,hand.y,s*hand.z),U=.62,F=.62,d=g.clone().sub(sh),L=Math.min(d.length(),(U+F)*.985);d.normalize();
@@ -412,7 +499,8 @@ function start(){
       hd.position.copy(w).addScaledVector(dir,.085);hd.rotation.set(0,s*Math.atan2(hand.z<.17?.3:.1,1),mix(Math.atan2(dir.y,dir.x),hand.r,.45),'YZX');
     });
     props.forEach((g,i)=>{propK[i]=mix(propK[i],goal.prop===i?1:0,still||!t?1:.16);const k=propK[i];g.visible=k>.02;g.scale.setScalar(Math.max(k,.001))});
-    props[1].position.set(hand.x+.09,hand.y+.13,0);props[1].rotation.set(0,-Math.PI/2,0);props[1].children[0].rotation.x=-.55;
+    props[1].position.set(hand.x+.09,hand.y+.13,0);props[1].rotation.set(0,-Math.PI/2,0);props[1].children[0].rotation.x=goal.set==='work'?-.55:mix(-.7,-.08,up1);
+    for(const k in set){setK[k]=mix(setK[k],WITH[goal.set].includes(k)?1:0,still||!t?1:.2);set[k].visible=setK[k]>.03;set[k].scale.setScalar(Math.max(setK[k],.001))}
 
     // 米袋永遠疊在頭的最高點
     const kg=neckKg(n)/5;let y=head.position.y+HR+.035;
@@ -427,7 +515,7 @@ function start(){
   function size(){W=fig.clientWidth;H=fig.clientHeight;headH=document.querySelector('.head').offsetHeight;if(!W||!H)return;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
   const ro=new ResizeObserver(size);ro.observe(fig);size();
   const SIDE=.26,BACK=-1.12;goal.yaw=cur.yaw=SIDE;
-  const v=V(),cold=new T.Color('#c9dfe9'),warm=new T.Color('#f4c3ae'),bg=new T.Color();
+  const v=V(),cold=new T.Color('#c9dfe9'),dusk=new T.Color('#cbc9e8'),base=cold.clone(),warm=new T.Color('#f4c3ae'),bg=new T.Color();
   let sky='';
   function frame(ms){
     const t=ms/1000,k=still?1:.11;
@@ -438,7 +526,11 @@ function start(){
     const dx=Math.sin(cur.yaw),dz=Math.cos(cur.yaw);
     cam.position.set(cx+dx*need,y+need*.1,dz*need);cam.lookAt(cx,y,0);
     R.render(scene,cam);
-    bg.copy(cold).lerp(warm,clamp(Math.max(heat.neck,heat.low*.85)*1.05-.05));const s='#'+bg.getHexString();if(s!==sky){sky=s;document.documentElement.style.setProperty('--sky',s)}
+    base.lerp(goal.set==='work'?cold:dusk,still?1:.08);bg.copy(base).lerp(warm,clamp(Math.max(heat.neck,heat.low*.85)*1.05-.05));const s='#'+bg.getHexString();if(s!==sky){sky=s;document.documentElement.style.setProperty('--sky',s)}
+    say.hidden=goal.set==='work';
+    if(!say.hidden){const m=cur.n>25?SPOT[goal.set].say:'脖子說\n謝謝';if(m!==say.textContent)say.textContent=m;
+      v.copy(head.position).project(cam);const px=H/vis,x=(v.x+1)/2*W+px*.42,y=(1-v.y)/2*H-px*.72;
+      say.style.transform=`translate(${Math.min(x,W-say.offsetWidth-10)}px,${y-say.offsetHeight/2}px)`}
     // 標籤避免互相重疊
     let last=-99;
     tags.map(g=>{v.copy(g.p).project(cam);return{g,x:(v.x+1)/2*W,y:(1-v.y)/2*H}}).sort((a,b)=>a.y-b.y).forEach(({g,x,y})=>{
