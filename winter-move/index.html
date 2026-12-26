@@ -100,7 +100,7 @@ h1{font-size:clamp(40px,12vw,64px);letter-spacing:.02em}
       <button class="sec" data-go="15">15 分鐘版</button>
       <button class="sec" id="voice" aria-pressed="false">語音提示：關</button>
     </div>
-    <p class="care">椅子推好，工具收好，周圍留一步的空間。<br><b>有心臟病、血壓控制不好或懷孕中，先問過醫師再開始。</b></p>
+    <p class="care">椅子推好，工具收好，周圍留一步的空間。身體還沒暖，就多熱身一下。<br><b>有心臟病、血壓控制不好或懷孕中，先問過醫師再開始。</b></p>
     <p class="by">富爾達勞工健康服務護理師製作</p>
   </div>
 </main>
@@ -483,14 +483,14 @@ function advance(){
 }
 function finish(){
   $('doneT').textContent=mode+' 分鐘，完成！';
-  $('doneP').textContent=mode===3?'開工前、午休、下班前各做一次，一天就多動 9 分鐘。每週目標 150 分鐘，會喘但還能說話的活動都算。'
-    :'每週目標 150 分鐘，會喘但還能說話的活動都算，走路、爬樓梯也可以補。';
+  $('doneP').textContent=mode===3?'開工前、午休、下班前各做一次，一天就多動 9 分鐘。每週累積 150 分鐘中等強度活動，微喘、能說話但不能唱歌。'
+    :'每週累積 150 分鐘中等強度活動，快走、爬樓梯也可以。微喘、能說話但不能唱歌。';
   $('flag').hidden=true;show('done');pose('yay');awake(false);beep(1046,.5);buzz([120,80,200]);say('完成了，做得很好。');$('doneT').focus({preventScroll:true});
 }
 function setPause(p){
   paused=p;$('pause').textContent=p?'繼續':'暫停';
   if(view!=='play'&&!p)return;
-  $('cue').textContent=p?'先休息一下。胸悶胸痛、喘不過氣、冒冷汗、頭暈，就停下來並告訴旁邊的人；胸痛或喘不過氣沒有緩解，立刻打 119。':MOVES[plan[idx][0]].c;
+  $('cue').textContent=p?'胸悶、胸痛、喘不過氣、冒冷汗或頭暈，立即停止運動並告知身旁同事。疑似心臟病發作，立即撥打 119。':MOVES[plan[idx][0]].c;
   if(p&&'speechSynthesis' in window)speechSynthesis.cancel();
   awake(!p);
 }
