@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><title>糖尿病與代謝館 ｜ Kelly 人體醫學博物館</title>
+<style>:root{color-scheme:light only}
+*{box-sizing:border-box}body{margin:0;color:#19354a;background:#f4f5f0;font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}main{max-width:1190px;margin:auto;padding:0 4% 24px}header,nav,.row,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:22px 0;justify-content:space-between}strong{font-size:18px}strong i{font-style:normal;background:#c73848;color:white;padding:4px 10px;border-radius:11px;margin-right:8px}button,select{border:1px solid #d8e0df;border-radius:12px;color:inherit;background:white;font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;cursor:pointer}button:hover{border-color:#17807a}.on,#go{background:#176a64;color:white;border-color:transparent}nav{margin-bottom:16px}nav button{background:none;border-color:transparent}article{display:grid;grid-template-columns:55% 45%;border-radius:26px;overflow:hidden;background:white;box-shadow:0 10px 40px #2638420c}figure{margin:0;background:radial-gradient(ellipse at center,#214661,#0a1c32);color:white;display:grid;align-content:center;padding:15px}svg{width:100%;display:block;max-height:62vh}figcaption{font-size:14px;text-align:center;color:#d4e4ef;margin:8px 0}section{padding:clamp(20px,3vw,42px);align-self:center}small{letter-spacing:2px;color:#16746b;font-weight:bold}h1,h2{line-height:1.35;font-family:serif}h1{font-size:clamp(29px,3vw,40px);margin:10px 0 20px}h2{font-size:24px;margin:0}p{margin:10px 0 18px}#explain{background:#f1f6f5;border-radius:16px;padding:18px;margin:18px 0;min-height:168px}#explain p{margin:6px 0 0}#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#steps button{padding:5px 1px;font-size:14px}#go{flex:1}.tools{margin-top:20px}footer{font-size:14px;color:#4f6775;margin-top:20px}a{color:#176a64}input{width:100%;accent-color:#c73848}summary{cursor:pointer}#answers button{display:block;width:100%;margin:7px 0;text-align:left}.big section{font-size:21px}.big main{max-width:1450px}.big footer{display:none}svg [data-i]{cursor:pointer}svg [data-i]:hover{filter:brightness(1.3)}
+@media(max-width:820px){article{display:block}svg{max-height:470px}figure{padding:8px}nav,header{justify-content:space-between}nav button,header button,select{padding:6px 8px;font-size:14px}header{padding:12px 0}strong{font-size:16px}nav{gap:2px;margin-bottom:9px}section{padding:18px}figcaption{font-size:12px}.big footer{display:block}h1{font-size:27px;margin:4px 0 12px}#explain{min-height:0;margin:12px 0}.tools{margin-top:12px}}
+@media print{header .row,nav,.tools,footer button,#answers,select{display:none}article{display:block}figure{print-color-adjust:exact}svg{height:42vh}section{padding:14px}}
+
+nav button{flex:auto;padding-inline:4px}.alert{margin:0 0 14px;padding:10px 16px;background:#ffede5;border-left:4px solid #c73f38;color:#8d2927;border-radius:8px;font-size:15px}
+#steps{grid-template-columns:repeat(2,1fr)}#steps button{font-size:15px}#controls button{flex:1}#explain{min-height:0}
+#answers button.on{background:#176a64;color:white}#answers button:disabled{opacity:1}button:focus-visible{outline:3px solid #de8b36}
+#answers .foods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#answers .foods button{padding:3px;font-size:15px;text-align:center;margin:0}
+@media(max-width:440px){nav button{font-size:13px;padding:6px 2px}.alert{font-size:14px}nav{gap:0}#steps button{font-size:14px}section{padding:15px}}
+@media print{#controls,#steps{display:none}figure{background:#10283e!important;-webkit-print-color-adjust:exact}svg{height:38vh}details{display:none}}
+</style>
+<main><div class="links"><a style="display:inline-block;padding:8px;font-size:14px" href="index.html">循環</a><a style="display:inline-block;padding:8px;font-size:14px" href="coronary.html">心肌梗塞</a><a style="display:inline-block;padding:8px;font-size:14px" href="stroke.html">腦中風</a><a style="display:inline-block;padding:8px;font-size:14px" href="bp.html">高血壓</a><a style="display:inline-block;padding:8px;font-size:14px" href="kidney.html">腎臟</a></div><header><strong><i>♥</i>Kelly 人體醫學博物館</strong><div class=row><select id=level aria-label="解說程度"><option>民眾版</option><option>專業版</option></select><button id=big>簡報模式</button></div></header>
+<div class="alert"><b>疑似低血糖時，先確認能不能安全吞嚥。</b> 意識不清、抽搐或無法吞嚥，立即撥台灣 119，勿餵食或灌水。</div>
+<nav><button>低血糖</button><button>餐後血糖</button><button>糖化血色素</button><button>配餐</button><button>測驗</button></nav><article><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" id=pic role="img" aria-label="血糖衛教圖"></svg><figcaption id=legend></figcaption></figure>
+<section><small id=num></small><h1 id=title></h1><div id=steps></div><div id=answers></div><div id=explain aria-live="polite"></div><div id=controls class=row></div><div class=tools><button id=save>下載圖解 PNG</button><button onclick="window.print()">列印講義</button></div></section></article>
+<footer>成人糖尿病衛教示意。個人血糖目標、低血糖處置與飲食份量以醫療團隊指示為準。請勿用本頁診斷或自行調藥。
+<details><summary>使用限制及延伸閱讀</summary>兒童、孕婦、腎臟病患者及有特殊飲食需求者須另行評估。圖中曲線、細胞數量及食物大小只作示意。以下英文資料需連網開啟。<p>
+<a href="https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html">CDC 低血糖處置</a> · <a href="https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis/a1c-test">NIDDK 糖化血色素</a> · <a href="https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html">CDC 餐盤法</a> · <a href="https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance">NIDDK 胰島素阻抗</a></p></details></footer></main>
+<script>
+const $=id=>document.getElementById(id),pic=$('pic'),gold='#ffd788',mint='#76e3c4',rose='#ff8d91'
+const lessons=[
+[
+['辨識症狀','手抖、冒汗，先看血糖','糖尿病患者若突然發抖、冒冷汗、心悸或飢餓，能量血糖就立刻量。低於 70 mg/dL 要處理。若無法馬上量測但懷疑低血糖，清醒且能安全吞嚥時先補快糖。','使用胰島素或磺醯脲類藥物者較容易發生低血糖。低於 70 mg/dL 為警戒值，低於 54 mg/dL 需立即處理。嚴重低血糖以功能受損、需他人協助界定，不限特定數值。'],
+['能安全吞嚥','先補 15 公克快糖','成人清醒且能安全吞嚥時，可用葡萄糖片湊足 15 公克葡萄糖，或喝約 120 毫升一般果汁，依標示確認含糖量。擇一即可。無糖飲料無法補糖，巧克力吸收較慢。','一般成人可先口服 15 公克速效碳水化合物，優先選葡萄糖。服用阿卡波糖等延緩醣類分解藥物時，應用葡萄糖處理低血糖。特定自動胰島素輸注系統使用者依個別計畫。'],
+['15 分鐘再量','仍低於 70，就再補糖','補糖 15 分鐘後再量。若仍低於 70 mg/dL 且可安全吞嚥，再補 15 公克快糖，15 分鐘後再量。反覆不改善或惡化，立即撥 119。恢復後若離正餐還久，可補充含醣和蛋白質的點心。','每 15 分鐘複測，未恢復且能吞嚥則重複處理。持續低血糖或意識變差立即啟動緊急救護。長效胰島素與磺醯脲類可能造成復發，需評估原因與後續監測。'],
+['無法吞嚥','立即撥 119，口中不放東西','意識不清、抽搐或無法安全吞嚥時，不要餵糖、灌水或抹糖。請人撥 119。有醫師開立的升糖素且會使用，可依指示給予。沒有正常呼吸時，依派遣員指示開始 CPR 並使用 AED。','立即啟動緊急救護，禁經口給食。受訓者可依處方與產品指示給予升糖素。無反應但正常呼吸者可側臥並持續觀察。無正常呼吸者需立即 CPR 與 AED。']
+],
+[
+['消化吸收','飯後血糖為什麼上升？','飯、麵、地瓜等含醣食物經消化後，葡萄糖進入血液。胰臟會依血糖變化分泌胰島素。圖裡的亮點標示同一條示意曲線的不同階段。','醣類消化吸收後，血糖變化與腸泌素等訊號促進胰臟 β 細胞分泌胰島素。曲線形狀受餐點、胃排空、活動與用藥影響。'],
+['胰島素作用','讓肌肉更容易利用葡萄糖','胰島素像訊號，提醒肌肉和脂肪細胞把更多葡萄糖從血液帶進去，也讓肝臟減少放出葡萄糖。','胰島素受體訊號促進骨骼肌及脂肪細胞的 GLUT4 移至細胞膜，增加葡萄糖攝取，同時抑制肝糖輸出。'],
+['血糖回落','葡萄糖有了去處','身體用葡萄糖取得能量，也能在肌肉和肝臟儲存一部分。吸收變慢、利用增加後，血糖通常會逐漸回落。','隨外源性葡萄糖進入循環的速率下降，周邊利用與肝糖代謝共同調節血糖。示意曲線不代表固定的餐後峰值時間。'],
+['胰島素阻抗','相同訊號，反應變弱','肌肉、脂肪和肝臟對胰島素反應變差，胰臟可能先分泌更多胰島素來補償。當補償不足，飯後血糖可能升得較高、降得較慢。','阻抗初期可由代償性高胰島素血症維持正常血糖。圖中虛線僅示意代償不足的情形。不能靠單次餐後血糖或曲線形狀診斷阻抗。']
+],
+[
+['時間範圍','一個看當下，一個看近幾個月','指尖血糖像一張照片。糖化血色素 A1c 反映約過去 2 至 3 個月的平均血糖，近期影響較大。想知道現在有沒有低血糖，要看當下血糖。','糖化血色素反映紅血球生命週期內的血糖暴露，較近期血糖權重較高。A1c 不能顯示短時間的高低波動。'],
+['檢驗判讀','篩檢數字不是治療目標','非孕成人常用的實驗室 A1c 分界為低於 5.7%、5.7% 至 6.4%、6.5% 以上。落在糖尿病範圍通常需要再檢驗確認。確診後的控制目標要和醫療團隊討論。','非孕成人標準化實驗室 A1c ≥ 6.5% 符合糖尿病診斷條件之一。若沒有明確高血糖臨床表現，需另一次異常結果確認。血糖與 A1c 不一致時應評估檢驗干擾。'],
+['相同平均','平均相同，波動可能不同','兩條線的平均一樣，但其中一條忽高忽低。即使 A1c 達標，也可能出現低血糖。請將發作時的血糖、飲食與用藥情形帶回門診。','平均血糖無法代表血糖變異性或低血糖暴露。可搭配自我血糖監測，或使用連續血糖監測的目標範圍內時間及低血糖時間等指標。'],
+['哪些會失準','數值和日常紀錄對不上？','貧血、近期失血、輸血或某些血液疾病都可能影響 A1c。請告訴醫療團隊，讓醫師評估是否需要其他檢查。','紅血球周轉改變、特定血紅素變異、腎衰竭或輸血可能影響判讀，方向因情況與方法而異。診斷時必要時改用血漿葡萄糖標準。']
+]]
+const Q=[
+['家人冒冷汗、叫不醒，懷疑低血糖。怎麼做？',['灌果汁','立即撥 119，不餵食'],1,0,3],
+['成人血糖 62 mg/dL，清醒且能吞嚥，已補 15 公克快糖。接著呢？',['15 分鐘後再量血糖','等明天起床再量'],0,0,2],
+['A1c 達到個人目標，代表從來沒有低血糖嗎？',['對，平均就能看出來','不一定，平均看不到所有波動'],1,2,2],
+['每次飯後血糖正常，就能排除胰島素阻抗嗎？',['不能，胰臟可能仍能代償','一定可以'],0,1,3],
+['餐盤已經有糙米和豆腐，還缺哪一大類？',['再加一份地瓜','加一份青花菜和菇類'],1,3,0]]
+const rect=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const text=(x,y,t,c='white',s=23)=>`<text x="${x}" y="${y}" font-family="sans-serif" font-weight="bold" fill="${c}" text-anchor="middle" font-size="${s}">${t}</text>`
+const line=(d,c,w=5,dash='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${dash||'none'}"/>`
+const box=(y,t,c=mint)=>rect(30,y,540,68,20,'#ffffff10')+text(300,y+44,t,c,24)
+const defs='<defs><radialGradient id="r"><stop stop-color="#a93449"/><stop offset=".7" stop-color="#ff7771"/><stop offset="1" stop-color="#bd3658"/></radialGradient></defs>'
+function low(k){
+ let s=text(300,54,['辨識低血糖','成人清醒且能吞嚥','補糖後重新檢查','緊急救護'][k],gold,27)
+ if(!k)s+=rect(187,91,226,277,40,'#92b6c9')+rect(187,85,226,274,40,'#e4f0ee')+rect(209,115,182,135,16,'#173e4c')+text(300,200,'62',gold,78)+text(300,231,'mg/dL',mint,20)+dot(300,303,31,'#257c77')+text(300,312,'例','white',22)+rect(282,359,36,38,4,'white')
+ else s+=dot(300,232,145,'#ffffff0e')+dot(300,232,125,k===3?'#b8304c':'#176a64')+text(300,245,k===3?'119':'15','white',88)+text(300,299,['','公克快糖','分鐘','台灣'][k],gold,25)
+ return s+box(407,['低於 70 mg/dL 要處理','葡萄糖片依標示湊足 15 公克','仍低於 70 且能吞嚥，再補糖','勿餵食、灌水或抹糖'][k])+text(300,525,k===3?'依 119 派遣員指示處置':'吞嚥不安全，勿餵食，立即撥 119',rose,23)
+}
+function curve(k){
+ let s=text(300,55,'從一餐開始看血糖',gold,29)
+ for(let y of [110,175,240,305])s+=line('M65 '+y+'H550','#ffffff22',2)
+ s+=line('M65 91V305H548','#8aa5b4',3)+text(66,80,'高',mint,18)+text(85,342,'進食')+text(472,342,'時間經過 →')
+ s+=line('M70 275C165 275 164 155 245 155S350 275 540 275',mint,7)
+ if(k===3)s+=line('M70 275C165 275 157 101 265 101S412 191 540 209',gold,7,'10 12')
+ let [u,A,B,C,D]=[[.39,[70,275],[165,275],[164,155],[245,155]],[0,[245,155],[326,155],[350,275],[540,275]],[.76,[245,155],[326,155],[350,275],[540,275]],[.5,[265,101],[373,101],[412,191],[540,209]]][k]
+ let [x,y]=[0,1].map(j=>(1-u)**3*A[j]+3*(1-u)**2*u*B[j]+3*(1-u)*u*u*C[j]+u**3*D[j])
+ s+=dot(x,y,20,'#ffffff33')+dot(x,y,10,'white')+box(390,['含醣食物 → 葡萄糖進入血液','胰島素訊號 → 肌肉攝取增加','利用與儲存 → 血糖逐漸回落','虛線為代償不足時的一種可能'][k],gold)
+ return s+text(300,510,'示意曲線，無法預測個人血糖','#bed1df',22)
+}
+function a1c(k){
+ let s=text(300,59,'糖化血色素  /  A1c',gold,28)
+ if(k===1)return s+['低於 5.7%','5.7% 至 6.4%','6.5% 以上'].map((x,j)=>rect(33,110+j*112,534,93,23,'#ffffff11')+text(170,168+j*112,x,[mint,gold,rose][j],27)+text(427,168+j*112,['正常範圍','糖尿病前期','糖尿病範圍'][j],'white',24)).join('')+text(300,502,'非孕成人篩檢分界，非個人控制目標',gold,22)
+ if(k===2)return s+line('M57 253H543','#ffffff66',3,'7 8')+[25,135].map((h,j)=>line('M60 253'+[1,-1,1,-1,1,-1].map(a=>'q40 '+(a*h*2)+' 80 0').join(''),j?gold:mint,6)).join('')+box(422,'兩條線平均一樣，起伏不同')
+ for(let [x,y,r] of [[150,187,78],[334,265,99],[470,153,52],[164,332,43]]){
+ s+=dot(x,y,r,'url(#r)')
+ for(let j=0;j<5;j++)s+=dot(x+r*.85*Math.cos(j*1.42),y+r*.85*Math.sin(j*1.42),9,gold)}
+ return s+box(405,k?'紅血球狀態會影響判讀':'約反映近 2 至 3 個月平均血糖')+text(300,522,k?'近期失血、輸血等情況請告知醫師':'金色圓點示意葡萄糖與血紅素結合',gold,22)
+}
+const foods=['地瓜','青花菜','雞蛋','魚肉','糙米飯','高麗菜','香菇','豆腐','玉米'],groups=[2,0,1,1,2,0,0,1,2],names=['非澱粉蔬菜','蛋白質','含醣主食']
+let picks=[],checked=false,tab=0,i=0,score=0,answer=-1,timer
+const plateRow=['','半盤菜，另外兩類各四分之一','約半盤非澱粉蔬菜、四分之一蛋白質、四分之一含醣主食，可搭配白開水。地瓜、玉米也算主食。實際份量依個人需求調整。','本練習依糖尿病餐盤法進行簡化分類。餐盤面積不等於熱量或醣類克數，需依活動量、藥物、營養及腎功能個別調整。']
+function plate(){
+ let s=text(300,48,'我的一餐',gold,27)+dot(300,284,212,'#a5bbc9')+dot(300,277,212,'white')+dot(300,277,193,'#ffdf9a')
+ s+='<path d="M300 84A193 193 0 0 0 300 470Z" fill="#afe5bd"/><path d="M300 84A193 193 0 0 1 493 277H300Z" fill="#ffb89d"/>'+line('M300 84V470M300 277H493','white',8)
+ let ink='#203547'
+ for(let j=0;j<3;j++){
+ let x=[205,383,383][j],y=[261,166,339][j],items=picks.filter(n=>groups[n]===j)
+ s+=text(x,y-22,['½ 蔬菜','¼ 蛋白質','¼ 主食'][j],ink,22)
+ if(!items.length)s+=text(x,y+24,'＋',ink,31)
+ else items.forEach((n,k)=>s+=text(x,y+11+26*k,foods[n],ink,21))
+ }
+ return s+text(300,535,'配白開水　·　格子表示面積比例',mint,22)
+}
+function stop(){clearInterval(timer);timer=null;if($('go'))$('go').textContent='播放'}
+function go(t,k=0){stop();if(t!==tab){score=0;answer=-1}tab=t;i=k;render()}
+function selectFood(n){
+ if(picks.includes(n))picks=picks.filter(f=>f!==n)
+ else if(picks.length<3)picks.push(n)
+ checked=false;render()
+}
+function render(){
+ let pro=$('level').selectedIndex,s=$('steps'),a=$('answers'),e=$('explain'),c=$('controls'),q=Q[i],test=tab===4
+ document.querySelectorAll('nav button').forEach((b,j)=>{b.className=j===tab?'on':'';b.onclick=()=>{if(tab!==j)go(j)}})
+ $('num').textContent='糖尿病與代謝館　/　0'+(tab+1)
+ $('title').textContent=['低血糖怎麼辦？','吃完飯，血糖去哪裡？','看懂糖化血色素','三樣食物配一餐','情境小測驗'][tab]
+ $('legend').textContent=['成人衛教　·　個別處置依醫囑','以相對高低示意，非實測紀錄','A1c 無法顯示當下血糖','選三樣食物，每一類各一樣','成人糖尿病日常照護'][tab]
+ s.innerHTML=a.innerHTML=c.innerHTML=''
+ $('save').hidden=test
+ if(test){
+ pic.innerHTML=text(300,66,'日常照護練習',gold,31)+dot(300,253,140,'#176a64')+text(300,277,Math.min(i+1,5)+' / 5','white',68)+box(439,q?'想想看，你會怎麼做？':'完成練習')
+ pic.setAttribute('aria-label','情境練習')
+ if(!q){e.innerHTML='<h2>答對 '+score+' / 5 題</h2><p>記得先確認吞嚥安全，再決定怎麼處理低血糖。</p>';c.innerHTML='<button onclick="score=0;go(4)">再試一次</button><button onclick="go(0)">複習低血糖</button>';return}
+ a.innerHTML='<b>'+q[0]+'</b>'+q[1].map((x,n)=>'<button '+(answer>=0?'disabled':'')+' class="'+(answer>=0&&n===q[2]?'on':'')+'">'+x+'</button>').join('')
+ a.querySelectorAll('button').forEach((b,n)=>b.onclick=()=>{answer=n;if(n===q[2])score++;render()})
+ e.textContent='選擇答案後查看說明。'
+ if(answer>=0){
+ e.innerHTML='<h2>'+(answer===q[2]?'答對了！':'正解為「'+q[1][q[2]]+'」')+'</h2><p>'+(q[3]===3?plateRow:lessons[q[3]][q[4]])[2+pro]+'</p>'
+ c.innerHTML='<button id="next" onclick="answer=-1;go(4,i+1)">'+(i===4?'看成績':'下一題')+'</button>'}
+ return}
+ let row=tab===3?plateRow:lessons[tab][i]
+ pic.innerHTML=defs+[low,curve,a1c,plate][tab](i)
+ pic.setAttribute('aria-label',row[1]+'。'+row[2])
+ e.innerHTML='<h2>'+row[1]+'</h2><p>'+row[2+pro]+'</p>'
+ if(tab===3){
+ a.innerHTML='<div class="foods">'+foods.map((x,n)=>'<button aria-pressed="'+picks.includes(n)+'" class="'+(picks.includes(n)?'on':'')+'" onclick="selectFood('+n+')" '+(picks.length===3&&!picks.includes(n)?'disabled':'')+'>'+x+'</button>').join('')+'</div>'
+ let missing=names.filter((_,j)=>!picks.some(n=>groups[n]===j))
+ if(checked)e.querySelector('h2').textContent=missing.length?'還缺'+missing.join('、')+'，點已選食物可取消':'三類都有，搭配完成！'
+ c.innerHTML='<button onclick="picks=[];checked=false;render()">重新選擇</button><button id="check" '+(picks.length<3?'disabled':'')+' onclick="checked=true;render()">檢查餐盤 '+picks.length+'/3</button>';return}
+ s.innerHTML=lessons[tab].map((v,n)=>'<button class="'+(n===i?'on':'')+'" onclick="go(tab,'+n+')">'+v[0]+'</button>').join('')
+ c.innerHTML='<button onclick="go(tab,(i+3)%4)">上一頁</button>'+(tab===1?'<button id="go">'+(timer?'暫停':'播放')+'</button>':'')+'<button onclick="go(tab,(i+1)%4)">下一頁</button>'
+ if($('go'))$('go').onclick=()=>{if(timer)return stop();if(i===3)i=0;timer=setInterval(()=>{i++;if(i===3)stop();render()},8000);render()}
+}
+$('level').onchange=()=>{stop();render()}
+$('big').onclick=()=>{$('big').textContent=document.body.classList.toggle('big')?'離開簡報':'簡報模式'}
+$('save').onclick=async()=>{
+ stop()
+ let copy=pic.cloneNode(true);copy.setAttribute('width',600);copy.setAttribute('height',560)
+ let title=$('title').textContent,heading=$('explain').querySelector('h2').textContent,body=$('explain').querySelector('p').textContent,fname='糖尿病-'+(tab+1)+'-'+(i+1)+'.png'
+ let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));await img.decode()
+ let canvas=document.createElement('canvas');canvas.width=1440;canvas.height=2200
+ let ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.fillStyle='#10283e';ctx.fillRect(0,0,720,1100)
+ function line(t,y,s,c='white'){ctx.fillStyle=c;ctx.font='bold '+s+'px sans-serif';ctx.fillText(t,40,y,640)}
+ line(title,60,34);ctx.drawImage(img,60,76,600,560);line(heading,691,28,mint)
+ let y=739
+ while(body){let n=26;while(n>1&&/[0-9.A-Za-z]/.test(body.charAt(n-1))&&/[0-9.A-Za-z]/.test(body.charAt(n)))n--;if('。，、；？）'.includes(body[n]))n++;line(body.slice(0,n),y,23);body=body.slice(n);y+=36}
+ line('意識不清或無法吞嚥時，不餵食，立即撥台灣 119。',1014,21,gold)
+ line('Kelly 人體醫學博物館　｜　成人衛教示意，個人處置依醫囑',1062,18)
+ let a=document.createElement('a');a.download=fname;a.href=canvas.toDataURL();a.click()
+}
+render()
+</script></html>

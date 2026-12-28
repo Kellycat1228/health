@@ -1,0 +1,144 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><title>一滴血的旅行 ｜ Kelly 人體醫學博物館</title>
+<style>:root{color-scheme:light only}
+*{box-sizing:border-box}body{margin:0;color:#19354a;background:#f4f5f0;font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}main{max-width:1190px;margin:auto;padding:0 4% 24px}header,nav,.row,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:22px 0;justify-content:space-between}strong{font-size:18px}strong i{font-style:normal;background:#c73848;color:white;padding:4px 10px;border-radius:11px;margin-right:8px}button,select{border:1px solid #d8e0df;border-radius:12px;color:inherit;background:white;font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;cursor:pointer}button:hover{border-color:#17807a}.on,#go{background:#176a64;color:white;border-color:transparent}nav{margin-bottom:16px}nav button{background:none;border-color:transparent}article{display:grid;grid-template-columns:55% 45%;border-radius:26px;overflow:hidden;background:white;box-shadow:0 10px 40px #2638420c}figure{margin:0;background:radial-gradient(ellipse at center,#214661,#0a1c32);color:white;display:grid;align-content:center;padding:15px}svg{width:100%;display:block;max-height:62vh}figcaption{font-size:14px;text-align:center;color:#d4e4ef;margin:8px 0}section{padding:clamp(20px,3vw,42px);align-self:center}small{letter-spacing:2px;color:#16746b;font-weight:bold}h1,h2{line-height:1.35;font-family:serif}h1{font-size:clamp(29px,3vw,40px);margin:10px 0 20px}h2{font-size:24px;margin:0}p{margin:10px 0 18px}#explain{background:#f1f6f5;border-radius:16px;padding:18px;margin:18px 0;min-height:168px}#explain p{margin:6px 0 0}#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#steps button{padding:5px 1px;font-size:14px}#go{flex:1}.tools{margin-top:20px}footer{font-size:14px;color:#4f6775;margin-top:20px}a{color:#176a64}input{width:100%;accent-color:#c73848}summary{cursor:pointer}#answers button{display:block;width:100%;margin:7px 0;text-align:left}.big section{font-size:21px}.big main{max-width:1450px}.big footer{display:none}svg [data-i]{cursor:pointer}svg [data-i]:hover{filter:brightness(1.3)}
+@media(max-width:820px){article{display:block}svg{max-height:470px}figure{padding:8px}nav,header{justify-content:space-between}nav button,header button,select{padding:6px 8px;font-size:14px}header{padding:12px 0}strong{font-size:16px}nav{gap:2px;margin-bottom:9px}section{padding:18px}figcaption{font-size:12px}.big footer{display:block}h1{font-size:27px;margin:4px 0 12px}#explain{min-height:0;margin:12px 0}.tools{margin-top:12px}}
+@media print{header .row,nav,.tools,footer button,#answers,select{display:none}article{display:block}figure{print-color-adjust:exact}svg{height:42vh}section{padding:14px}}
+</style>
+<main><div class="links"><a style="display:inline-block;padding:8px;font-size:14px" href="coronary.html">心肌梗塞</a><a style="display:inline-block;padding:8px;font-size:14px" href="stroke.html">腦中風</a><a style="display:inline-block;padding:8px;font-size:14px" href="diabetes.html">糖尿病</a><a style="display:inline-block;padding:8px;font-size:14px" href="bp.html">高血壓</a><a style="display:inline-block;padding:8px;font-size:14px" href="kidney.html">腎臟</a></div><header><strong><i>♥</i>Kelly 人體醫學博物館</strong><div class=row><select id=level aria-label="解說程度"><option>民眾版</option><option>專業版</option></select><button id=big>簡報模式</button></div></header>
+<nav><button>血液循環</button><button>心臟瓣膜</button><button>血管狹窄</button><button>小測驗</button></nav>
+<article><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" id=pic role="img" aria-label="心血管教學示意圖"></svg><figcaption id=legend></figcaption></figure>
+<section><small id=num></small><h1 id=title></h1><div id=steps></div><div id=answers></div><div id=explain></div><div id=controls class=row></div><div class=tools><button id=save>下載圖解 PNG</button><button onclick="window.print()">列印講義</button></div></section></article>
+<footer>成人正常循環簡圖，位置、大小與時間均經簡化。顏色表示相對含氧量，人體血液都是紅色。僅供一般衛教，不能用來判讀個人病況。
+<details><summary>延伸閱讀與教學限制</summary>美國國家心肺血液研究所 NHLBI（英文，開啟需連網）<br>
+<a href="https://www.nhlbi.nih.gov/health/heart/blood-flow">血液如何流經心臟</a> · <a href="https://www.nhlbi.nih.gov/health/atherosclerosis">動脈粥狀硬化</a>
+<p>循環圖將雙肺合併為一站，房室位置以人體正面觀察。動畫只追蹤一條路徑，兩側心臟在體內同步運作。瓣膜展示取各期的代表狀態。狹窄模型假設同心圓，未模擬血壓、側枝循環或真實斑塊形狀。</p></details></footer></main>
+<script>
+const $=id=>document.getElementById(id),pic=$('pic'),blue='#58caff',red='#ff7377',gold='#ffe1a0'
+let tab=0,i=0,elapsed=0,playing=false,start=0,amount=50,score=0,choice=-1
+const flow=[
+['大靜脈','回到心臟','血液把氧氣交給身體後，從各處的靜脈匯入上、下大靜脈，回到右心房。','體循環靜脈血經上、下腔靜脈回流至右心房。心肌本身的靜脈血多經冠狀竇回流。'],
+['右心房','通過三尖瓣','右心房接住回流的血。三尖瓣打開時，血液就能流進右心室。','心室舒張，右房壓高於右室壓時，三尖瓣開啟，右室充盈。'],
+['右心室','把血送往肺','右心室收縮，三尖瓣關閉。當壓力足夠，肺動脈瓣打開，血液離開心臟。','右室收縮使三尖瓣關閉。當右室壓超過肺動脈壓，肺動脈瓣開啟，進入射血期。'],
+['肺動脈','動脈也會載著低氧血','動脈的命名看血流方向。肺動脈把含氧較少的血從心臟送往肺。','肺動脈幹分為左右肺動脈，將混合靜脈血送至肺泡周圍的微血管。'],
+['肺部','換氣，再出發','血液流過肺泡旁的小血管，放出二氧化碳、接收氧氣，接著沿肺靜脈回到心臟。','氣體依分壓差跨肺泡與微血管間的屏障擴散。氧進入血液，多數與血紅素結合。'],
+['左心房','通過二尖瓣','肺靜脈把含氧較多的血送回左心房。二尖瓣打開後，血液流進左心室。','左室舒張，當左房壓高於左室壓，二尖瓣開啟。左房收縮協助完成左室充盈。'],
+['左心室','送往全身的動力','左心室收縮，二尖瓣關閉。當壓力足夠，主動脈瓣打開，血液流入主動脈。','左室壓超過主動脈壓時，主動脈瓣開啟。左室需產生比右室高的射血壓力，肌壁也較厚。'],
+['主動脈','把氧氣送到組織','血液沿動脈分支到達微血管。氧氣進入組織，二氧化碳進入血液，再經靜脈回程。','體循環經動脈、小動脈到達微血管床。組織攝取氧後，血液經小靜脈、靜脈回流。']]
+const phases=[
+['充盈','心室裝進血液','房室之間的門打開，血液從心房流入心室。通往動脈的門關著。','心室壓低於心房壓，三尖瓣與二尖瓣開啟。舒張晚期心房收縮，協助心室充盈。'],
+['等容收縮','門都關上，壓力升高','心室開始用力，房室之間的門先關上。通往動脈的門還沒打開。','心室壓超過心房壓，但尚低於相應動脈壓。四瓣關閉，心室容積大致不變。'],
+['射血','血液離開心室','心室把血推向肺動脈和主動脈。房室之間的門關著，防止血液往回跑。','射血初期，心室壓超過相應動脈壓，肺動脈瓣及主動脈瓣開啟，心室容積下降。'],
+['等容舒張','門都關上，壓力下降','心室放鬆，通往動脈的門關上。等心室內壓力再降低，就能重新裝進血液。','心室壓降至相應動脈壓以下，半月瓣關閉。房室瓣尚未開啟，心室容積大致不變。']]
+const quiz=[
+['肺動脈裡的血，通常含氧量如何？',['比較低','比較高'],0,3],
+['左心房通往左心室要經過哪一扇門？',['三尖瓣','二尖瓣','主動脈瓣'],1,5],
+['哪個心室把血送入主動脈？',['右心室','左心室'],1,6],
+['氧氣主要在哪裡從肺進入血液？',['肺泡旁的微血管','肺動脈幹','右心房'],0,4]]
+const label=(x,y,t,c='white',s=21)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="600" text-anchor="middle" fill="${c}" font-family="sans-serif">${t}</text>`
+const path=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`
+const disk=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const routes=['M300 495 H141 Q94 495 94 448 V275 Q94 243 137 243 H239','M239 243 V363','M239 363 H182 Q141 363 141 321 V198','M141 198 Q141 85 229 85 H300','M300 85 H398 Q451 85 451 139 V209 Q451 243 411 243 H361','M361 243 V363','M361 363 H469 Q510 363 510 406 V440','M510 440 Q510 495 453 495 H300']
+function base(){return '<defs>'+[blue,red,gold].map((c,j)=>`<radialGradient id="g${j}" cx=".3" cy=".25" r=".85"><stop stop-color="${c}"/><stop offset="1" stop-color="${['#1261a2','#9f2849','#c27539'][j]}"/></radialGradient>`).join('')+'</defs>'}
+function map(){
+ let s=base()
+ for(let k=0;k<2;k++){
+ let x=300,y=k?495:85
+ s+=`<rect x="212" y="${y-37}" width="176" height="74" rx="36" fill="#244862" stroke="#557892"/>`
+ for(let h of [-1,1])for(let n=1;n<=3;n++)s+=path(`M215 ${y} q40 ${n*h*18} 85 0 t85 0`,'#ffffff55',2)
+ }
+ s+='<path d="M300 202 C190 107 101 271 223 392 Q280 447 343 458 C461 372 478 139 350 179 Q313 187 300 202" fill="#742e48" stroke="#f78a93" stroke-width="5"/>'
+ routes.forEach((d,j)=>{let c=j<4?blue:red;s+=`<g data-i="${j}">`+path(d,'#10263b',24)+path(d,c,15)+path(d,'#ffffff55',4)+'</g>'})
+ for(let [x,y,t,j] of [[239,243,'右心房',1],[239,363,'右心室',2],[361,243,'左心房',5],[361,363,'左心室',6]]){
+ s+=`<g data-i="${j}">`+disk(x,y,51,j===6?'#fd9392':'#ffc4be')+disk(x,y,j===6?40:46,'url(#g'+(j>2?1:0)+')')+label(x,y+7,t,'white',20)+'</g>'}
+ for(let [x,y,t,c] of [[300,31,'肺部',gold],[300,555,'全身組織',gold],[91,154,'肺動脈',blue],[510,159,'肺靜脈',red],[51,407,'大靜脈',blue],[517,335,'主動脈',red],[94,334,'▲'],[141,213,'▲'],[451,203,'▼'],[510,423,'▼'],[239,310,'▼'],[361,310,'▼']])s+=label(x,y,t,c,20)
+ return s+'<g id="dot" pointer-events="none">'+disk(0,0,19,'#ffee9955')+disk(0,0,11,gold)+disk(0,0,6,'white')+'</g>'
+}
+function valves(){
+ let s=base()+label(300,52,'心房　→　心室　→　動脈',gold,24)
+ for(let j=0;j<2;j++){
+ let y=173+235*j,c=j?red:blue
+ s+=path('M92 '+y+'H520',c,29)
+ for(let k=0;k<3;k++)s+=disk(92+k*208,y,62,'url(#g'+j+')')+label(92+k*208,y+7,[['右心房','右心室','肺動脈'],['左心房','左心室','主動脈']][j][k])
+ for(let k=0;k<2;k++){
+ let x=196+k*208,o=i===k*2
+ s+=label(x,y-78,[['三尖瓣','肺動脈瓣'],['二尖瓣','主動脈瓣']][j][k])
+ for(let a of [-1,1])s+=path('M'+(x-14)+' '+(y+a*27)+' l28 '+(o?-a*6:-a*27),gold,8)
+ s+=label(x,y+91,o?'開啟':'關閉',o?'#7ef3c9':'#ffd3b1')
+ if(o)s+=label(x,y+8,'▶')
+ }}
+ return s+label(300,549,phases[i][0],gold,24)
+}
+function vessel(){
+ let r=100-amount,area=r*r/100
+ let s=base()
+ for(let x of [154,446]){
+ s+=label(x,55,x===154?'參考截面':'調整後截面')+disk(x,200,119,'#99394c')+disk(x,200,110,'#fba5a2')+disk(x,200,100,'url(#g2)')+disk(x,200,x===154?100:r,'url(#g1)')+label(x,360,(x===154?'100':+area.toFixed(2))+'% 管腔面積',gold)
+ }
+ let y=445,h=r*.52
+ return s+'<rect x="42" y="379" width="516" height="132" rx="10" fill="#ffabaa"/><rect x="42" y="393" width="516" height="104" fill="#cc4859"/>'+[-1,1].map(a=>`<path d="M42 ${y+a*52} C207 ${y+a*52} 216 ${y+a*h} 300 ${y+a*h} S393 ${y+a*52} 558 ${y+a*52} Z" fill="url(#g2)"/>`).join('')+label(300,545,'黃色為斑塊示意　紅色為管腔',gold,19)
+}
+function point(t){
+ let d=pic.querySelector('[data-i="'+i+'"] path'),dot=$('dot')
+ if(!d||!dot)return
+ let p=d.getPointAtLength(d.getTotalLength()*t)
+ dot.setAttribute('transform','translate('+p.x+' '+p.y+')')
+}
+function pause(){if(playing)elapsed=Math.min(4199,performance.now()-start);playing=false;if($('go'))$('go').textContent='播放'}
+function jump(n){pause();elapsed=0;i=n;choice=-1;render()}
+function change(n){tab=n;score=0;jump(0)}
+function frame(now){
+ if(playing){
+ let t=(now-start)/4200
+ if(t>=1){i=(i+1)%(tab?4:8);start=now;elapsed=0;render()}
+ else if(!tab)point(t)
+ }
+ requestAnimationFrame(frame)
+}
+function render(){
+ document.querySelectorAll('nav button').forEach((b,j)=>{b.className=tab===j?'on':'';b.onclick=()=>change(j)})
+ $('save').hidden=tab===3;let pro=$('level').selectedIndex,rows=tab?phases:flow
+ $('num').textContent='心血管展廳　/　0'+(tab+1)
+ $('title').textContent=['一滴血的旅行','心臟的四扇門','血管還剩多寬？','換妳來挑戰'][tab]
+ $('legend').textContent=['藍色代表含氧較少　·　紅色代表含氧較多','上排為右心　·　下排為左心　·　箭頭表示流向','同心圓幾何示意　·　不表示實際血流量','循環路徑提示　·　請選擇一個答案'][tab]
+ let a=$('answers'),e=$('explain'),c=$('controls'),s=$('steps')
+ a.innerHTML=c.innerHTML=s.innerHTML=''
+ pic.innerHTML=tab===1?valves():tab===2?vessel():map()
+ if(tab<2){
+ s.innerHTML=rows.map((r,j)=>`<button class="${j===i?'on':''}" onclick="jump(${j})">${r[0]}</button>`).join('')
+ e.innerHTML='<h2>'+ (i+1)+' · '+rows[i][1]+'</h2><p>'+rows[i][2+pro]+'</p>'
+ c.innerHTML='<button id="prev">上一步</button><button id="go">'+(playing?'暫停':'播放')+'</button><button id="next">下一步</button>'
+ $('prev').onclick=()=>jump((i+rows.length-1)%rows.length)
+ $('next').onclick=()=>jump((i+1)%rows.length)
+ $('go').onclick=()=>{if(playing)return pause();playing=true;start=performance.now()-elapsed;$('go').textContent='暫停'}
+ if(!tab){point(playing?0:elapsed?elapsed/4200:[.23,.5,.5,.5,.44,.5,.5,.53][i]);pic.querySelectorAll('[data-i]').forEach(g=>g.onclick=()=>jump(+g.dataset.i))}
+ }else if(tab===2){
+ a.innerHTML='<label>直徑狹窄程度　<b id="pct"></b><input type="range" min="0" max="100" value="'+amount+'"></label>'
+ let update=()=>{amount=+a.querySelector('input').value;$('pct').textContent=amount+'%';pic.innerHTML=vessel()
+ e.innerHTML='<h2>管腔面積剩 '+ +(((100-amount)**2)/100).toFixed(2)+'%</h2><p>'+(pro?'剩餘面積比＝（最窄處直徑 ÷ 參考直徑）²。此式僅適用於圓形截面。':'試試把直徑縮小一半，剩下的截面積就只有四分之一。')+' 不能用面積比例直接推算血流量或判斷是否需要治療。</p>'}
+ a.querySelector('input').oninput=update;update()
+ for(let n of [0,30,50,75]){let b=document.createElement('button');b.textContent=n+'%';b.onclick=()=>{a.querySelector('input').value=n;update()};c.append(b)}
+ }else{
+ $('dot').remove()
+ if(i===quiz.length){e.innerHTML='<h2>答對 '+score+' / 4 題</h2><p>再走一遍血液的路線，試著說出四個心腔的順序。</p>';c.innerHTML='<button onclick="change(3)">再試一次</button><button onclick="change(0)">回到循環圖</button>';return}
+ let [q,opts,correct,j]=quiz[i]
+ a.innerHTML='<b>第 '+(i+1)+' 題　'+q+'</b>'+opts.map((o,n)=>'<button '+(choice>=0?'disabled ':'')+'class="'+(n===choice?'on':'')+'">'+o+'</button>').join('')
+ a.querySelectorAll('button').forEach((b,n)=>b.onclick=()=>{choice=n;if(n===correct)score++;render()})
+ e.textContent='選一個答案，看看原因。'
+ if(choice>=0){e.innerHTML='<h2>'+(choice===correct?'答對了！':'正解為「'+opts[correct]+'」')+'</h2><p>'+flow[j][2+pro]+'</p>';c.innerHTML='<button onclick="jump(i+1)">'+(i===3?'看成績':'下一題')+'</button>'}
+ }}
+$('level').onchange=()=>{pause();render()}
+$('big').onclick=()=>{$('big').textContent=document.body.classList.toggle('big')?'離開簡報':'簡報模式'}
+$('save').onclick=async()=>{
+ pause()
+ let canvas=document.createElement('canvas');canvas.width=1440;canvas.height=2020
+ let ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.fillStyle='#10283e';ctx.fillRect(0,0,720,1010)
+ let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(pic));await img.decode()
+ ctx.drawImage(img,60,82,600,560);ctx.fillStyle='white';ctx.font='bold 32px sans-serif';ctx.fillText($('title').textContent+(tab===2?'　直徑狹窄 '+amount+'%':''),42,59)
+ ctx.font='19px sans-serif';ctx.fillStyle=gold;ctx.fillText($('legend').textContent,42,682)
+ ctx.fillStyle='white';ctx.font='23px sans-serif';let y=730
+ for(let line of $('explain').innerText.split(/\n+/)){let t='';for(let ch of line){if(ctx.measureText(t+ch).width>630){ctx.fillText(t,42,y);t='';y+=35}t+=ch}ctx.fillText(t,42,y);y+=35}
+ ctx.fillStyle=gold;ctx.font='17px sans-serif';ctx.fillText('Kelly 人體醫學博物館　｜　簡化教學示意，不能用於診斷',42,978)
+ let link=document.createElement('a');link.download='心血管展廳-'+tab+'-'+i+'.png';link.href=canvas.toDataURL();link.click()
+}
+render();requestAnimationFrame(frame)
+</script></html>

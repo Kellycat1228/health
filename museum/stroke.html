@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><title>搶救腦中風 ｜ Kelly 人體醫學博物館</title>
+<style>:root{color-scheme:light only}
+*{box-sizing:border-box}body{margin:0;color:#19354a;background:#f4f5f0;font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}main{max-width:1190px;margin:auto;padding:0 4% 24px}header,nav,.row,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:22px 0;justify-content:space-between}strong{font-size:18px}strong i{font-style:normal;background:#c73848;color:white;padding:4px 10px;border-radius:11px;margin-right:8px}button,select{border:1px solid #d8e0df;border-radius:12px;color:inherit;background:white;font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;cursor:pointer}button:hover{border-color:#17807a}.on,#go{background:#176a64;color:white;border-color:transparent}nav{margin-bottom:16px}nav button{background:none;border-color:transparent}article{display:grid;grid-template-columns:55% 45%;border-radius:26px;overflow:hidden;background:white;box-shadow:0 10px 40px #2638420c}figure{margin:0;background:radial-gradient(ellipse at center,#214661,#0a1c32);color:white;display:grid;align-content:center;padding:15px}svg{width:100%;display:block;max-height:62vh}figcaption{font-size:14px;text-align:center;color:#d4e4ef;margin:8px 0}section{padding:clamp(20px,3vw,42px);align-self:center}small{letter-spacing:2px;color:#16746b;font-weight:bold}h1,h2{line-height:1.35;font-family:serif}h1{font-size:clamp(29px,3vw,40px);margin:10px 0 20px}h2{font-size:24px;margin:0}p{margin:10px 0 18px}#explain{background:#f1f6f5;border-radius:16px;padding:18px;margin:18px 0;min-height:168px}#explain p{margin:6px 0 0}#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#steps button{padding:5px 1px;font-size:14px}#go{flex:1}.tools{margin-top:20px}footer{font-size:14px;color:#4f6775;margin-top:20px}a{color:#176a64}input{width:100%;accent-color:#c73848}summary{cursor:pointer}#answers button{display:block;width:100%;margin:7px 0;text-align:left}.big section{font-size:21px}.big main{max-width:1450px}.big footer{display:none}svg [data-i]{cursor:pointer}svg [data-i]:hover{filter:brightness(1.3)}
+@media(max-width:820px){article{display:block}svg{max-height:470px}figure{padding:8px}nav,header{justify-content:space-between}nav button,header button,select{padding:6px 8px;font-size:14px}header{padding:12px 0}strong{font-size:16px}nav{gap:2px;margin-bottom:9px}section{padding:18px}figcaption{font-size:12px}.big footer{display:block}h1{font-size:27px;margin:4px 0 12px}#explain{min-height:0;margin:12px 0}.tools{margin-top:12px}}
+@media print{header .row,nav,.tools,footer button,#answers,select{display:none}article{display:block}figure{print-color-adjust:exact}svg{height:42vh}section{padding:14px}}
+
+#alert{background:#fff0e9;color:#942b1d;padding:10px 16px;border-left:4px solid #ce4232;margin:0 0 16px;border-radius:8px;font-size:15px}
+#steps{grid-template-columns:repeat(2,1fr)}#steps button{font-size:15px}
+#controls button{flex:1;padding-inline:5px}#explain{min-height:180px}
+#answers button:disabled{opacity:1}#answers .correct{background:#d7f6e6;color:#135344}
+@media(max-width:450px){nav button{font-size:14px;padding:6px 4px}#alert{font-size:14px}header{gap:6px}#steps button{min-height:40px}}
+@media print{#alert{color:black}article{break-inside:avoid}#controls{display:none}}
+nav{gap:3px}nav button{flex:auto;padding-inline:5px}#answers label{display:block;margin:10px 0}input[type=datetime-local]{display:block;min-width:0;max-width:100%;width:100%;border:1px solid #7e9b9d;border-radius:10px;font:inherit;color:inherit;padding:9px;background:white}article>*{min-width:0}#explain{min-height:135px}#alert b{font-size:17px}#report{white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:520px){nav{display:grid;grid-template-columns:repeat(5,1fr)}nav button{padding:3px 0;font-size:14px}header{padding:8px 0}#alert{margin-bottom:8px}#alert b{display:block}#steps button{font-size:14px}}
+@media(max-width:365px){nav button{font-size:12px}}
+@media print{#answers.time{display:block}#answers.time button{display:none}}
+</style>
+<main><div class="links"><a style="display:inline-block;padding:8px;font-size:14px" href="index.html">循環</a><a style="display:inline-block;padding:8px;font-size:14px" href="coronary.html">心肌梗塞</a><a style="display:inline-block;padding:8px;font-size:14px" href="diabetes.html">糖尿病</a><a style="display:inline-block;padding:8px;font-size:14px" href="bp.html">高血壓</a><a style="display:inline-block;padding:8px;font-size:14px" href="kidney.html">腎臟</a></div><header><strong><i>♥</i>Kelly 人體醫學博物館</strong><div class=row><select id=level aria-label="解說程度"><option>民眾版</option><option>專業版</option></select><button id=big>簡報模式</button></div></header>
+<div id="alert"><b>疑似中風，在台灣立刻撥 119。</b> 症狀消失也要立即就醫。不要自行開車、餵食、餵水或給藥。</div>
+<nav><button>中風類型</button><button>治療原理</button><button>FAST</button><button>情境題</button><button>記時間</button></nav><article><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" id=pic role="img" aria-label="心血管教學示意圖"></svg><figcaption id=legend></figcaption></figure>
+<section><small id=num></small><h1 id=title></h1><div id=steps></div><div id=answers></div><div id=explain></div><div id=controls class=row></div><div class=tools><button id=save>下載圖解 PNG</button><button onclick="window.print()">列印講義</button></div></section></article>
+<footer>教學示意，圖中位置、大小與血流速度均經簡化。切換的情境各自獨立，不能用來判別個人中風類型、治療資格或預後。
+<details><summary>教學提示與延伸閱讀</summary>請先撥 119。FAST 只涵蓋部分警訊，突然視力改變、失去平衡或前所未有的劇烈頭痛也要緊急評估。圖中以腦內出血為出血性中風的例子。<p>英文資料，開啟需連網　<a href="https://www.cdc.gov/stroke/signs-symptoms/index.html">美國 CDC 中風警訊</a> · <a href="https://www.nhlbi.nih.gov/health/stroke/treatment">美國 NHLBI 中風治療</a></p></details></footer></main>
+<script>
+const $=id=>document.getElementById(id),pic=$('pic'),gold='#ffda89',mint='#81efdb'
+const label=(x,y,t,c='white',s=21)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="600" text-anchor="middle" fill="${c}" font-family="sans-serif">${t}</text>`
+const path=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`
+const disk=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+
+let tab=0,i=0,choice=-1,score=0,timer=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+const rect=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+const fill=(d,c)=>`<path d="${d}" fill="${c}"/>`
+const lessons=[
+[
+['正常供血','腦細胞需要持續供氧','血液把氧氣和葡萄糖送到腦部。看看下方放大的血管，白點可以一路通過。切換其他情境，觀察阻塞和破裂有什麼不同。','腦組織仰賴持續灌流供應氧氣與葡萄糖。圖中僅示意一條動脈及部分分支，未呈現側枝循環或實際灌流區。'],
+['缺血性','血管被堵住','血塊堵住動脈，下游的腦組織得不到足夠的氧氣，可能受損。紫色表示可能缺血的範圍。愈快送醫，愈有機會保住仍可挽救的腦組織。','血栓形成或栓塞可造成動脈阻塞。缺血核心周邊可能仍有可挽救的半暗帶，範圍與側枝循環及時間等因素有關。'],
+['出血性','血管破裂，血液外漏','這裡示範腦內出血。血液從破裂處流進腦組織，可能造成壓迫和傷害。光看症狀無法可靠區分中風類型，不要自行給阿斯匹靈。','腦內出血可導致血腫擴大、周邊水腫及顱內壓升高。出血性中風還包含蜘蛛膜下腔出血。需緊急影像檢查鑑別。'],
+['症狀消失','恢復正常也要急診','突然講不清楚、手腳無力，幾分鐘後恢復，仍可能是短暫性腦缺血發作或中風。立即撥 119，告知症狀何時出現和消失。','短暫性腦缺血發作（TIA）是局部缺血造成短暫神經功能障礙，沒有急性梗塞證據。症狀緩解不能排除腦梗塞，仍應緊急評估。']],
+[
+['緊急影像','先分辨有沒有出血','醫療團隊會詢問最後正常時間、檢查神經功能和血糖，並安排腦部影像。缺血和出血的處理方式不同。','常以無對比劑頭部電腦斷層快速辨識出血。早期缺血性中風的電腦斷層可能尚無明顯變化，必要時加做血管攝影、灌流影像或磁振造影。'],
+['靜脈溶栓','用藥物幫助溶解血栓','部分缺血性中風患者能接受靜脈溶栓，目標是讓血液再度通過。醫師要先排除出血，評估時間、影像和出血風險。不要在家等候。','靜脈血栓溶解治療促進纖維蛋白分解。有症狀顱內出血為重要風險。治療須依發病或最後正常時間、影像、禁忌症及當地流程評估。'],
+['血管內取栓','透過導管移除血塊','若較大的腦動脈被血塊堵住，部分患者可由醫師透過導管抽吸或用器械取出血塊。即使不知道發作時間也要立即送醫。','對合適的大血管阻塞患者，可採抽吸或支架取栓器等方式進行血管內治療。依臨床及影像選案，符合靜脈溶栓條件者不應因等待取栓而延誤。'],
+['腦內出血','控制出血與腦部壓力','醫院會監測血壓與意識，評估正在服用的藥物。有些患者需要手術。請告訴救護人員平時是否使用抗凝血藥。','腦內出血處置包含個別化血壓管理、必要時逆轉抗凝血作用、評估顱內壓與神經外科介入。溶栓不適用於急性腦內出血。']],
+[
+['F　臉','請他笑一下','一側嘴角突然下垂，或笑起來左右不對稱，就要立即撥 119。已發現警訊時，不必等到全部測完。','Face。觀察新發臉部不對稱或單側麻木。任何突發局部神經缺損均需緊急評估。'],
+['A　手臂','請他平舉雙臂','一隻手突然抬不起來、無力或往下掉，立即撥 119。單側腿部突然無力或麻木也是警訊。','Arms。觀察雙上肢平舉時有無新發單側無力或下垂。單側下肢無力或感覺異常也應警覺。'],
+['S　說話','請他說一句簡單的話','例如「今天是星期幾？」聽聽他是否突然說不清楚、答非所問，或聽不懂平常能理解的話。發現異常立即撥 119。','Speech。突發構音障礙、語言表達或理解障礙均屬警訊。即使沒有臉歪、手無力也要緊急送醫。'],
+['T　時間','一項異常就打 119','先告訴派遣員位置、症狀和呼吸情況，再回想最後一次確定正常的時間。突然看不清楚、失去平衡或劇烈頭痛也要警覺，FAST 正常不能排除中風。','Time。先啟動緊急救護，再記錄最後已知正常時間與發現異常時間。FAST 對部分後循環中風較不敏感，陰性無法排除中風。']]]
+const quiz=[
+['爸爸講話突然含糊，五分鐘後恢復。怎麼做？',['等明天門診','立即撥 119，說明曾有症狀'],1,0,3],
+['媽媽睡前 22 時確定正常，醒來 7 時發現右手無力。最後正常時間是哪個？',['前一天 22 時','今天 7 時'],0,2,3],
+['懷疑中風，可以先自行給阿斯匹靈嗎？',['可以，先讓血液流通','不可以，尚未排除出血'],1,0,2],
+['家人突然看不清楚又站不穩，但說話清楚、臉沒有歪。怎麼做？',['立即撥 119','FAST 正常，可以等看看'],0,2,3]]
+const defs='<defs><radialGradient id="brain" cx=".35" cy=".3" r=".8"><stop stop-color="#ffc2ac"/><stop offset="1" stop-color="#af526d"/></radialGradient><linearGradient id="tube" x2="0" y2="1"><stop stop-color="#751633"/><stop offset=".5" stop-color="#df4958"/><stop offset="1" stop-color="#821630"/></linearGradient></defs>'
+function brain(k){
+ let half=fill('M296 78Q269 37 217 60Q163 49 145 94Q98 104 108 157Q75 195 106 233Q96 284 150 297Q174 344 221 327Q267 355 296 308Z','url(#brain)')
+ for(let d of ['M146 95Q185 82 191 134T245 164','M107 157Q169 130 156 194T194 245','M110 232Q151 210 151 265T212 285','M220 62Q198 109 247 110T295 151','M295 214Q237 185 234 230T192 266','M295 271Q254 244 234 286L221 326'])half+=path(d,'#8d3e5988',10)+path(d,'#ffd0b799',4)
+ let s=half+'<g transform="translate(600 0) scale(-1 1)">'+half+'</g>'
+ if(k===1)s+=fill('M360 201Q350 134 407 90Q489 82 493 158Q528 192 478 247T360 201','#624c9fde')
+ for(let sign of [1,-1]){
+ s+='<g transform="translate(300 0) scale('+sign+' 1)">'
+ for(let d of ['M24 368Q10 275 51 234T135 171L152 130','M67 221Q104 228 142 271','M100 203L87 152L106 112','M127 184L178 188','M37 254L21 195L35 121'])s+=path(d,'#801b3d',10)+path(d,'#ff6862',5)
+ s+='</g>'}
+ if(k===2)s+=disk(396,201,42,'#9c1035dd')+disk(422,177,26,'#c51c42dd')
+ if(k===1)s+=disk(373,218,11,'#4c1230')
+ return s+'<circle cx="374" cy="218" r="34" stroke="white" stroke-width="3" fill="none"/>'+path('M350 243L61 394M400 240L540 394','#ffffff88',2)
+}
+function tube(k){
+ let s=rect(34,398,532,94,14,'#fb9c8e')+rect(34,411,532,68,6,'url(#tube)')
+ if(k===1||k===4||k===5)for(let j=0;j<14;j++)s+=disk(300+Math.sin(j*5)*22,445+Math.cos(j*3.8)*20,k===4?6:16,'#631035')+disk(300+Math.sin(j*5)*22,445+Math.cos(j*3.8)*20,k===4?3:9,'#a12049')
+ if(k===2)s+=path('M303 445L320 485L296 506','#c12148',23)+disk(293,510,19,'#db3055')+disk(267,500,10,'#db3055')
+ if(k===5)s+=path('M36 445H263','#8ccfea',33)+path('M36 445H263','#254e68',20)+label(215,453,'◀',mint)
+ if(k===4)s+=label(196,454,'✦  ✦  ✦',mint,25)
+ if(k<4&&k!==3)for(let j=0;j<7;j++){
+ let end=k===1?253:546
+ s+='<circle cx="'+(49+(end-49)*j/7)+'" cy="445" r="5" fill="white">'+(paused?'':'<animate attributeName="cx" from="49" to="'+end+'" dur="3.5s" begin="-'+j*.5+'s" repeatCount="indefinite"/>')+'</circle>'}
+ return s
+}
+function poster(){return ['F　臉歪','A　手臂無力','S　說話異常','T　立即撥 119'].map((x,j)=>rect(55,47+120*j,490,100,24,'#ffffff15')+label(300,112+120*j,x,j===3?gold:mint,35)).join('')}
+function diagram(t,k){
+ if(t===0)return brain(k)+(k===3?rect(30,396,540,94,20,'#ffffff11')+label(300,455,'症狀消失 ≠ 安全',gold,36):tube(k))+label(300,550,['血管通暢','血塊阻塞　·　紫色為可能缺血區','破裂　·　血液流出血管','別等再次發作，立即撥 119'][k],gold,22)
+ if(t===1)return brain([0,1,1,2][k])+(k===0?rect(35,390,530,90,16,'#ffffff11')+label(300,448,'腦部影像　·　辨識出血',mint,29):tube([0,4,5,2][k]))+label(300,551,['檢查方向示意，非實際掃描影像','藥物促進血栓分解','導管抽吸血栓示意','腦內出血需另一種處置'][k],gold,22)
+ let s=label(300,89,['F  /  FACE','A  /  ARMS','S  /  SPEECH','T  /  TIME'][k],mint,42)
+ if(k===0)s+=disk(300,284,143,'#ffbe94')+disk(249,252,12,'#26304b')+disk(351,252,12,'#26304b')+path('M226 317Q258 351 300 346Q348 343 376 380','#8e3544',14)+path('M465 266v93m-18 -18l18 18 18 -18',gold,9)
+ if(k===1)s+=disk(300,194,55,'#ffbe94')+rect(244,259,112,182,36,'#5da9c0')+path('M250 284L77 284 M350 284L495 389','#ffbe94',37)+path('M495 265v66m-16 -16l16 16 16 -16',gold,8)
+ if(k===2)s+=rect(69,166,445,219,46,'#defff6')+fill('M140 363L123 428L217 366Z','#defff6')+label(292,295,'「我……今……」','#176a64',41)
+ if(k===3)s+=disk(300,285,148,'#b72c4a')+label(300,318,'119','white',100)
+ return s+label(300,513,['一側嘴角突然下垂','一側手臂突然無力','突然說不清楚或聽不懂','先求救，再記時間'][k],gold,30)
+}
+let times=['','']
+function record(){
+ $('steps').innerHTML='';$('controls').innerHTML='';$('motion').hidden=$('save').hidden=true
+ $('legend').textContent='僅供通報時參考　·　不計算治療期限'
+ pic.setAttribute('aria-label','最後確認正常與首次發現異常的時間')
+ let a=$('answers');a.className='time'
+ a.innerHTML=['最後一次確定和平常一樣','第一次發現症狀'].map((name,j)=>'<label>'+name+'<input autocomplete="off" type="datetime-local" id="time'+j+'"></label>').join('')+'<button id="clear">清空時間</button>'
+ $('explain').innerHTML='<h2>先打 119，再補充資訊</h2><p id="report" aria-live="polite"></p><p>不確定就留空，不要猜。若睡前正常、醒來才發現異常，請分別告知睡前和醒來時間。這裡只暫存於當前頁面，離開前可手動清空。</p>'
+ function update(){
+ let values=times.map(x=>x?x.replace('T',' '):'不詳')
+ let warn=times.some(v=>v&&new Date(v)>new Date())?'有時間在未來，請核對日期和時鐘。':times[0]&&times[1]&&times[0]>times[1]?'最後正常時間晚於發現異常，請核對是否跨日。':''
+ $('report').textContent=warn||'最後確認正常　'+values[0]+'\n發現異常　'+values[1]
+ pic.innerHTML=label(300,68,'通報時間紀錄',mint,32)+values.map((v,j)=>rect(42,106+j*166,516,143,20,'#ffffff15')+label(300,155+j*166,j?'發現異常':'最後確認正常',gold,25)+label(300,216+j*166,v,'white',36)).join('')+label(300,499,warn?'請核對時間，勿延誤求救':'台灣緊急救護 119',gold,27)
+ }
+ a.querySelectorAll('input').forEach((el,j)=>{el.value=times[j];el.oninput=()=>{times[j]=el.value;update()}})
+ $('clear').onclick=()=>{times=['',''];record()};update()
+}
+window.addEventListener('pagehide',()=>{times=['',''];if(tab===4)record()})
+function stop(){clearInterval(timer);timer=null;if($('go'))$('go').textContent='播放'}
+function set(t,n=0){stop();tab=t;i=n;score=0;choice=-1;render()}
+function jump(n){stop();i=(n+4)%4;render()}
+function render(){
+ let pro=$('level').selectedIndex,q=quiz[i],test=tab===3,done=test&&!q
+ let t=test?(q?q[3]:0):tab,k=test?(q&&choice>=0?q[4]:0):i,row=lessons[t]?.[k]
+ document.querySelectorAll('nav button').forEach((b,j)=>{b.className=j===tab?'on':'';b.onclick=()=>set(j)})
+ $('num').textContent='腦血管館　/　0'+(tab+1)
+ $('title').textContent=['腦血管發生了什麼？','醫院如何處理？','FAST 中風辨識','換妳來判斷','記下兩個時間'][tab]
+ $('answers').className=''
+ if(tab===4){record();return}
+ $('legend').textContent=['白色光點表示血流方向　·　獨立情境示意','不同治療選項，依影像與病況評估','突然出現任一警訊，立即撥 119'][t]
+ pic.innerHTML=defs+(test&&choice<0?poster():diagram(t,k));pic.setAttribute('aria-label',test&&choice<0?'中風情境測驗':row[1]+'。'+row[2])
+ let c=$('controls'),e=$('explain'),a=$('answers'),s=$('steps')
+ a.innerHTML=s.innerHTML=c.innerHTML=''
+ $('save').hidden=test;$('motion').hidden=t!==0||test||k===3
+ $('motion').textContent=paused?'顯示流動':'靜止圖'
+ e.innerHTML='<h2>'+row[1]+'</h2><p>'+row[2+pro]+'</p>'
+ if(test){
+ if(done){e.innerHTML='<h2>答對 '+score+' / 4 題</h2><p>記得，懷疑中風時請立即撥 119，不要自己開車。</p>';c.innerHTML='<button onclick="set(3)">再試一次</button><button onclick="set(2,3)">複習求救步驟</button>';return}
+ a.innerHTML='<b>第 '+(i+1)+' 題　'+q[0]+'</b>'+q[1].map((o,j)=>'<button '+(choice<0?'':'disabled')+' class="'+(choice<0?'':j===q[2]?'correct':j===choice?'on':'')+'">'+o+'</button>').join('')
+ a.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{choice=j;if(j===q[2])score++;render()})
+ if(choice<0)e.textContent='選一個答案查看解說。'
+ else{e.querySelector('h2').textContent=choice===q[2]?'答對了！':'正解為「'+q[1][q[2]]+'」';c.innerHTML='<button id="next">'+(i===3?'看成績':'下一題')+'</button>';$('next').onclick=()=>{choice=-1;i++;render()}}
+ return
+ }
+ s.innerHTML=lessons[t].map((r,j)=>'<button class="'+(j===i?'on':'')+'" onclick="jump('+j+')">'+(j+1)+'　'+r[0]+'</button>').join('')
+ c.innerHTML='<button onclick="jump(i-1)">上一步</button><button id="go">'+(timer?'暫停':'播放')+'</button><button onclick="jump(i+1)">下一步</button>'
+ $('go').onclick=()=>{if(timer)return stop();if(i===3)i=0;timer=setInterval(()=>{i++;if(i===3)stop();render()},8500);render()}
+}
+$('level').onchange=()=>{stop();render()}
+$('big').onclick=()=>{$('big').textContent=document.body.classList.toggle('big')?'離開簡報':'簡報模式'}
+$('save').insertAdjacentHTML('beforebegin','<button id="motion"></button>')
+$('motion').onclick=()=>{stop();paused=!paused;render()}
+$('save').onclick=async()=>{
+ stop()
+ let copy=pic.cloneNode(true);copy.querySelectorAll('animate').forEach(n=>n.remove())
+ copy.setAttribute('width',600);copy.setAttribute('height',560)
+ let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));await img.decode()
+ let canvas=document.createElement('canvas');canvas.width=1440;canvas.height=2180
+ let ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.fillStyle='#10283e';ctx.fillRect(0,0,720,1090)
+ function line(text,y,size,color='white'){ctx.fillStyle=color;ctx.font='bold '+size+'px sans-serif';ctx.fillText(text,40,y,640)}
+ line($('title').textContent,54,32);ctx.drawImage(img,60,74,600,560);line($('legend').textContent,671,20,gold)
+ line($('explain').querySelector('h2').textContent,721,26,mint)
+ let txt=$('explain').querySelector('p').textContent
+ let y=766;while(txt){let n=26;while(n>1&&/[0-9A-Za-z]/.test(txt.charAt(n-1))&&/[0-9A-Za-z]/.test(txt.charAt(n)))n--;if('。，、；？）'.includes(txt[n]))n++;line(txt.slice(0,n),y,23);txt=txt.slice(n);y+=34}
+ line('在台灣疑似中風，立即撥 119，勿自行開車。',1010,22,gold)
+ line('Kelly 人體醫學博物館　｜　簡化教學示意，不能用於診斷',1055,17)
+ let link=document.createElement('a');link.download='中風衛教-'+(tab+1)+'-'+(i+1)+'.png';link.href=canvas.toDataURL();link.click()
+}
+render()
+</script></html>
