@@ -1,130 +1,438 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><title>腎臟館 ｜ Kelly 人體醫學博物館</title>
-<style>:root{color-scheme:light only}
-*{box-sizing:border-box}body{margin:0;color:#19354a;background:#f4f5f0;font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}main{max-width:1190px;margin:auto;padding:0 4% 24px}header,nav,.row,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:22px 0;justify-content:space-between}strong{font-size:18px}strong i{font-style:normal;background:#c73848;color:white;padding:4px 10px;border-radius:11px;margin-right:8px}button,select{border:1px solid #d8e0df;border-radius:12px;color:inherit;background:white;font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;cursor:pointer}button:hover{border-color:#17807a}.on,#go{background:#176a64;color:white;border-color:transparent}nav{margin-bottom:16px}nav button{background:none;border-color:transparent}article{display:grid;grid-template-columns:55% 45%;border-radius:26px;overflow:hidden;background:white;box-shadow:0 10px 40px #2638420c}figure{margin:0;background:radial-gradient(ellipse at center,#214661,#0a1c32);color:white;display:grid;align-content:center;padding:15px}svg{width:100%;display:block;max-height:62vh}figcaption{font-size:14px;text-align:center;color:#d4e4ef;margin:8px 0}section{padding:clamp(20px,3vw,42px);align-self:center}small{letter-spacing:2px;color:#16746b;font-weight:bold}h1,h2{line-height:1.35;font-family:serif}h1{font-size:clamp(29px,3vw,40px);margin:10px 0 20px}h2{font-size:24px;margin:0}p{margin:10px 0 18px}#explain{background:#f1f6f5;border-radius:16px;padding:18px;margin:18px 0;min-height:168px}#explain p{margin:6px 0 0}#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#steps button{padding:5px 1px;font-size:14px}#go{flex:1}.tools{margin-top:20px}footer{font-size:14px;color:#4f6775;margin-top:20px}a{color:#176a64}input{width:100%;accent-color:#c73848}summary{cursor:pointer}#answers button{display:block;width:100%;margin:7px 0;text-align:left}.big section{font-size:21px}.big main{max-width:1450px}.big footer{display:none}svg [data-i]{cursor:pointer}svg [data-i]:hover{filter:brightness(1.3)}
-@media(max-width:820px){article{display:block}svg{max-height:470px}figure{padding:8px}nav,header{justify-content:space-between}nav button,header button,select{padding:6px 8px;font-size:14px}header{padding:12px 0}strong{font-size:16px}nav{gap:2px;margin-bottom:9px}section{padding:18px}figcaption{font-size:12px}.big footer{display:block}h1{font-size:27px;margin:4px 0 12px}#explain{min-height:0;margin:12px 0}.tools{margin-top:12px}}
-@media print{header .row,nav,.tools,footer button,#answers,select{display:none}article{display:block}figure{print-color-adjust:exact}svg{height:42vh}section{padding:14px}}
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>腎臟館與檢驗分級 ｜ Kelly 人體醫學博物館</title>
+  <meta name="description" content="溫暖插畫認識腎臟功能、抽血 eGFR 與驗尿 UACR 的 KDIGO 風險分級練習、護腎生活與透析介紹。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Ccircle cx='19' cy='19' r='17' fill='%23fce7df' stroke='%23173f37' stroke-width='3'/%3E%3Cpath d='M19 29C19 29 9.5 22.8 9.5 15.6C9.5 12 12.2 9.5 15.2 9.5C17 9.5 18.3 10.5 19 11.8C19.7 10.5 21 9.5 22.8 9.5C25.8 9.5 28.5 12 28.5 15.6C28.5 22.8 19 29 19 29Z' fill='%23fa806d' stroke='%23173f37' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 38 38" aria-hidden="true">
+        <circle cx="19" cy="19" r="17" fill="#fce7df" stroke="#173f37" stroke-width="2.6"/>
+        <path d="M19 29C19 29 9.5 22.8 9.5 15.6C9.5 12 12.2 9.5 15.2 9.5C17 9.5 18.3 10.5 19 11.8C19.7 10.5 21 9.5 22.8 9.5C25.8 9.5 28.5 12 28.5 15.6C28.5 22.8 19 29 19 29Z" fill="#fa806d" stroke="#173f37" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M13.5 14.5Q14.5 12.5 16.5 13" fill="none" stroke="#fffef8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Kelly 人體醫學博物館</span>
+      <span class="brand-badge">腎臟館</span>
+    </div>
+    <div class="topbar-tools">
+      <select id="level" class="pill-control" aria-label="說明深淺度">
+        <option>一般衛教</option>
+        <option>醫護進階</option>
+      </select>
+      <button id="big" class="pill-control" type="button">簡報模式</button>
+    </div>
+  </header>
 
-nav button{flex:auto;padding-inline:4px}.alert{margin:0 0 14px;padding:10px 16px;background:#ffede5;border-left:4px solid #c73f38;color:#8d2927;border-radius:8px;font-size:15px}
-#steps{grid-template-columns:repeat(2,1fr)}#steps button{font-size:15px}#controls button{flex:1}#explain{min-height:0}
-#answers button.on{background:#176a64;color:white}#answers button:disabled{opacity:1}button:focus-visible{outline:3px solid #de8b36}
-#answers .foods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#answers .foods button{padding:3px;font-size:15px;text-align:center;margin:0}
-@media(max-width:440px){nav button{font-size:13px;padding:6px 2px}.alert{font-size:14px}nav{gap:0}#steps button{font-size:14px}section{padding:15px}}
-@media print{#controls,#steps{display:none}figure{background:#10283e!important;-webkit-print-color-adjust:exact}svg{height:38vh}details{display:none}}
-[hidden]{display:none!important}#steps{grid-template-columns:repeat(2,1fr)}article>*{min-width:0}
-#book{background:white;border-radius:24px;padding:clamp(12px,3vw,30px)}#book h1{margin-bottom:8px}
-#days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:15px 0}#days button{padding:5px}
-#entries{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#entries>div{background:#f0f6f5;padding:12px;border-radius:16px}#entries label{display:block;font-size:14px;flex:1;min-width:55px}
-input[type=date],#entries input{width:100%;min-width:0;font:inherit;font-size:17px;padding:8px;border:1px solid #a8bfbc;border-radius:9px;background:white;color:inherit}
-input[type=date]{max-width:185px}#entries input[aria-invalid=true]{border:2px solid #b63231}#summary{padding:16px;border-radius:16px;background:#123950;color:white;margin:14px 0}
-#summary b{display:block;font-size:19px;color:#8eebcb}
-#notice{color:#a32f2d;font-weight:bold}
-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}th,td{padding:9px 0;text-align:center;border:1px solid #bccfcf}th{background:#e5f0ee}#book details{margin-top:15px}
-#book p{font-size:14px}#book h2{font-size:20px}#answers .pick{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}#answers .pick button{margin:0;width:auto;flex:auto;padding:4px 8px;text-align:center}
-@media(max-width:650px){#entries{grid-template-columns:1fr}table{font-size:12px}#book h1{font-size:24px}#days{gap:3px}#days button{font-size:13px;padding:0}#book button{font-size:14px;padding-inline:9px}}
-@media print{.links,#entries,#days,#book .tools,#book .edit,#notice:empty,footer{display:none!important}#book{padding:0}#book details,#book details>table{display:block}#book details>table{display:table}#book summary{display:none}#summary{background:white;color:black;padding:0}#summary b{color:black}th,td{padding:12px 0}#book details{break-inside:avoid}#book h1{font-size:24px}}
-</style>
-<main><div class="links"><a style="display:inline-block;padding:8px;font-size:14px" href="index.html">循環</a><a style="display:inline-block;padding:8px;font-size:14px" href="coronary.html">心肌梗塞</a><a style="display:inline-block;padding:8px;font-size:14px" href="stroke.html">腦中風</a><a style="display:inline-block;padding:8px;font-size:14px" href="diabetes.html">糖尿病</a><a style="display:inline-block;padding:8px;font-size:14px" href="bp.html">高血壓</a></div><header><strong><i>♥</i>Kelly 人體醫學博物館</strong><div class=row><select id=level aria-label="解說程度"><option>民眾版</option><option>專業版</option></select><button id=big>簡報模式</button></div></header>
-<div class="alert">腎臟病早期常無症狀。若突然呼吸困難、胸痛或意識異常，立即撥台灣 119。</div><nav><button>腎臟功能</button><button>看檢驗</button><button>護腎生活</button><button>透析</button><button>測驗</button></nav><article><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" id=pic role="img" aria-label="腎臟館"></svg><figcaption id=legend></figcaption></figure>
-<section><small id=num></small><h1 id=title></h1><div id=steps></div><div id=answers></div><div id=explain aria-live="polite"></div><div id=controls class=row></div><div class=tools><button id=save>下載圖解 PNG</button><button onclick="window.print()">列印講義</button></div></section></article>
-<footer>成人衛教示意，非個人診斷或處方。孕期、兒童及特殊疾病另依醫療團隊指示。<details><summary>延伸閱讀（英文，需連網）</summary><a href="https://kdigo.org/guidelines/ckd-evaluation-and-management/">KDIGO 慢性腎臟病指引</a>　·　<a href="https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/choosing-treatment">NIDDK 腎衰竭治療選項</a></details></footer></main><script>
-const $=id=>document.getElementById(id),pic=$('pic'),gold='#ffd788',mint='#76e3c4',rose='#ff8d91'
-const rect=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
-const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
-const text=(x,y,t,c='white',s=23)=>`<text x="${x}" y="${y}" font-family="sans-serif" font-weight="bold" fill="${c}" text-anchor="middle" font-size="${s}">${t}</text>`
-const line=(d,c,w=5,dash='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${dash||'none'}"/>`
-const box=(y,t,c=mint)=>rect(30,y,540,68,20,'#ffffff10')+text(300,y+44,t,c,24)
-const defs='<defs><radialGradient id="r"><stop stop-color="#a93449"/><stop offset=".7" stop-color="#ff7771"/><stop offset="1" stop-color="#bd3658"/></radialGradient></defs>'
-const bp=false,museum='腎臟館'
-const titles=['腎臟每天在做什麼？','抽血和驗尿一起看','從生活保護腎臟','腎功能很低時的選擇'],legends=['簡化示意　·　非解剖比例','成人 CKD 分類　·　單次結果無法確認慢性病','依個人病情與醫療團隊建議調整','不同治療選項，並非固定順序']
-const lessons=[
-[['過濾','留下血球，濾出小分子','血液流經腎絲球，部分水分和小分子進入腎小管。正常情況下，血球和大部分白蛋白留在血液裡。','腎絲球濾過屏障由內皮、基底膜及足細胞等構成。濾液進入腎小管後再經重吸收與分泌。'],
-['回收','有用的物質回到血液','腎小管會回收多數水分與身體需要的物質，剩下的液體成為尿液。尿量正常仍可能有腎功能異常。','腎小管依身體需求調節水分與溶質。尿量與腎絲球過濾率沒有固定比例，單看尿量無法排除腎病。'],
-['血壓與造血','幫忙調節血壓和造血','腎臟協助調節水分、鹽分和血壓，也分泌刺激紅血球生成的荷爾蒙。腎功能下降的人有時會貧血。','腎素系統調節血壓與體液，紅血球生成素不足是腎性貧血的重要原因。腎臟也參與維生素 D 活化。'],
-['早期篩檢','沒有不舒服也可能有變化','高血壓和糖尿病會增加腎病風險。回診時可問醫師，要不要同時驗血看過濾功能、驗尿看白蛋白。','高風險族群宜依個人風險評估 eGFR 與尿白蛋白。新發異常需評估急性原因與過去趨勢，勿等滿三個月才就醫。']],
-[['eGFR','抽血估算過濾能力','eGFR 是估算值，不是腎臟剩下的百分比。數字愈低通常表示過濾功能愈差。單次偏低時，要和醫師一起看以前的數字和近期身體狀況。','eGFR 常由肌酸酐等估算，單位為 mL/min/1.73 m²。肌肉量極端或腎功能快速變化時可能不準，部分情境可合併 cystatin C 評估。'],
-['UACR','驗尿找白蛋白','尿白蛋白與肌酸酐比值（UACR）能協助判斷腎臟有沒有漏出過多白蛋白。此處只使用 mg/g。檢驗單若寫 mg/mmol，不能直接套用。','UACR 以晨尿中段檢體為佳。劇烈運動、感染或月經等可干擾結果，異常應依醫囑複驗。UACR 與尿總蛋白肌酸酐比不同。'],
-['慢性判定','慢性變化需持續至少三個月','腎功能或腎臟結構異常持續至少三個月，才符合慢性腎臟病的時間條件。新發異常要儘快就醫，不要自行等三個月。','腎損傷指標或 eGFR 低於 60 持續至少三個月可符合 CKD 定義。若 eGFR ≥60，仍需其他腎損傷證據。應先評估急性腎損傷。'],
-['分級練習','','','']],
-[['穩定三高','血壓、血糖和血脂一起顧','按醫囑服藥並定期追蹤。回診帶上居家血壓、血糖和用藥紀錄，討論適合自己的目標。','依共病與白蛋白尿情形評估血壓、血糖、心血管風險管理及腎臟保護用藥，並追蹤腎功能和電解質。'],
-['藥物安全','止痛藥與保健品先問清楚','某些消炎止痛藥可能增加腎損傷風險，特別是脫水時。不要自行長期使用。把藥袋、中草藥及保健品清單帶給醫師或藥師核對。','NSAIDs 可能降低腎灌流，合併利尿劑與腎素血管張力素系統抑制劑時需留意風險。勿自行停用處方藥。'],
-['少鹽','先從少喝湯開始','少喝湯、少沾醬，優先選原型食物。部分低鈉鹽用鉀替代鈉，有腎病或高血鉀風險時不要自行換用。','減鈉有助血壓與體液管理。含鉀代鹽需依血鉀、藥物與腎功能評估。'],
-['水與蛋白質','沒有人人適用的固定份量','不必為了洗腎臟猛喝水，也不要自行大幅限制蛋白質。水分、蛋白質、鉀和磷的需求會隨病況改變，請和營養師討論。','水分依尿量、體液與心臟狀況調整。透析與非透析患者的蛋白質需求可能不同，限制鉀磷也需結合檢驗與營養狀態。']],
-[['何時討論','不能只憑一個數字決定','腎功能很低時，先和腎臟科討論治療選項。是否開始透析，要看不適、抽血結果、水分控制、生活需求和個人意願。','透析起始應綜合尿毒症狀、藥物難以控制的電解質或酸鹼異常、體液負荷、營養與病人偏好。G5 不等於必須立即透析。'],
-['血液透析','血液經過體外過濾器','血液經由血管通路到透析器，隔著薄膜移除部分廢物和多餘的水，再回到體內。治療頻率和時間由醫療團隊安排。','血液透析以半透膜進行擴散與超過濾，需建立適合的血管通路。治療處方依殘餘腎功能、體液與清除需求調整。'],
-['腹膜透析','利用自己的腹膜交換','透析液經導管進入腹腔，利用腹膜交換廢物和水分，再排出透析液。若引流液混濁或腹痛，立即聯絡透析團隊。','腹膜透析利用腹膜進行溶質與水分交換，可採手動或自動方式。混濁透析液或腹痛需立即評估腹膜炎。'],
-['其他選擇','移植與保守照護','部分患者可接受腎臟移植評估。也有人選擇以緩解症狀與生活品質為主的保守照護。可邀家人和醫療團隊一起討論。','可提早評估移植資格及活體或大愛捐贈途徑。整合性保守照護包括症狀處置、共同決策及照護計畫。']]]
-const quiz=[['尿量看似正常，能排除腎病嗎？',['能','不能'],1,'早期腎病可能沒有明顯症狀。'],['eGFR 45 就是剩下 45% 嗎？',['不是','是'],0,'這是估算的過濾率，不是百分比。'],['有腎病，自己換成含鉀低鈉鹽好嗎？',['可以直接換','先問醫療團隊'],1,'需依用藥與血鉀評估。'],['進入 G5 就一定今天要洗腎嗎？',['需要綜合評估','一定要'],0,'應由腎臟科及早評估症狀、檢驗與整體情況。']]
-const G=['≥90','60–89','45–59','30–44','15–29','<15'],A=['<30','30–300','>300'],grades=['G1','G2','G3a','G3b','G4','G5'],risk=['低','中度增加','高','非常高'],colors=[mint,gold,'#ffab71',rose],grid=[[0,1,2],[0,1,2],[1,2,3],[2,3,3],[3,3,3],[3,3,3]]
-let g=2,u=1
-function matrix(el){
- el.innerHTML=['eGFR（mL/min/1.73 m²）','UACR（mg/g）'].map((t,j)=>'<b>'+t+'</b><div class="pick">'+[G,A][j].map((x,n)=>'<button class="'+(n===[g,u][j]?'on':'')+'" onclick="'+(j?'u':'g')+'='+n+';render()">'+x+'</button>').join('')+'</div>').join('')
- let msg='假設異常已持續至少三個月。'+(g<2&&!u?'若沒有其他腎損傷證據，這個組合本身不屬於慢性腎臟病。':'這是群體風險分層，不能預測個人何時需要透析。異常請就醫評估。')
- return ['',grades[g]+' / A'+(u+1)+'　風險'+risk[grid[g][u]],msg,msg+' 完整分類還需判斷病因。']
-}
-function draw(t,k){
- let title=text(300,54,lessons[t][k][0]||'分級練習',gold,28)
- if(t===1){
- if(k===2)return title+dot(300,251,140,'#186d69')+text(300,246,'≥ 3',mint,80)+text(300,309,'個月',gold,29)+box(442,'有異常先就醫，勿延後評估')
- if(k<2)return title+(k?A:G).map((v,j)=>rect(57,83+j*(k?119:62),486,k?101:54,15,'#ffffff12')+text(167,(k?144:119)+j*(k?119:62),k?'A'+(j+1):grades[j],mint,27)+text(394,(k?144:119)+j*(k?119:62),v,'white',27)).join('')+text(300,508,k?'UACR　mg/g':'eGFR　mL/min/1.73 m²',gold,25)
- return title+A.map((v,j)=>text(216+j*139,103,'A'+(j+1),mint)).join('')+grid.map((r,n)=>text(78,153+55*n,grades[n])+r.map((v,j)=>rect(151+j*139,119+n*55,130,48,10,colors[v])+text(216+j*139,151+55*n,v===1?'中增':risk[v],'#11283f',19)).join('')).join('')+'<rect x="'+(150+u*139)+'" y="'+(118+g*55)+'" width="132" height="50" rx="10" fill="none" stroke="white" stroke-width="5"/>'+text(300,506,'中增＝中度增加　·　KDIGO 風險分層',gold,21)}
- if(t===2)return title+['量血壓，定期追蹤','核對處方與保健品','少喝湯，醬料另外放','喝水與飲食要個別評估'].map((x,j)=>rect(40,94+j*109,520,91,17,k===j?'#16776e':'#ffffff12')+text(300,152+j*109,x,j===k?gold:'white',26)).join('')
- if(t===3&&k===1)return title+rect(60,150,128,210,40,'#277471')+text(124,266,'人體')+line('M186 184H432V321H186','#fe7e80',16)+rect(388,119,103,269,21,'#abdbed')+Array.from({length:5},(_,n)=>line('M'+(402+18*n)+' 148v209','#bc455d',8)).join('')+text(440,102,'透析器')+text(282,160,'血液 →')+text(282,367,'← 回流')+box(440,'血液與透析液隔膜交換')
- if(t===3&&k===2)return title+rect(168,105,261,304,83,'#e5a081')+rect(196,176,206,195,61,'#207c87')+text(298,249,'腹腔')+line('M289 305H491V149',gold,13)+rect(450,90,81,106,17,'#9eddeb')+text(492,229,'透析液')+box(442,'透析液經導管進出腹腔')
- let s=title+line('M281 99V370','#dd535d',21)+line('M318 99V370','#538ddd',21)
- for(let m of [1,-1])s+='<g transform="translate(300 0) scale('+m+' 1)">'+line('M22 218H116','#ed6674',17)+line('M17 248H116','#5aa1ef',16)+line('M102 251Q55 253 83 395',gold,12)+'<path d="M88 205C31 187 94 92 168 121C271 159 243 349 148 345C86 341 61 285 103 259Q146 217 88 205Z" fill="url(#r)" stroke="#ffaf9c" stroke-width="4"/></g>'
- return s+box(437,t===0?['血液進入腎臟，濾出部分水和小分子','回收有用物質，剩餘液體形成尿液','調節血壓、造血及礦物質代謝','抽血看 eGFR　＋　驗尿看 UACR'][k]:k?'移植評估　／　保守照護':'看整體情況，不只看 eGFR')
-}
-let tab=0,i=0,score=0,answer=-1
-function go(t,k=0){
- if(tab!==t){score=0;answer=-1}
- tab=t;i=k;render()
-}
-function render(){
- const log=bp&&tab===3,test=tab===4,q=quiz[i],a=$('answers'),s=$('steps'),c=$('controls'),e=$('explain')
- document.querySelectorAll('nav button').forEach((b,n)=>{b.className=n===tab?'on':'';b.onclick=()=>{if(tab!==n)go(n)}})
- document.querySelector('article').hidden=log;$('level').hidden=log
- if(bp)$('book').hidden=!log
- if(log){update();return}
- $('num').textContent=museum+'　/　0'+(tab+1)
- $('title').textContent=test?'換你來判斷':titles[tab]
- $('legend').textContent=test?'情境練習　·　選完即可查看解說':legends[tab]
- a.innerHTML=s.innerHTML=c.innerHTML=''
- $('save').hidden=test
- if(test){
- pic.innerHTML=dot(300,264,180,'#ffffff0e')+dot(300,264,147,'#176a64')+text(300,291,Math.min(i+1,quiz.length)+' / '+quiz.length,'white',66)+text(300,500,q?'生活情境題':'完成練習',gold,29)
- pic.setAttribute('aria-label','情境小測驗')
- if(!q){e.innerHTML='<h2>答對 '+score+' / '+quiz.length+' 題</h2>';c.innerHTML='<button onclick="score=0;go(4)">再試一次</button><button onclick="go(0)">回第一節</button>';return}
- a.innerHTML='<b>'+q[0]+'</b>'+q[1].map((v,n)=>'<button '+(answer<0?'':'disabled')+' class="'+(answer>=0&&n===q[2]?'on':'')+'">'+v+'</button>').join('')
- a.querySelectorAll('button').forEach((b,n)=>b.onclick=()=>{answer=n;if(n===q[2])score++;render()})
- e.textContent='請選一個答案。'
- if(answer>=0){e.innerHTML='<h2>'+(answer===q[2]?'答對了！':'正解為「'+q[1][q[2]]+'」')+'</h2><p>'+q[3]+'</p>';c.innerHTML='<button id="next" onclick="answer=-1;go(4,i+1)">'+(i===quiz.length-1?'看成績':'下一題')+'</button>'}
- return}
- let rows=lessons[tab],row=rows[i]
- s.innerHTML=rows.map((r,n)=>'<button class="'+(n===i?'on':'')+'" onclick="go(tab,'+n+')">'+r[0]+'</button>').join('')
- if(!bp&&tab===1&&i===3)row=matrix(a)
- e.innerHTML='<h2>'+row[1]+'</h2><p>'+row[2+$('level').selectedIndex]+'</p>'
- pic.innerHTML=defs+draw(tab,i)
- pic.setAttribute('aria-label',row[1]+'。'+row[2])
- c.innerHTML='<button onclick="go(tab,(i+3)%4)">上一頁</button><button onclick="go(tab,(i+1)%4)">下一頁</button>'
- if(bp&&tab===0)c.innerHTML+='<button class="on" onclick="go(3)">開始紀錄</button>'
-}
-$('level').onchange=render
-$('big').onclick=()=>{$('big').textContent=document.body.classList.toggle('big')?'離開簡報':'簡報模式'}
-$('save').onclick=async()=>{
+  <div class="hall-bar" aria-label="切換醫學博物館展廳">
+    <a href="index.html">01 血液循環</a>
+    <a href="coronary.html">02 心肌梗塞</a>
+    <a href="stroke.html">03 腦中風</a>
+    <a href="diabetes.html">04 糖尿病</a>
+    <a href="bp.html">05 高血壓</a>
+    <span class="current">06 腎臟</span>
+  </div>
 
- let copy=pic.cloneNode(true);copy.setAttribute('width',600);copy.setAttribute('height',560)
- let title=$('title').textContent,heading=$('explain').querySelector('h2').textContent,body=$('explain').querySelector('p').textContent,fname='Kidney-'+(tab+1)+'-'+(i+1)+'.png'
- let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));await img.decode()
- let canvas=document.createElement('canvas');canvas.width=1440;canvas.height=2200
- let ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.fillStyle='#10283e';ctx.fillRect(0,0,720,1100)
- function line(t,y,s,c='white'){ctx.fillStyle=c;ctx.font='bold '+s+'px sans-serif';ctx.fillText(t,40,y,640)}
- line(title,60,34);ctx.drawImage(img,60,76,600,560);line(heading,691,28,mint)
- let y=739
- while(body){let n=26;while(n>1&&/[0-9.A-Za-z]/.test(body.charAt(n-1))&&/[0-9.A-Za-z]/.test(body.charAt(n)))n--;if('。，、；？）'.includes(body[n]))n++;line(body.slice(0,n),y,23);body=body.slice(n);y+=36}
- line('胸痛、呼吸困難或意識異常，立即撥台灣 119。',1014,21,gold)
- line('Kelly 人體醫學博物館　｜　成人衛教示意，個人處置依醫囑',1062,18)
- let a=document.createElement('a');a.download=fname;a.href=canvas.toDataURL();a.click()
+  <div class="alert-banner">
+    <span>🚨</span>
+    <span><b>腎臟病早期常無症狀。</b> 若突然呼吸困難、胸痛或意識異常，立即撥台灣 119。</span>
+  </div>
+
+  <nav class="tabs" aria-label="本館單元">
+    <button type="button"><span class="tab-num">1</span>腎臟功能</button>
+    <button type="button"><span class="tab-num">2</span>看檢驗</button>
+    <button type="button"><span class="tab-num">3</span>護腎生活</button>
+    <button type="button"><span class="tab-num">4</span>透析選擇</button>
+    <button type="button"><span class="tab-num">5</span>小測驗</button>
+  </nav>
+
+  <article class="stage-card">
+    <figure class="canvas-box">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" id="pic" role="img" aria-label="腎臟衛教插畫"></svg>
+      <figcaption id="legend"></figcaption>
+    </figure>
+
+    <section class="panel">
+      <span class="section-tag" id="num"></span>
+      <h1 class="scene-title" id="title"></h1>
+      <div class="steps-grid" id="steps"></div>
+      <div id="answers"></div>
+      <div class="explain-box" id="explain" aria-live="polite"></div>
+      <div class="control-row" id="controls"></div>
+      <div class="utility-row">
+        <button id="save" type="button">⬇ 下載圖解 PNG</button>
+        <button type="button" onclick="window.print()">🖨 列印講義</button>
+      </div>
+    </section>
+  </article>
+
+  <footer class="note-footer">
+    成人衛教示意，非個人診斷或處方。孕期、兒童及特殊疾病另依醫療團隊指示。
+    <details>
+      <summary>延伸閱讀（英文，需連網）</summary>
+      <a href="https://kdigo.org/guidelines/ckd-evaluation-and-management/" target="_blank" rel="noopener">KDIGO 慢性腎臟病指引</a> ·
+      <a href="https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/choosing-treatment" target="_blank" rel="noopener">NIDDK 腎衰竭治療選項</a>
+    </details>
+  </footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const pic = $('pic');
+
+const INK = '#173f37';
+const GOLD = '#ffda74';
+const MINT = '#dbf2e8';
+const MINT_DEEP = '#175747';
+const RED = '#e5594c';
+const RED_DARK = '#b8322a';
+const BLUE = '#6eb4e2';
+
+const titles = ['腎臟每天<em>在做什麼</em>？', '抽血和驗尿<em>一起看</em>', '從日常<em>保護腎臟</em>', '腎功能很低時的<em>治療選擇</em>'];
+const legends = [
+  '簡化示意　｜　非實際解剖比例',
+  '成人 KDIGO 分類　｜　單次結果無法確認慢性病',
+  '依個人病情與醫療團隊建議調整',
+  '不同治療選項，並非固定順序'
+];
+
+const lessons = [
+  [
+    ['過濾', '留下血球，濾出小分子', '血液流經腎絲球，部分水分和小分子進入腎小管。正常情況下，血球和大部分白蛋白留在血液裡。', '腎絲球濾過屏障由內皮、基底膜及足細胞等構成。濾液進入腎小管後再經重吸收與分泌。'],
+    ['回收', '有用的物質回到血液', '腎小管會回收多數水分與身體需要的物質，剩下的液體成為尿液。尿量正常仍可能有腎功能異常。', '腎小管依身體需求調節水分與溶質。尿量與腎絲球過濾率沒有固定比例，單看尿量無法排除腎病。'],
+    ['血壓與造血', '幫忙調節血壓和造血', '腎臟協助調節水分、鹽分和血壓，也分泌刺激紅血球生成的荷爾蒙。腎功能下降的人有時會貧血。', '腎素系統調節血壓與體液，紅血球生成素不足是腎性貧血的重要原因。腎臟也參與維生素 D 活化。'],
+    ['早期篩檢', '沒有不舒服也可能有變化', '高血壓和糖尿病會增加腎病風險。回診時可問醫師，要不要同時驗血看過濾功能、驗尿看白蛋白。', '高風險族群宜依個人風險評估 eGFR 與尿白蛋白。新發異常需評估急性原因與過去趨勢，勿等滿三個月才就醫。']
+  ],
+  [
+    ['eGFR', '抽血估算過濾能力', 'eGFR 是估算值，不是腎臟剩下的百分比。數字愈低通常表示過濾功能愈差。單次偏低時，要和醫師一起看以前的數字和近期身體狀況。', 'eGFR 常由肌酸酐等估算，單位為 mL/min/1.73 m²。肌肉量極端或腎功能快速變化時可能不準，部分情境可合併 cystatin C 評估。'],
+    ['UACR', '驗尿找白蛋白', '尿白蛋白與肌酸酐比值（UACR）能協助判斷腎臟有沒有漏出過多白蛋白。此處只使用 mg/g。檢驗單若寫 mg/mmol，不能直接套用。', 'UACR 以晨尿中段檢體為佳。劇烈運動、感染或月經等可干擾結果，異常應依醫囑複驗。UACR 與尿總蛋白肌酸酐比不同。'],
+    ['慢性判定', '慢性變化需持續至少三個月', '腎功能或腎臟結構異常持續至少三個月，才符合慢性腎臟病的時間條件。新發異常要儘快就醫，不要自行等三個月。', '腎損傷指標或 eGFR 低於 60 持續至少三個月可符合 CKD 定義。若 eGFR ≥60，仍需其他腎損傷證據。應先評估急性腎損傷。'],
+    ['分級練習', '', '', '']
+  ],
+  [
+    ['穩定三高', '血壓、血糖和血脂一起顧', '按醫囑服藥並定期追蹤。回診帶上居家血壓、血糖和用藥紀錄，討論適合自己的目標。', '依共病與白蛋白尿情形評估血壓、血糖、心血管風險管理及腎臟保護用藥，並追蹤腎功能和電解質。'],
+    ['藥物安全', '止痛藥與保健品先問清楚', '某些消炎止痛藥可能增加腎損傷風險，特別是脫水時。不要自行長期使用。把藥袋、中草藥及保健品清單帶給醫師或藥師核對。', 'NSAIDs 可能降低腎灌流，合併利尿劑與腎素血管張力素系統抑制劑時需留意風險。勿自行停用處方藥。'],
+    ['少鹽', '先從少喝湯開始', '少喝湯、少沾醬，優先選原型食物。部分低鈉鹽用鉀替代鈉，有腎病或高血鉀風險時不要自行換用。', '減鈉有助血壓與體液管理。含鉀代鹽需依血鉀、藥物與腎功能評估。'],
+    ['水與蛋白質', '沒有人人適用的固定份量', '不必為了洗腎臟猛喝水，也不要自行大幅限制蛋白質。水分、蛋白質、鉀和磷的需求會隨病況改變，請和營養師討論。', '水分依尿量、體液與心臟狀況調整。透析與非透析患者的蛋白質需求可能不同，限制鉀磷也需結合檢驗與營養狀態。']
+  ],
+  [
+    ['何時討論', '不能只憑一個數字決定', '腎功能很低時，先和腎臟科討論治療選項。是否開始透析，要看不適、抽血結果、水分控制、生活需求和個人意願。', '透析起始應綜合尿毒症狀、藥物難以控制的電解質或酸鹼異常、體液負荷、營養與病人偏好。G5 不等於必須立即透析。'],
+    ['血液透析', '血液經過體外過濾器', '血液經由血管通路到透析器，隔著薄膜移除部分廢物和多餘的水，再回到體內。治療頻率和時間由醫療團隊安排。', '血液透析以半透膜進行擴散與超過濾，需建立適合的血管通路。治療處方依殘餘腎功能、體液與清除需求調整。'],
+    ['腹膜透析', '利用自己的腹膜交換', '透析液經導管進入腹腔，利用腹膜交換廢物和水分，再排出透析液。若引流液混濁或腹痛，立即聯絡透析團隊。', '腹膜透析利用腹膜進行溶質與水分交換，可採手動或自動方式。混濁透析液或腹痛需立即評估腹膜炎。'],
+    ['其他選擇', '移植與保守照護', '部分患者可接受腎臟移植評估。也有人選擇以緩解症狀與生活品質為主的保守照護。可邀家人和醫療團隊一起討論。', '可提早評估移植資格及活體或大愛捐贈途徑。整合性保守照護包括症狀處置、共同決策及照護計畫。']
+  ]
+];
+
+const quiz = [
+  ['尿量看似正常，能排除腎病嗎？', ['能', '不能'], 1, '早期腎病常常尿量正常也沒有明顯症狀，仍要靠抽血與驗尿追蹤。'],
+  ['eGFR 45 就是剩下 45% 嗎？', ['不是', '是'], 0, 'eGFR 是估算的過濾率（mL/min/1.73 m²），不是腎臟剩餘百分比。'],
+  ['有腎病，自己換成含鉀低鈉鹽好嗎？', ['可以直接換', '先問醫療團隊'], 1, '低鈉鹽常以鉀代鈉，需依血鉀、用藥與腎功能由醫療團隊評估。'],
+  ['進入 G5 就一定今天要洗腎嗎？', ['需要綜合評估', '一定要'], 0, '應由腎臟科及早綜合評估症狀、檢驗、水分控制與生活需求。']
+];
+
+const G = ['≥90', '60–89', '45–59', '30–44', '15–29', '<15'];
+const A = ['<30', '30–300', '>300'];
+const grades = ['G1', 'G2', 'G3a', 'G3b', 'G4', 'G5'];
+const risk = ['低風險', '中度增加', '高風險', '非常高'];
+const riskShort = ['低', '中增', '高', '非常高'];
+const riskBg = ['#cdeed4', '#fff0a8', '#ffd0a0', '#f9b3a8'];
+const grid = [[0, 1, 2], [0, 1, 2], [1, 2, 3], [2, 3, 3], [3, 3, 3], [3, 3, 3]];
+
+let g = 2, u = 1, tab = 0, i = 0, score = 0, answer = -1;
+
+function pill(x, y, txt, bg = '#fffef8', col = INK, sw = 2.2) {
+  const w = Math.max(92, txt.length * 15 + 28);
+  return `<g>
+    <rect x="${x - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16" fill="${bg}" stroke="${INK}" stroke-width="${sw}"/>
+    <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14.5" font-weight="900" fill="${col}" font-family="PingFang TC, Noto Sans TC, sans-serif">${txt}</text>
+  </g>`;
 }
-render()
-</script></html>
+
+function matrix(el) {
+  el.innerHTML = ['① 選擇 eGFR（mL/min/1.73 m²）', '② 選擇 UACR（mg/g）'].map((t, j) =>
+    `<div class="pick-group"><span class="pick-label">${t}</span><div class="pick-grid">` +
+    [G, A][j].map((x, n) => `<button type="button" class="${n === [g, u][j] ? 'on' : ''}" onclick="${j ? 'u' : 'g'}=${n};render()">${j ? 'A' + (n + 1) + ' ' : grades[n] + ' '}${x}</button>`).join('') +
+    '</div></div>'
+  ).join('');
+  const msg = '假設異常已持續至少三個月。' + (g < 2 && !u
+    ? '若沒有其他腎損傷證據，這個組合本身不屬於慢性腎臟病。'
+    : '這是群體風險分層，不能預測個人何時需要透析。有異常請就醫評估。');
+  return ['', `${grades[g]} / A${u + 1} ・ ${risk[grid[g][u]]}`, msg, msg + ' 完整分類還需判斷病因。'];
+}
+
+function drawKidneys(subtitle) {
+  let s = `<rect width="600" height="560" rx="18" fill="#fffaf0"/>
+    <rect x="20" y="20" width="560" height="520" rx="22" fill="#eef6ec" stroke="${INK}" stroke-width="2.4"/>
+    <circle cx="300" cy="238" r="160" fill="#fff8e0" opacity="0.82"/>
+    <!-- Central Aorta (red) & Vena Cava (blue) -->
+    <line x1="280" y1="108" x2="280" y2="378" stroke="${INK}" stroke-width="26" stroke-linecap="round"/>
+    <line x1="280" y1="108" x2="280" y2="378" stroke="${RED}" stroke-width="18" stroke-linecap="round"/>
+    <line x1="320" y1="108" x2="320" y2="378" stroke="${INK}" stroke-width="26" stroke-linecap="round"/>
+    <line x1="320" y1="108" x2="320" y2="378" stroke="${BLUE}" stroke-width="18" stroke-linecap="round"/>`;
+
+  [1, -1].forEach(m => {
+    s += `<g transform="translate(300 0) scale(${m} 1)">
+      <!-- Renal vessels + ureter -->
+      <line x1="20" y1="212" x2="116" y2="212" stroke="${INK}" stroke-width="20" stroke-linecap="round"/>
+      <line x1="20" y1="212" x2="116" y2="212" stroke="${RED}" stroke-width="13" stroke-linecap="round"/>
+      <line x1="20" y1="242" x2="116" y2="242" stroke="${INK}" stroke-width="19" stroke-linecap="round"/>
+      <line x1="20" y1="242" x2="116" y2="242" stroke="${BLUE}" stroke-width="12" stroke-linecap="round"/>
+      <path d="M104 246 Q56 254 84 388" fill="none" stroke="${INK}" stroke-width="14" stroke-linecap="round"/>
+      <path d="M104 246 Q56 254 84 388" fill="none" stroke="${GOLD}" stroke-width="8" stroke-linecap="round"/>
+      <!-- Warm Cute Bean-Shaped Kidney -->
+      <path d="M90 202 C44 186 92 104 164 128 C252 158 232 332 146 332 C88 332 66 280 104 254 Q142 224 90 202 Z"
+        fill="#e57c6c" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M160 152 Q194 176 196 226" fill="none" stroke="#ffd8cc" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+      <!-- Cute eyes on kidneys -->
+      <circle cx="144" cy="216" r="3.8" fill="${INK}"/>
+      <circle cx="168" cy="216" r="3.8" fill="${INK}"/>
+      <path d="M150 228 Q156 234 162 228" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+    </g>`;
+  });
+
+  s += `<rect x="38" y="424" width="524" height="64" rx="18" fill="#fff6d6" stroke="${INK}" stroke-width="2.6"/>
+        <text x="300" y="463" text-anchor="middle" font-size="19.5" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">${subtitle}</text>`;
+  return s;
+}
+
+function drawScene(t, k) {
+  const topTitle = lessons[t][k][0] || 'KDIGO 分級練習';
+
+  if (t === 1) {
+    if (k === 2) {
+      return `<rect width="600" height="560" rx="18" fill="#fffaf0"/>
+        <rect x="20" y="20" width="560" height="520" rx="22" fill="#eef6ec" stroke="${INK}" stroke-width="2.4"/>
+        ${pill(300, 58, '慢性腎臟病的時間條件', GOLD, INK, 2.4)}
+        <circle cx="300" cy="244" r="130" fill="#fffef8" stroke="${INK}" stroke-width="4"/>
+        <circle cx="300" cy="244" r="110" fill="#dbf2e8" stroke="${INK}" stroke-width="2.4" stroke-dasharray="6 5"/>
+        <text x="300" y="254" text-anchor="middle" font-size="76" font-weight="900" fill="${MINT_DEEP}" font-family="PingFang TC, Noto Sans TC, sans-serif">≥ 3</text>
+        <text x="300" y="308" text-anchor="middle" font-size="28" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">個月持續異常</text>
+        <rect x="42" y="424" width="516" height="64" rx="18" fill="#ffebe3" stroke="${INK}" stroke-width="2.6"/>
+        <text x="300" y="463" text-anchor="middle" font-size="19.5" font-weight="900" fill="${RED_DARK}" font-family="PingFang TC, Noto Sans TC, sans-serif">新發現異常請儘快就醫，不要自己等滿三個月！</text>`;
+    }
+
+    if (k < 2) {
+      const list = k ? A : G;
+      const bgs = k ? ['#dbf2e8', '#fff6d6', '#ffebe3'] : ['#dbf2e8', '#e6f5ea', '#fff6d6', '#ffe7c2', '#ffd8c8', '#ffcac4'];
+      return `<rect width="600" height="560" rx="18" fill="#fffaf0"/>
+        <rect x="20" y="20" width="560" height="520" rx="22" fill="#eef6ec" stroke="${INK}" stroke-width="2.4"/>
+        ${pill(300, 56, k ? '驗尿看白蛋白（UACR）分級' : '抽血看過濾率（eGFR）分級', GOLD, INK, 2.4)}
+        ${list.map((v, j) => {
+          const h = k ? 94 : 52;
+          const step = k ? 112 : 60;
+          const y = 94 + j * step;
+          return `<rect x="52" y="${y}" width="496" height="${h}" rx="16" fill="${bgs[j]}" stroke="${INK}" stroke-width="2.4"/>
+            <text x="164" y="${y + h / 2 + 9}" text-anchor="middle" font-size="26" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">${k ? 'A' + (j + 1) : grades[j]}</text>
+            <text x="392" y="${y + h / 2 + 9}" text-anchor="middle" font-size="25" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">${v}</text>`;
+        }).join('')}
+        <text x="300" y="506" text-anchor="middle" font-size="17" font-weight="900" fill="#46645a" font-family="PingFang TC, Noto Sans TC, sans-serif">單位：${k ? 'UACR（mg/g）' : 'eGFR（mL/min/1.73 m²）'}</text>`;
+    }
+
+    // Interactive KDIGO Risk Heatmap!
+    let s = `<rect width="600" height="560" rx="18" fill="#fffaf0"/>
+      <rect x="20" y="20" width="560" height="520" rx="22" fill="#eef6ec" stroke="${INK}" stroke-width="2.4"/>
+      ${pill(300, 52, 'KDIGO 慢性腎臟病風險對照表', GOLD, INK, 2.4)}`;
+
+    A.forEach((v, j) => {
+      s += `<text x="${218 + j * 136}" y="98" text-anchor="middle" font-size="16" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">A${j + 1} (${v})</text>`;
+    });
+
+    grid.forEach((r, n) => {
+      const y = 114 + n * 58;
+      s += `<text x="92" y="${y + 34}" text-anchor="middle" font-size="17" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">${grades[n]} (${G[n]})</text>`;
+      r.forEach((v, j) => {
+        const x = 154 + j * 136;
+        const selected = n === g && j === u;
+        s += `<rect x="${x}" y="${y}" width="128" height="48" rx="12" fill="${riskBg[v]}" stroke="${INK}" stroke-width="${selected ? 4.5 : 1.8}"/>`;
+        s += `<text x="${x + 64}" y="${y + 31}" text-anchor="middle" font-size="18" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">${selected ? '★ ' : ''}${riskShort[v]}</text>`;
+      });
+    });
+
+    s += `<text x="300" y="506" text-anchor="middle" font-size="15.5" font-weight="800" fill="#46645a" font-family="PingFang TC, Noto Sans TC, sans-serif">★ 為目前選取組合（中增＝中度增加）｜點右側按鈕切換數值</text>`;
+    return s;
+  }
+
+  if (t === 2) {
+    const items = [
+      ['🩺', '穩定三高：量血壓、控血糖、定期追蹤'],
+      ['💊', '藥物安全：止痛藥、中草藥與保健品先核對'],
+      ['🥣', '飲食減鹽：少喝湯、醬料分開放、勿亂換低鈉鹽'],
+      ['💧', '水與蛋白質：依腎功能與營養師個別化調整']
+    ];
+    return `<rect width="600" height="560" rx="18" fill="#fffaf0"/>
+      <rect x="20" y="20" width="560" height="520" rx="22" fill="#eef6ec" stroke="${INK}" stroke-width="2.4"/>
+      ${pill(300, 56, '日常護腎四個好習慣', GOLD, INK, 2.4)}
+      ${items.map(([ico, txt], j) => {
+        const y = 98 + j * 102;
+        const on = j === k;
+        return `<rect x="42" y="${y}" width="516" height="82" rx="20" fill="${on ? GOLD : '#fffef8'}" stroke="${INK}" stroke-width="${on ? 3.5 : 2.2}"/>
+          <circle cx="88" cy="${y + 41}" r="24" fill="${on ? '#fffef8' : '#eef6ec'}" stroke="${INK}" stroke-width="2"/>
+          <text x="88" y="${y + 49}" text-anchor="middle" font-size="24">${ico}</text>
+          <text x="128" y="${y + 48}" font-size="20" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">${txt}</text>`;
+      }).join('')}`;
+  }
+
+  if (t === 3 && k === 1) {
+    // Illustrated Hemodialysis
+    return `<rect width="600" height="560" rx="18" fill="#fffaf0"/>
+      <rect x="20" y="20" width="560" height="520" rx="22" fill="#eef6ec" stroke="${INK}" stroke-width="2.4"/>
+      ${pill(300, 56, '血液透析（體外人工腎臟過濾）', GOLD, INK, 2.4)}
+      <!-- Loop pipes -->
+      <path d="M186 196 H416 V326 H186" fill="none" stroke="${INK}" stroke-width="22" stroke-linejoin="round"/>
+      <path d="M186 196 H416 V326 H186" fill="none" stroke="${RED}" stroke-width="14" stroke-linejoin="round"/>
+      <!-- Person card -->
+      <rect x="64" y="152" width="132" height="218" rx="36" fill="#fff6d6" stroke="${INK}" stroke-width="3.6"/>
+      <text x="130" y="246" text-anchor="middle" font-size="38">🧑</text>
+      <text x="130" y="294" text-anchor="middle" font-size="21" font-weight="900" fill="${INK}">人體</text>
+      <!-- Dialyzer tube -->
+      <rect x="386" y="130" width="110" height="260" rx="26" fill="#d9eff9" stroke="${INK}" stroke-width="3.6"/>
+      ${Array.from({ length: 5 }, (_, n) => `<line x1="${404 + n * 18}" y1="158" x2="${404 + n * 18}" y2="362" stroke="${RED}" stroke-width="6" stroke-linecap="round"/>`).join('')}
+      ${pill(441, 114, '透析器', '#fffef8', INK, 2)}
+      ${pill(290, 168, '血液送出 →', '#ffebe3', RED_DARK, 1.8)}
+      ${pill(290, 356, '← 過濾後回流', '#dbf2e8', MINT_DEEP, 1.8)}
+      <rect x="42" y="426" width="516" height="62" rx="18" fill="#fff6d6" stroke="${INK}" stroke-width="2.6"/>
+      <text x="300" y="464" text-anchor="middle" font-size="19" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">血液經半透膜移除廢物與多餘水分後，再流回體內</text>`;
+  }
+
+  if (t === 3 && k === 2) {
+    // Illustrated Peritoneal Dialysis
+    return `<rect width="600" height="560" rx="18" fill="#fffaf0"/>
+      <rect x="20" y="20" width="560" height="520" rx="22" fill="#eef6ec" stroke="${INK}" stroke-width="2.4"/>
+      ${pill(300, 56, '腹膜透析（運用自己的腹膜交換）', GOLD, INK, 2.4)}
+      <!-- Torso & Peritoneal Cavity -->
+      <rect x="148" y="114" width="246" height="284" rx="76" fill="#ffdfbd" stroke="${INK}" stroke-width="3.8"/>
+      <rect x="178" y="180" width="186" height="178" rx="56" fill="#bce3fa" stroke="${INK}" stroke-width="3"/>
+      <text x="271" y="264" text-anchor="middle" font-size="24" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">腹腔</text>
+      <text x="271" y="294" text-anchor="middle" font-size="15" font-weight="800" fill="#2c5d80">（腹膜自然過濾）</text>
+      <!-- Catheter & Dialysate Bag -->
+      <path d="M276 314 H488 V192" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M276 314 H488 V192" fill="none" stroke="${GOLD}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="442" y="96" width="92" height="106" rx="18" fill="#d9eff9" stroke="${INK}" stroke-width="3.2"/>
+      <text x="488" y="156" text-anchor="middle" font-size="18" font-weight="900" fill="${INK}">透析液</text>
+      <rect x="42" y="426" width="516" height="62" rx="18" fill="#fff6d6" stroke="${INK}" stroke-width="2.6"/>
+      <text x="300" y="464" text-anchor="middle" font-size="19" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">引流液若混濁或腹痛，請立刻聯絡透析醫療團隊</text>`;
+  }
+
+  const sub = t === 0
+    ? ['血液進入腎絲球，留下血球、濾出小分子', '腎小管回收有用物質，剩餘液體成為尿液', '調節水分、血壓、造血荷爾蒙與維生素 D', '抽血看 eGFR ＋ 驗尿看 UACR，早期把關'][k]
+    : (k ? '也可討論腎臟移植評估或保守照護' : '不只看單一數字，綜合症狀與生活需求討論');
+  return drawKidneys(sub) + pill(300, 56, topTitle, GOLD, INK, 2.4);
+}
+
+function go(t, k = 0) {
+  if (tab !== t) { score = 0; answer = -1; }
+  tab = t; i = k; render();
+}
+
+function render() {
+  const test = tab === 4, q = quiz[i];
+  const a = $('answers'), s = $('steps'), c = $('controls'), e = $('explain');
+
+  document.querySelectorAll('nav.tabs button').forEach((b, n) => {
+    b.className = n === tab ? 'on' : '';
+    b.onclick = () => { if (tab !== n) go(n); };
+  });
+
+  $('num').textContent = '✦ 腎臟館 ・ 單元 0' + (tab + 1);
+  $('title').innerHTML = test ? '換你來<em>小判斷</em>' : titles[tab];
+  $('legend').textContent = test ? '生活情境練習　｜　選完立刻看解析' : legends[tab];
+  a.innerHTML = s.innerHTML = c.innerHTML = '';
+  e.className = 'explain-box';
+  $('save').hidden = test;
+
+  if (test) {
+    pic.innerHTML = `<rect width="600" height="560" rx="18" fill="#fffaf0"/>
+      <circle cx="300" cy="248" r="154" fill="#eef6ec" stroke="${INK}" stroke-width="2.4" stroke-dasharray="6 5"/>
+      ${pill(300, 56, '護腎觀念小測驗', GOLD, INK, 2.4)}
+      <circle cx="300" cy="248" r="118" fill="${MINT_DEEP}" stroke="${INK}" stroke-width="4"/>
+      <text x="300" y="272" text-anchor="middle" font-size="62" font-weight="900" fill="#fffef8" font-family="PingFang TC, Noto Sans TC, sans-serif">${Math.min(i + 1, quiz.length)} / ${quiz.length}</text>
+      <rect x="44" y="424" width="512" height="66" rx="20" fill="#fff6d6" stroke="${INK}" stroke-width="2.6"/>
+      <text x="300" y="464" text-anchor="middle" font-size="21" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">${q ? '測測看你的護腎小觀念！' : '完成全部護腎測驗！'}</text>`;
+    pic.setAttribute('aria-label', '情境小測驗');
+    if (!q) {
+      e.className = 'explain-box good';
+      e.innerHTML = `<h2>答對 ${score} / ${quiz.length} 題！</h2><p>護腎關鍵是「三高穩、抽血驗尿一起看、用藥先問清楚」。</p>`;
+      c.innerHTML = '<button type="button" class="primary" onclick="score=0;go(4)">↻ 再試一次</button><button type="button" onclick="go(1,3)">玩 KDIGO 分級練習 →</button>';
+      return;
+    }
+    a.innerHTML = `<div class="quiz-box"><div class="quiz-q">第 ${i + 1} / ${quiz.length} 題：${q[0]}</div>` +
+      q[1].map((v, n) => {
+        let cls = 'quiz-opt';
+        if (answer >= 0) {
+          if (n === q[2]) cls += ' good';
+          else if (n === answer) cls += ' bad';
+        }
+        return `<button type="button" ${answer < 0 ? '' : 'disabled '}class="${cls}">${v}</button>`;
+      }).join('') + '</div>';
+    a.querySelectorAll('button').forEach((b, n) => { b.onclick = () => { answer = n; if (n === q[2]) score++; render(); }; });
+    if (answer < 0) {
+      e.innerHTML = '<h2>請選一個答案</h2><p>選完後立刻顯示對應的護腎觀念。</p>';
+    } else {
+      const ok = answer === q[2];
+      e.className = 'explain-box ' + (ok ? 'good' : 'bad');
+      e.innerHTML = `<h2>${ok ? '✓ 答對了！' : '✕ 正解是「' + q[1][q[2]] + '」'}</h2><p>${q[3]}</p>`;
+      c.innerHTML = `<button type="button" id="next" class="primary" onclick="answer=-1;go(4,${i + 1})">${i === quiz.length - 1 ? '看總成績 →' : '下一題 →'}</button>`;
+    }
+    return;
+  }
+
+  const rows = lessons[tab];
+  let row = rows[i];
+  s.innerHTML = rows.map((r, n) => `<button type="button" class="${n === i ? 'on' : ''}" onclick="go(${tab},${n})">${n + 1}. ${r[0]}</button>`).join('');
+  if (tab === 1 && i === 3) row = matrix(a);
+  e.innerHTML = `<h2>${row[1]}</h2><p>${row[2 + $('level').selectedIndex]}</p>`;
+  pic.innerHTML = drawScene(tab, i);
+  pic.setAttribute('aria-label', row[1] + '。' + row[2]);
+  c.innerHTML = `<button type="button" onclick="go(${tab},${(i + 3) % 4})">← 上一頁</button><button type="button" class="primary" onclick="go(${tab},${(i + 1) % 4})">下一頁 →</button>`;
+}
+
+$('level').onchange = render;
+$('big').onclick = () => { $('big').textContent = document.body.classList.toggle('big') ? '離開簡報' : '簡報模式'; };
+
+$('save').onclick = async () => {
+  const copy = pic.cloneNode(true);
+  copy.setAttribute('width', 600);
+  copy.setAttribute('height', 560);
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copy));
+  await img.decode();
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1440; canvas.height = 2120;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2, 2);
+  ctx.fillStyle = '#fffaf0'; ctx.fillRect(0, 0, 720, 1060);
+  ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.strokeRect(20, 20, 680, 1020);
+  ctx.fillStyle = GOLD; ctx.fillRect(42, 42, 176, 32);
+  ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(42, 42, 176, 32);
+  ctx.fillStyle = INK; ctx.font = 'bold 16px "PingFang TC", "Noto Sans TC", sans-serif';
+  ctx.fillText('Kelly 人體醫學博物館', 52, 63);
+  ctx.font = 'bold 28px "PingFang TC", "Noto Sans TC", sans-serif';
+  ctx.fillText($('title').textContent, 42, 114);
+  ctx.drawImage(img, 60, 130, 600, 560);
+  ctx.fillStyle = INK; ctx.font = 'bold 23px "PingFang TC", "Noto Sans TC", sans-serif';
+  ctx.fillText($('explain').querySelector('h2').textContent, 42, 742);
+  ctx.font = '20px "PingFang TC", "Noto Sans TC", sans-serif';
+  let y = 780;
+  for (const line of $('explain').querySelector('p').textContent.split(/\n+/)) {
+    let t = '';
+    for (const ch of line) { if (ctx.measureText(t + ch).width > 630) { ctx.fillText(t, 42, y); t = ''; y += 32; } t += ch; }
+    ctx.fillText(t, 42, y); y += 34;
+  }
+  ctx.fillStyle = '#b22b25'; ctx.font = 'bold 18px "PingFang TC", "Noto Sans TC", sans-serif';
+  ctx.fillText('突然呼吸困難、胸痛或意識異常，立即撥台灣 119。', 42, 982);
+  ctx.fillStyle = '#5e766d'; ctx.font = '15px "PingFang TC", "Noto Sans TC", sans-serif';
+  ctx.fillText('Kelly 人體醫學博物館　｜　成人衛教示意，個人處置依醫囑', 42, 1018);
+  const a = document.createElement('a'); a.download = '腎臟館-' + (tab + 1) + '-' + (i + 1) + '.png'; a.href = canvas.toDataURL('image/png'); a.click();
+};
+
+render();
+</script>
+</body>
+</html>

@@ -609,6 +609,343 @@ svg [data-i]:hover {
   }
 }
 
+/* Emergency Alert Banner */
+.alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  background: var(--danger-bg);
+  border: 2px solid var(--ink);
+  border-left: 7px solid #c9433d;
+  border-radius: 16px;
+  color: #7c201b;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.55;
+  box-shadow: 0 3px #173f3722;
+}
+
+.alert-banner b {
+  color: #9e221b;
+  font-weight: 900;
+}
+
+/* Food Picker (Diabetes Plate) */
+.foods-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.foods-grid button {
+  background: var(--card);
+  border: 1.5px solid #8fb0a2;
+  border-radius: 14px;
+  padding: 10px 6px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  text-align: center;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.foods-grid button:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--butter-soft);
+  transform: translateY(-1px);
+}
+
+.foods-grid button.on {
+  background: var(--mint-deep);
+  color: #ffffff;
+  border-color: var(--ink);
+  box-shadow: 0 2px var(--mint-shadow);
+}
+
+.foods-grid button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* KDIGO Picker Chips */
+.pick-group {
+  margin-bottom: 10px;
+}
+
+.pick-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.pick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pick-grid button {
+  flex: 1 1 64px;
+  background: var(--card);
+  border: 1.5px solid #8fb0a2;
+  border-radius: 11px;
+  padding: 7px 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.pick-grid button:hover {
+  border-color: var(--ink);
+  background: var(--butter-soft);
+}
+
+.pick-grid button.on {
+  background: var(--mint-deep);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+/* Stroke Time Form */
+.time-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.time-form label {
+  display: block;
+  background: var(--mint-soft);
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.time-form input[type="datetime-local"] {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 10px;
+  border: 1.5px solid #8fb0a2;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.time-report {
+  white-space: pre-line;
+  font-weight: 800;
+  margin-bottom: 8px !important;
+  color: #135947 !important;
+}
+
+/* 722 BP Logbook Card */
+[hidden] {
+  display: none !important;
+}
+
+#book {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 0 6px var(--ink);
+  padding: clamp(16px, 3vw, 28px);
+}
+
+#book h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 900;
+}
+
+#book .book-sub {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+#days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 14px 0;
+}
+
+#days button {
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px 4px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+#days button.on {
+  background: var(--butter);
+  box-shadow: 0 2px var(--ink);
+}
+
+#entries {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 10px 0 14px;
+}
+
+#entries > div {
+  background: var(--mint-soft);
+  border: 1.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+#entries h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+#entries .bp-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+#entries .bp-row b {
+  font-size: 14px;
+  padding-bottom: 10px;
+  white-space: nowrap;
+}
+
+#entries label {
+  display: block;
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+input[type="date"],
+#entries input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1.5px solid #8fb0a2;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+input[type="date"] {
+  max-width: 190px;
+  margin-left: 6px;
+}
+
+#entries input[aria-invalid="true"] {
+  border: 2px solid #c9433d;
+  background: var(--danger-bg);
+}
+
+#summary {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--mint);
+  border: 2px solid var(--ink);
+  margin: 14px 0;
+  line-height: 1.7;
+}
+
+#summary b {
+  display: block;
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--mint-deep);
+}
+
+#notice {
+  color: #b22b25;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+#book table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14.5px;
+  margin-top: 10px;
+  background: var(--card);
+}
+
+#book th,
+#book td {
+  padding: 9px 2px;
+  text-align: center;
+  border: 1.5px solid var(--line);
+}
+
+#book th {
+  background: var(--butter-soft);
+  font-weight: 900;
+}
+
+#book details {
+  margin-top: 14px;
+}
+
+#book details summary {
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 8px;
+}
+
+.book-actions button {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-size: 14.5px;
+  font-weight: 800;
+  box-shadow: 0 2px var(--ink);
+}
+
+.book-actions button.primary {
+  background: var(--mint-deep);
+  color: #ffffff;
+  box-shadow: 0 2px var(--mint-shadow);
+}
+
+@media (max-width: 650px) {
+  #entries {
+    grid-template-columns: 1fr;
+  }
+  #days {
+    gap: 4px;
+  }
+  #days button {
+    font-size: 12.5px;
+    padding: 7px 1px;
+  }
+  #book table {
+    font-size: 12px;
+  }
+}
+
 @media print {
   body {
     background: #ffffff;
@@ -618,12 +955,32 @@ svg [data-i]:hover {
   .topbar-tools,
   nav.tabs,
   .control-row,
-  .utility-row {
+  .utility-row,
+  #entries,
+  #days,
+  .book-actions,
+  #book .edit,
+  #notice:empty {
     display: none !important;
   }
 
-  article.stage-card {
+  article.stage-card,
+  #book {
     box-shadow: none;
     grid-template-columns: 1fr;
+    border-width: 1.5px;
+  }
+
+  #book details,
+  #book details > table {
+    display: block;
+  }
+
+  #book details > table {
+    display: table;
+  }
+
+  #book summary {
+    display: none;
   }
 }

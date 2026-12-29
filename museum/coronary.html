@@ -1,141 +1,534 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><title>心臟的補給線 ｜ Kelly 人體醫學博物館</title>
-<style>:root{color-scheme:light only}
-*{box-sizing:border-box}body{margin:0;color:#19354a;background:#f4f5f0;font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}main{max-width:1190px;margin:auto;padding:0 4% 24px}header,nav,.row,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:22px 0;justify-content:space-between}strong{font-size:18px}strong i{font-style:normal;background:#c73848;color:white;padding:4px 10px;border-radius:11px;margin-right:8px}button,select{border:1px solid #d8e0df;border-radius:12px;color:inherit;background:white;font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 14px;cursor:pointer}button:hover{border-color:#17807a}.on,#go{background:#176a64;color:white;border-color:transparent}nav{margin-bottom:16px}nav button{background:none;border-color:transparent}article{display:grid;grid-template-columns:55% 45%;border-radius:26px;overflow:hidden;background:white;box-shadow:0 10px 40px #2638420c}figure{margin:0;background:radial-gradient(ellipse at center,#214661,#0a1c32);color:white;display:grid;align-content:center;padding:15px}svg{width:100%;display:block;max-height:62vh}figcaption{font-size:14px;text-align:center;color:#d4e4ef;margin:8px 0}section{padding:clamp(20px,3vw,42px);align-self:center}small{letter-spacing:2px;color:#16746b;font-weight:bold}h1,h2{line-height:1.35;font-family:serif}h1{font-size:clamp(29px,3vw,40px);margin:10px 0 20px}h2{font-size:24px;margin:0}p{margin:10px 0 18px}#explain{background:#f1f6f5;border-radius:16px;padding:18px;margin:18px 0;min-height:168px}#explain p{margin:6px 0 0}#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#steps button{padding:5px 1px;font-size:14px}#go{flex:1}.tools{margin-top:20px}footer{font-size:14px;color:#4f6775;margin-top:20px}a{color:#176a64}input{width:100%;accent-color:#c73848}summary{cursor:pointer}#answers button{display:block;width:100%;margin:7px 0;text-align:left}.big section{font-size:21px}.big main{max-width:1450px}.big footer{display:none}svg [data-i]{cursor:pointer}svg [data-i]:hover{filter:brightness(1.3)}
-@media(max-width:820px){article{display:block}svg{max-height:470px}figure{padding:8px}nav,header{justify-content:space-between}nav button,header button,select{padding:6px 8px;font-size:14px}header{padding:12px 0}strong{font-size:16px}nav{gap:2px;margin-bottom:9px}section{padding:18px}figcaption{font-size:12px}.big footer{display:block}h1{font-size:27px;margin:4px 0 12px}#explain{min-height:0;margin:12px 0}.tools{margin-top:12px}}
-@media print{header .row,nav,.tools,footer button,#answers,select{display:none}article{display:block}figure{print-color-adjust:exact}svg{height:42vh}section{padding:14px}}
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>心臟的補給線 ｜ Kelly 人體醫學博物館</title>
+  <meta name="description" content="用溫暖插畫認識冠狀動脈供血、斑塊破裂形成血栓、支架治療流程與心肌梗塞 119 緊急應變。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Ccircle cx='19' cy='19' r='17' fill='%23fce7df' stroke='%23173f37' stroke-width='3'/%3E%3Cpath d='M19 29C19 29 9.5 22.8 9.5 15.6C9.5 12 12.2 9.5 15.2 9.5C17 9.5 18.3 10.5 19 11.8C19.7 10.5 21 9.5 22.8 9.5C25.8 9.5 28.5 12 28.5 15.6C28.5 22.8 19 29 19 29Z' fill='%23fa806d' stroke='%23173f37' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 38 38" aria-hidden="true">
+        <circle cx="19" cy="19" r="17" fill="#fce7df" stroke="#173f37" stroke-width="2.6"/>
+        <path d="M19 29C19 29 9.5 22.8 9.5 15.6C9.5 12 12.2 9.5 15.2 9.5C17 9.5 18.3 10.5 19 11.8C19.7 10.5 21 9.5 22.8 9.5C25.8 9.5 28.5 12 28.5 15.6C28.5 22.8 19 29 19 29Z" fill="#fa806d" stroke="#173f37" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M13.5 14.5Q14.5 12.5 16.5 13" fill="none" stroke="#fffef8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Kelly 人體醫學博物館</span>
+      <span class="brand-badge">心肌梗塞館</span>
+    </div>
+    <div class="topbar-tools">
+      <select id="level" class="pill-control" aria-label="說明深淺度">
+        <option>一般衛教</option>
+        <option>醫護進階</option>
+      </select>
+      <button id="big" class="pill-control" type="button">簡報模式</button>
+    </div>
+  </header>
 
-#alert{background:#fff0e9;color:#942b1d;padding:10px 16px;border-left:4px solid #ce4232;margin:0 0 16px;border-radius:8px;font-size:15px}
-#steps{grid-template-columns:repeat(2,1fr)}#steps button{font-size:15px}
-#controls button{flex:1;padding-inline:5px}#explain{min-height:180px}
-#answers button:disabled{opacity:1}#answers .correct{background:#d7f6e6;color:#135344}
-@media(max-width:450px){nav button{font-size:14px;padding:6px 4px}#alert{font-size:14px}header{gap:6px}#steps button{min-height:40px}}
-@media print{#alert{color:black}article{break-inside:avoid}#controls{display:none}}
-</style>
-<main><div class="links"><a style="display:inline-block;padding:8px;font-size:14px" href="index.html">循環</a><a style="display:inline-block;padding:8px;font-size:14px" href="stroke.html">腦中風</a><a style="display:inline-block;padding:8px;font-size:14px" href="diabetes.html">糖尿病</a><a style="display:inline-block;padding:8px;font-size:14px" href="bp.html">高血壓</a><a style="display:inline-block;padding:8px;font-size:14px" href="kidney.html">腎臟</a></div><header><strong><i>♥</i>Kelly 人體醫學博物館</strong><div class=row><select id=level aria-label="解說程度"><option>民眾版</option><option>專業版</option></select><button id=big>簡報模式</button></div></header>
-<nav><button>心肌梗塞</button><button>支架治療</button><button>緊急應變</button><button>小測驗</button></nav>
-<div id="alert"><b>在台灣，疑似心肌梗塞請立即撥 119。</b> 不要自行開車，也不要等症狀消失。</div><article><figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" id=pic role="img" aria-label="心血管教學示意圖"></svg><figcaption id=legend></figcaption></figure>
-<section><small id=num></small><h1 id=title></h1><div id=steps></div><div id=answers></div><div id=explain></div><div id=controls class=row></div><div class=tools><button id=save>下載圖解 PNG</button><button onclick="window.print()">列印講義</button></div></section></article>
-<footer>成人冠狀動脈教學示意，比例、顏色與時間經簡化。僅呈現部分情境，不能憑圖判斷病情或決定治療。
-<details><summary>教學限制與延伸閱讀</summary>
-<p>圖中只畫部分血管分支，藍紫區標示可能缺血的心肌，範圍不對應特定病人的梗塞面積。光點表示血流方向，數量與速度不代表流量。支架展區採用另一段狹窄血管，省略術中影像與其他操作。緊急電話適用於台灣。</p>
-美國國家心肺血液研究所（英文，需連網）　
-<a href="https://www.nhlbi.nih.gov/health/heart-attack">心肌梗塞</a> · <a href="https://www.nhlbi.nih.gov/health/stents">支架</a> · <a href="https://www.nhlbi.nih.gov/health/coronary-heart-disease">冠狀動脈心臟病</a></details></footer></main>
+  <div class="hall-bar" aria-label="切換醫學博物館展廳">
+    <a href="index.html">01 血液循環</a>
+    <span class="current">02 心肌梗塞</span>
+    <a href="stroke.html">03 腦中風</a>
+    <a href="diabetes.html">04 糖尿病</a>
+    <a href="bp.html">05 高血壓</a>
+    <a href="kidney.html">06 腎臟</a>
+  </div>
+
+  <div class="alert-banner">
+    <span>🚨</span>
+    <span><b>在台灣，疑似心肌梗塞請立即撥 119。</b> 不要自行開車，也不要等症狀消失。</span>
+  </div>
+
+  <nav class="tabs" aria-label="本館單元">
+    <button type="button"><span class="tab-num">1</span>心肌梗塞</button>
+    <button type="button"><span class="tab-num">2</span>支架治療</button>
+    <button type="button"><span class="tab-num">3</span>緊急應變</button>
+    <button type="button"><span class="tab-num">4</span>小測驗</button>
+  </nav>
+
+  <article class="stage-card">
+    <figure class="canvas-box">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" id="pic" role="img" aria-label="冠狀動脈與心肌梗塞教學插畫"></svg>
+      <figcaption id="legend"></figcaption>
+    </figure>
+
+    <section class="panel">
+      <span class="section-tag" id="num"></span>
+      <h1 class="scene-title" id="title"></h1>
+      <div class="steps-grid" id="steps"></div>
+      <div id="answers"></div>
+      <div class="explain-box" id="explain"></div>
+      <div class="control-row" id="controls"></div>
+      <div class="utility-row">
+        <button id="motion" type="button"></button>
+        <button id="save" type="button">⬇ 下載圖解 PNG</button>
+        <button type="button" onclick="window.print()">🖨 列印講義</button>
+      </div>
+    </section>
+  </article>
+
+  <footer class="note-footer">
+    成人冠狀動脈教學示意，比例、顏色與時間經簡化。僅呈現部分情境，不能憑圖判斷病情或決定治療。
+    <details>
+      <summary>教學限制與延伸閱讀</summary>
+      <p>圖中只畫部分血管分支，淡紫區標示可能缺血的心肌，範圍不對應特定病人的梗塞面積。紅血球流動表示血流方向，數量與速度不代表流量。支架展區採用另一段狹窄血管，省略術中影像與其他操作。緊急電話適用於台灣。</p>
+      美國國家心肺血液研究所 NHLBI（英文，需連網）：
+      <a href="https://www.nhlbi.nih.gov/health/heart-attack" target="_blank" rel="noopener">心肌梗塞</a> ·
+      <a href="https://www.nhlbi.nih.gov/health/stents" target="_blank" rel="noopener">支架</a> ·
+      <a href="https://www.nhlbi.nih.gov/health/coronary-heart-disease" target="_blank" rel="noopener">冠狀動脈心臟病</a>
+    </details>
+  </footer>
+</main>
+
 <script>
-const $=id=>document.getElementById(id),pic=$('pic'),gold='#ffda89',mint='#81efdb'
-const label=(x,y,t,c='white',s=21)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="600" text-anchor="middle" fill="${c}" font-family="sans-serif">${t}</text>`
-const path=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`
-const disk=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const $ = id => document.getElementById(id);
+const pic = $('pic');
 
-const lessons=[
-[
-['供血','心臟自己也需要氧氣','心臟不停把血打出去，心肌本身也要靠血液供氧。從主動脈根部伸出的冠狀動脈沿著心臟表面分支，把血送到心肌。','左右冠狀動脈起自主動脈根部，經心外膜分支及微循環灌流心肌。左心室的冠狀動脈血流主要發生在舒張期。'],
-['斑塊累積','斑塊長在血管壁裡','膽固醇等物質逐漸堆積在動脈壁內，可能使管腔變窄。休息時可能沒有感覺，活動時卻可能因供氧跟不上而胸悶。','含 apoB 的脂蛋白滯留在內膜，伴隨發炎反應與纖維帽形成。狹窄可降低冠狀動脈血流儲備，休息時灌流仍可能足夠。'],
-['破裂與血栓','斑塊表面破裂了','斑塊表面出現裂口時，血小板會聚集，形成血栓。原本沒有嚴重狹窄的部位也可能突然堵住。並非每個斑塊都會破裂。','斑塊破裂或侵蝕可引發血小板活化與凝血反應，形成急性血栓。血栓可能造成部分、間歇性或完全阻塞。'],
-['心肌受損','血流中斷，心肌缺氧','這裡示範完全堵住的情況。下游心肌缺氧太久就可能壞死，形成心肌梗塞。即使血管沒有完全堵住，也可能發生心肌梗塞。','持續缺血可造成心肌細胞壞死。診斷通常需心肌肌鈣蛋白動態變化、至少一次超過第 99 百分位上限，並有急性心肌缺血證據。圖示為第一型心肌梗塞的一種機轉。']],
-[
-['評估病灶','先確認適合的治療','醫療團隊會依症狀、心電圖、抽血與必要的冠狀動脈攝影評估。這裡示範一段適合用支架治療的狹窄血管。','是否採取經皮冠狀動脈介入治療（PCI），需依臨床急迫性、病灶解剖與整體風險評估。疑似急性冠狀動脈阻塞時，不應為等待抽血結果而延誤緊急再灌流。'],
-['送入支架','沿著導絲到達狹窄處','醫師經手腕或鼠蹊部的動脈送入導管，讓細導絲通過狹窄處。收合的支架包在球囊外面，沿導絲送到病灶。','在影像導引下以導絲跨越病灶。必要時先進行病灶準備，再把球囊擴張式支架系統定位於目標區。'],
-['球囊擴張','球囊把支架撐開','球囊短暫充盈，支架隨之撐開，使血管壁向外擴張、斑塊受到擠壓。球囊撐開的這一刻，局部血流可能暫時中斷。','球囊擴張使支架展開並貼附血管壁，產生管腔增益。作用包含血管伸展、斑塊移位及變形。此階段不代表最終灌流。'],
-['支架留置','球囊退出，支架留下','球囊縮小後移除，支架留在血管裡維持通道。斑塊仍在，其他血管也要照顧。請依醫囑服藥，切勿自行停用抗血小板藥。','術後評估支架擴張、貼壁及遠端血流。抗血小板治療依缺血與出血風險個別化，仍需控制血脂等危險因子並安排追蹤。']],
-[
-['辨識警訊','有時只有喘、噁心或冷汗','胸口壓迫、緊縮或疼痛，可能延伸至手臂、下巴或背部，也可能伴隨喘、冒冷汗、暈眩或噁心。有些人沒有明顯胸痛。懷疑時立即撥 119。','急性冠心症可能表現為呼吸困難、上腹不適或異常疲倦。高齡者與糖尿病患者可能缺乏典型胸痛，症狀緩解也不能排除。疑似發作立即撥 119。'],
-['立即求救','在台灣，立刻撥 119','停止活動，在安全處坐下休息。先報明確位置、症狀、是否清醒及呼吸情況。開擴音，遵照派遣員指示。不要自行開車。','啟動緊急救護系統，告知位置、症狀開始時間、意識及呼吸。由救護人員監測與轉送。不要為量血壓、找藥或準備物品而延誤求救。'],
-['等待救護','陪在身邊，留意呼吸','讓患者採舒適姿勢，不要讓他走動或獨處。若有人能幫忙，請他引導救護人員。不要擅自給藥。若失去反應且沒有正常呼吸，立即開始胸外按壓。','持續觀察反應與呼吸。若患者無反應且沒有正常呼吸，包含只剩瀕死喘息，應立即依心跳停止流程處置。'],
-['CPR 與 AED','無反應且沒有正常呼吸','若成人無反應且沒有正常呼吸，或只剩喘鳴般的抽氣，立即請人撥 119、拿 AED。用擴音聽指示，在胸部中央用力快速按壓，每分鐘 100 至 120 下。AED 到了就照語音操作。','成人無反應且無正常呼吸時，一般民眾立即啟動 119、胸外按壓與 AED。按壓胸骨下半部，每分鐘 100 至 120 下，深度約 5 至 6 公分，讓胸廓充分回彈。AED 分析或電擊時勿碰患者。']]]
-const quiz=[
-['哪條血管直接供應心肌？',['肺動脈','冠狀動脈'],1,0,0],
-['原本狹窄不嚴重，還可能突然堵住嗎？',['可能，斑塊破裂後可形成血栓','不可能，一定要先嚴重狹窄'],0,0,2],
-['裝好支架後，什麼會留在血管內？',['球囊與導絲','支架，斑塊也沒有全部消失'],1,1,3],
-['胸口突然緊縮、冒冷汗，懷疑心肌梗塞時該怎麼做？',['立即撥 119','自行開車到醫院','先等半小時'],0,2,1]]
-let tab=0,i=0,choice=-1,score=0,timer=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
-const defs='<defs><radialGradient id="muscle" cx=".32" cy=".3" r=".72"><stop stop-color="#ff9c88"/><stop offset=".53" stop-color="#d34a54"/><stop offset="1" stop-color="#74243e"/></radialGradient><linearGradient id="blood" x2="0" y2="1"><stop stop-color="#5d142d"/><stop offset=".5" stop-color="#cc3844"/><stop offset="1" stop-color="#691230"/></linearGradient><linearGradient id="fat" x2="0" y2="1"><stop stop-color="#ffdf85"/><stop offset="1" stop-color="#df853c"/></linearGradient></defs>'
-const rect=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
-const fill=(d,c)=>`<path d="${d}" fill="${c}"/>`
-function heart(k){
- let s=path('M242 128V86Q242 28 311 36Q359 41 362 100','#b84e56',46)+path('M267 44L261 17 M302 45V14 M330 54L340 27','#ce6061',16)+path('M194 129V47 M290 130Q295 68 390 73','#5086ab',33)
- s+=fill('M268 110C163 52 99 170 191 243Q240 289 340 313C382 324 428 150 367 111Q331 84 268 110','url(#muscle)')
- if(k===3)s+=fill('M280 190Q343 187 380 240Q371 311 340 313L305 304Q313 250 280 190','#5d4e89')
- for(let [d,w] of [['M251 97Q226 110 206 116T158 171',9],['M204 117Q181 173 204 236',5],['M193 173L169 192 M194 197L221 221',3],['M269 98Q320 132 306 178T332 302',10],['M301 127Q340 141 388 167',7],['M309 155Q357 170 368 206 M301 194Q337 200 353 243 M305 222L272 250 M316 260L349 280',4]]){
- s+=path(d,'#802139',w+4)+path(d,gold,w)}
- s+=label(75,76,'主動脈',gold,21)+path('M125 70L244 45',gold,1.7)+label(495,119,'冠狀動脈',gold)+path('M439 125L355 149',gold,1.8)
- s+=disk(303,184,24,'#e5faf734')+'<circle cx="303" cy="184" r="24" fill="none" stroke="white" stroke-width="3"/>'+path('M286 202 L118 340 M321 201L482 340','#ffffff66',1.5)
- if(k===3)s+=label(480,284,'缺血區', '#dbd7ff')+path('M432 277L349 255','white',2)
- return s
+const INK = '#173f37';
+const GOLD = '#ffda74';
+const GOLD_DEEP = '#d69728';
+const RED = '#f26d63';
+const RED_DARK = '#c9433d';
+const BLUE = '#6eb4e2';
+const MINT = '#dbf2e8';
+
+const lessons = [
+  [
+    ['供血', '心臟自己也需要氧氣', '心臟不停把血打出去，心肌本身也要靠血液供氧。從主動脈根部伸出的冠狀動脈沿著心臟表面分支，把血送到心肌。', '左右冠狀動脈起自主動脈根部，經心外膜分支及微循環灌流心肌。左心室的冠狀動脈血流主要發生在舒張期。'],
+    ['斑塊累積', '斑塊長在血管壁裡', '膽固醇等物質逐漸堆積在動脈壁內，可能使管腔變窄。休息時可能沒有感覺，活動時卻可能因供氧跟不上而胸悶。', '含 apoB 的脂蛋白滯留在內膜，伴隨發炎反應與纖維帽形成。狹窄可降低冠狀動脈血流儲備，休息時灌流仍可能足夠。'],
+    ['破裂與血栓', '斑塊表面破裂了', '斑塊表面出現裂口時，血小板會聚集，形成血栓。原本沒有嚴重狹窄的部位也可能突然堵住。並非每個斑塊都會破裂。', '斑塊破裂或侵蝕可引發血小板活化與凝血反應，形成急性血栓。血栓可能造成部分、間歇性或完全阻塞。'],
+    ['心肌受損', '血流中斷，心肌缺氧', '這裡示範完全堵住的情況。下游心肌缺氧太久就可能壞死，形成心肌梗塞。即使血管沒有完全堵住，也可能發生心肌梗塞。', '持續缺血可造成心肌細胞壞死。診斷通常需心肌肌鈣蛋白動態變化、至少一次超過第 99 百分位上限，並有急性心肌缺血證據。圖示為第一型心肌梗塞的一種機轉。']
+  ],
+  [
+    ['評估病灶', '先確認適合的治療', '醫療團隊會依症狀、心電圖、抽血與必要的冠狀動脈攝影評估。這裡示範一段適合用支架治療的狹窄血管。', '是否採取經皮冠狀動脈介入治療（PCI），需依臨床急迫性、病灶解剖與整體風險評估。疑似急性冠狀動脈阻塞時，不應為等待抽血結果而延誤緊急再灌流。'],
+    ['送入支架', '沿著導絲到達狹窄處', '醫師經手腕或鼠蹊部的動脈送入導管，讓細導絲通過狹窄處。收合的支架包在球囊外面，沿導絲送到病灶。', '在影像導引下以導絲跨越病灶。必要時先進行病灶準備，再把球囊擴張式支架系統定位於目標區。'],
+    ['球囊擴張', '球囊把支架撐開', '球囊短暫充盈，支架隨之撐開，使血管壁向外擴張、斑塊受到擠壓。球囊撐開的這一刻，局部血流可能暫時中斷。', '球囊擴張使支架展開並貼附血管壁，產生管腔增益。作用包含血管伸展、斑塊移位及變形。此階段不代表最終灌流。'],
+    ['支架留置', '球囊退出，支架留下', '球囊縮小後移除，支架留在血管裡維持通道。斑塊仍在，其他血管也要照顧。請依醫囑服藥，切勿自行停用抗血小板藥。', '術後評估支架擴張、貼壁及遠端血流。抗血小板治療依缺血與出血風險個別化，仍需控制血脂等危險因子並安排追蹤。']
+  ],
+  [
+    ['辨識警訊', '有時只有喘、噁心或冷汗', '胸口壓迫、緊縮或疼痛，可能延伸至手臂、下巴或背部，也可能伴隨喘、冒冷汗、暈眩或噁心。有些人沒有明顯胸痛。懷疑時立即撥 119。', '急性冠心症可能表現為呼吸困難、上腹不適或異常疲倦。高齡者與糖尿病患者可能缺乏典型胸痛，症狀緩解也不能排除。疑似發作立即撥 119。'],
+    ['立即求救', '在台灣，立刻撥 119', '停止活動，在安全處坐下休息。先報明確位置、症狀、是否清醒及呼吸情況。開擴音，遵照派遣員指示。不要自行開車。', '啟動緊急救護系統，告知位置、症狀開始時間、意識及呼吸。由救護人員監測與轉送。不要為量血壓、找藥或準備物品而延誤求救。'],
+    ['等待救護', '陪在身邊，留意呼吸', '讓患者採舒適姿勢，不要讓他走動或獨處。若有人能幫忙，請他引導救護人員。不要擅自給藥。若失去反應且沒有正常呼吸，立即開始胸外按壓。', '持續觀察反應與呼吸。若患者無反應且沒有正常呼吸，包含只剩瀕死喘息，應立即依心跳停止流程處置。'],
+    ['CPR 與 AED', '無反應且沒有正常呼吸', '若成人無反應且沒有正常呼吸，或只剩喘鳴般的抽氣，立即請人撥 119、拿 AED。用擴音聽指示，在胸部中央用力快速按壓，每分鐘 100 至 120 下。AED 到了就照語音操作。', '成人無反應且無正常呼吸時，一般民眾立即啟動 119、胸外按壓與 AED。按壓胸骨下半部，每分鐘 100 至 120 下，深度約 5 至 6 公分，讓胸廓充分回彈。AED 分析或電擊時勿碰患者。']
+  ]
+];
+
+const quiz = [
+  ['哪條血管直接供應心肌？', ['肺動脈', '冠狀動脈'], 1, 0, 0],
+  ['原本狹窄不嚴重，還可能突然堵住嗎？', ['可能，斑塊破裂後可形成血栓', '不可能，一定要先嚴重狹窄'], 0, 0, 2],
+  ['裝好支架後，什麼會留在血管內？', ['球囊與導絲', '支架，斑塊也沒有全部消失'], 1, 1, 3],
+  ['胸口突然緊縮、冒冷汗，懷疑心肌梗塞時該怎麼做？', ['立即撥 119', '自行開車到醫院', '先等半小時'], 0, 2, 1]
+];
+
+let tab = 0, i = 0, choice = -1, score = 0, timer = null;
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function pill(x, y, txt, bg = '#fffef8', col = INK, sw = 2) {
+  const w = Math.max(84, txt.length * 15 + 26);
+  return `<g>
+    <rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="15" fill="${bg}" stroke="${INK}" stroke-width="${sw}"/>
+    <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="900" fill="${col}" font-family="PingFang TC, Noto Sans TC, sans-serif">${txt}</text>
+  </g>`;
 }
-function artery(k,pci){
- let h=pci?(k<2?72:23):[0,58,58,58][k]
- let s=rect(24,-86,552,172,16,'#d76d6a')+rect(24,-75,552,150,10,'#fca69a')+rect(24,-62,552,124,3,'url(#blood)')
- let curve='M100 62 C192 62 210 '+(62-h)+' 300 '+(62-h)+' S408 62 500 62'
- if(h)s+=fill(curve+'Z','url(#fat)')+path(curve,'#ffefd0',5)
- if(!pci&&k>=2){
- s+=path('M272 9L284 23L304 6L318 12','#8d1c38',9)
- for(let n=0;n<(k===2?24:58);n++){
- let x=293+Math.sin(n*12.1)*(27+n%8),y=9-n*1.16+Math.cos(n)*5
- s+=disk(x,y,8+n%6,'#701133')+disk(x-2,y-2,5+n%5,n%2?'#bc3653':'#942046')
- }}
- if(pci&&k>0){
- let r=k===1?9:47,cy=k===1?-27:-10
- if(k<3)s+=path('M25 '+cy+'H566','#fff',3)+path('M25 '+cy+'H181','#55b4cd',10)+rect(155,cy-r,290,r*2,r,'#60cdda')+rect(183,cy-r+4,230,4,2,'#ceffff')
- for(let x=185;x<414;x+=23)for(let a of [-1,1]){let h=a*(k===1?6:12);s+=path('M'+x+' '+(cy+a*r)+' l11.5 '+(-h)+' l11.5 '+h,'#e3f4ff',3)}
- for(let a of [-1,1])s+=path('M185 '+(cy+a*r)+'H415','#e3f4ff',3)
- }
- let end=!pci&&k===3?243:555,y=pci?(k===3?-8:-47):[0,-29,-51,0][k]
- if(!(pci&&k===2))for(let j=0;j<7;j++)s+='<circle cx="'+(45+(end-45)*j/7)+'" cy="'+y+'" r="5" fill="#fff3d2">'+(paused?'':'<animate attributeName="cx" from="45" to="'+end+'" dur="3.5s" begin="-'+j*.5+'s" repeatCount="indefinite"/>')+'</circle>'
- return s
+
+function drawHeartTop(k) {
+  let s = `
+  <defs>
+    <linearGradient id="myo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffbfb3"/>
+      <stop offset="100%" stop-color="#f28378"/>
+    </linearGradient>
+    <linearGradient id="fat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe78c"/>
+      <stop offset="100%" stop-color="#eba938"/>
+    </linearGradient>
+    <linearGradient id="lumen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dc4c45"/>
+      <stop offset="50%" stop-color="#f57a70"/>
+      <stop offset="100%" stop-color="#c9433d"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="560" rx="18" fill="#eef6ec"/>
+  <circle cx="300" cy="175" r="148" fill="#fff8df" opacity="0.88"/>
+  <!-- Soft sparkles -->
+  <g fill="${GOLD}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M52 58q3 10 10 12-7 2-10 12-3-10-10-12 7-2 10-12Z"/>
+    <circle cx="546" cy="64" r="5"/>
+  </g>
+  <!-- Superior Vena Cava & Pulmonary trunk -->
+  <path d="M222 132 V52" stroke="${INK}" stroke-width="34" stroke-linecap="round"/>
+  <path d="M222 132 V52" stroke="${BLUE}" stroke-width="26" stroke-linecap="round"/>
+  <!-- Aortic Arch with 3 top branches -->
+  <path d="M274 52 L268 24 M306 50 V22 M334 58 L344 30" stroke="${INK}" stroke-width="18" stroke-linecap="round"/>
+  <path d="M274 52 L268 24 M306 50 V22 M334 58 L344 30" stroke="${RED}" stroke-width="12" stroke-linecap="round"/>
+  <path d="M256 130 V82 Q256 38 310 42 Q358 46 360 102" stroke="${INK}" stroke-width="44" stroke-linecap="round" fill="none"/>
+  <path d="M256 130 V82 Q256 38 310 42 Q358 46 360 102" stroke="${RED}" stroke-width="34" stroke-linecap="round" fill="none"/>
+  <!-- Organic Heart Body -->
+  <ellipse cx="296" cy="316" rx="100" ry="13" fill="#c7dbc8" opacity="0.75"/>
+  <path d="M274 114 C180 68 134 174 206 248 Q254 292 332 308 C382 304 426 174 374 118 Q336 86 274 114 Z"
+    fill="url(#myo)" stroke="${INK}" stroke-width="4.2" stroke-linejoin="round"/>
+  `;
+
+  // Ischemic purple-slate myocardium patch when completely occluded (k===3)
+  if (k === 3) {
+    s += `<path d="M294 196 Q348 194 378 240 Q368 298 332 304 L302 296 Q312 246 294 196 Z"
+      fill="#8b7bb8" stroke="${INK}" stroke-width="2.6" stroke-dasharray="5 4" opacity="0.88"/>`;
+  }
+
+  // Coronary Artery Tree on Heart Surface (golden arteries with crisp ink outline!)
+  const branches = [
+    ['M266 106 Q236 122 214 134 T178 184', 8],
+    ['M212 134 Q194 184 218 242', 5],
+    ['M282 108 Q326 138 312 182 T334 296', 9],
+    ['M312 142 Q352 156 388 182', 6],
+    ['M314 188 Q350 202 362 244 M314 218 L280 246', 4.5]
+  ];
+  branches.forEach(([d, w]) => {
+    s += `<path d="${d}" stroke="${INK}" stroke-width="${w + 4.5}" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="${d}" stroke="${GOLD}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+  });
+
+  // Magnifier Ring & Leader Lines down to zoom box
+  s += `
+    <circle cx="312" cy="186" r="24" fill="#fffef8" fill-opacity="0.35" stroke="${INK}" stroke-width="3.2"/>
+    <path d="M294 203 L76 340 M330 202 L524 340" stroke="${INK}" stroke-width="2" stroke-dasharray="6 5" opacity="0.55"/>
+    ${pill(94, 72, '主動脈', '#fde2dc', RED_DARK)}
+    <path d="M138 72 L242 54" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>
+    ${pill(496, 118, '冠狀動脈', '#fff6d6', '#8a5d10')}
+    <path d="M446 124 L356 154" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>
+  `;
+  if (k === 3) {
+    s += `${pill(492, 266, '可能缺血區', '#ebe6f8', '#4f3b86')}
+      <path d="M438 264 L356 248" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+  }
+  return s;
 }
-function diagram(t,k){
- if(t===0)return heart(k)+'<g transform="translate(0 427)">'+artery(k,false)+'</g>'+label(300,548,['局部放大　·　血流向右','黃色斑塊　·　管腔變窄','暗紅色血栓　·　部分阻塞','完全阻塞　·　下游缺血'][k],gold)
- if(t===1)return label(300,50,'治療前　／　局部狹窄',gold,24)+'<g transform="translate(0 164)">'+artery(0,true)+'</g>'+path('M60 286H540','#ffffff44',2)+label(300,335,['相同病灶　／　準備介入','收合支架　／　沿導絲送入','球囊充盈　／　暫時阻斷血流','支架留置　／　恢復通道'][k],mint,24)+'<g transform="translate(0 449)">'+artery(k,true)+'</g>'
- let rows=[['胸口壓迫或緊縮','疼痛延伸至手臂、下巴或背部','喘、冒冷汗、噁心或暈眩'],['先說地點與樓層','說明症狀及發作時間','告知有沒有反應和正常呼吸'],['讓患者休息，陪在身邊','開擴音，聽從派遣員指示','持續觀察反應與呼吸'],['成人無反應且沒有正常呼吸','請人撥 119、拿 AED，立即按壓','胸部中央，每分鐘 100 至 120 下']][k]
- return disk(300,135,116,'#ffffff0d')+disk(300,135,99,'#ae3348')+label(300,161,k===3?'CPR':'119','white',73)+label(300,292,k===3?'依 AED 語音指示操作':'台灣緊急救護',gold,26)+rows.map((r,j)=>rect(22,320+j*76,556,63,14,'#ffffff12')+label(300,360+j*76,r,'white',24)).join('')
+
+function drawArteryCutaway(k, pci, yCenter) {
+  const h = pci ? (k < 2 ? 56 : 18) : [0, 48, 48, 48][k];
+  let s = `<g transform="translate(0 ${yCenter})">
+    <!-- Outer vessel wall -->
+    <rect x="30" y="-70" width="540" height="140" rx="22" fill="#f7c6b9" stroke="${INK}" stroke-width="3.2"/>
+    <!-- Media layer -->
+    <rect x="34" y="-58" width="532" height="116" rx="14" fill="#ef9c8e"/>
+    <!-- Lumen -->
+    <rect x="34" y="-48" width="532" height="96" rx="8" fill="url(#lumen)" stroke="${INK}" stroke-width="2"/>
+  `;
+
+  // Golden Plaque Mound on bottom wall
+  if (h) {
+    const curve = `M110 48 C196 48 214 ${48 - h} 300 ${48 - h} S404 48 490 48`;
+    s += `<path d="${curve} Z" fill="url(#fat)" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;
+    // Lipid speckles
+    s += `<circle cx="272" cy="${48 - h * 0.42}" r="4.5" fill="#fff6cc"/>
+          <circle cx="318" cy="${48 - h * 0.35}" r="5.5" fill="#fff6cc"/>
+          <circle cx="348" cy="${48 - h * 0.22}" r="4" fill="#fff6cc"/>`;
+  }
+
+  // Plaque Rupture + Thrombus (k===2 partial, k===3 total)
+  if (!pci && k >= 2) {
+    s += `<path d="M276 2 L288 14 L305 -2 L322 7" fill="none" stroke="#851c2e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const cnt = k === 2 ? 16 : 38;
+    for (let n = 0; n < cnt; n++) {
+      const cx = 296 + Math.sin(n * 11.7) * (24 + (n % 12));
+      const cy = 2 - n * (k === 2 ? 1.8 : 1.35) + Math.cos(n * 2.1) * 5;
+      const r = 7 + (n % 5);
+      s += `<circle cx="${cx.toFixed(1)}" cy="${Math.max(-42, cy).toFixed(1)}" r="${r}" fill="${n % 2 ? '#a5263d' : '#7b192d'}" stroke="${INK}" stroke-width="1.6"/>`;
+    }
+  }
+
+  // PCI Guidewire, Balloon & Mesh Stent
+  if (pci && k > 0) {
+    const r = k === 1 ? 10 : 38;
+    const cy = k === 1 ? -18 : -4;
+    if (k < 3) {
+      // Guidewire + Catheter + Sky-Blue Balloon
+      s += `<line x1="36" y1="${cy}" x2="562" y2="${cy}" stroke="#fffef8" stroke-width="4"/>`;
+      s += `<line x1="36" y1="${cy}" x2="182" y2="${cy}" stroke="#4e98cf" stroke-width="10" stroke-linecap="round"/>`;
+      s += `<rect x="170" y="${cy - r}" width="260" height="${r * 2}" rx="${r}" fill="#8ad4e6" stroke="${INK}" stroke-width="2.5"/>`;
+      s += `<line x1="196" y1="${cy - r + 7}" x2="404" y2="${cy - r + 7}" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>`;
+    }
+    // Silver Metallic Mesh Stent Struts
+    for (let x = 190; x < 406; x += 24) {
+      [-1, 1].forEach(dir => {
+        const hh = dir * (k === 1 ? 6 : 12);
+        s += `<path d="M${x} ${cy + dir * r} l12 ${-hh} l12 ${hh}" fill="none" stroke="#fffef8" stroke-width="4.2" stroke-linejoin="round"/>`;
+        s += `<path d="M${x} ${cy + dir * r} l12 ${-hh} l12 ${hh}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`;
+      });
+    }
+    [-1, 1].forEach(dir => {
+      s += `<line x1="190" y1="${cy + dir * r}" x2="410" y2="${cy + dir * r}" stroke="#fffef8" stroke-width="3.2"/>`;
+    });
+  }
+
+  // Animated Cute Red Blood Cells flowing left -> right
+  const endX = !pci && k === 3 ? 248 : 550;
+  const flowY = pci ? (k === 3 ? -4 : -33) : [0, -24, -34, 0][k];
+  if (!(pci && k === 2)) {
+    for (let j = 0; j < 6; j++) {
+      const x0 = 54 + (endX - 54) * j / 6;
+      s += `<ellipse cx="${x0.toFixed(1)}" cy="${flowY}" rx="11" ry="7" fill="#fff2cc" stroke="${INK}" stroke-width="1.8">` +
+        (paused ? '' : `<animate attributeName="cx" from="54" to="${endX}" dur="3.4s" begin="-${(j * 0.56).toFixed(2)}s" repeatCount="indefinite"/>`) +
+        `</ellipse>`;
+    }
+  }
+  s += `</g>`;
+  return s;
 }
-function stop(){clearInterval(timer);timer=null;if($('go'))$('go').textContent='播放'}
-function set(t,n=0){stop();tab=t;i=n;score=0;choice=-1;render()}
-function jump(n){stop();i=(n+4)%4;render()}
-function render(){
- let pro=$('level').selectedIndex,q=quiz[i],test=tab===3,done=test&&!q
- let t=test?(q?q[3]:0):tab,k=test?(q&&choice>=0?q[4]:0):i,row=lessons[t][k]
- document.querySelectorAll('nav button').forEach((b,j)=>{b.className=j===tab?'on':'';b.onclick=()=>set(j)})
- $('num').textContent='心血管二館　/　0'+(tab+1)
- $('title').textContent=['心臟的補給線','支架怎麼撐開血管？','懷疑心肌梗塞時','換妳來判斷'][tab]
- $('legend').textContent=['心肌供血示意　·　白色光點為血流方向',['黃色為斑塊　·　白色光點為血流方向','藍綠色為球囊　·　銀色為支架','藍綠色為球囊　·　銀色為支架','銀色為支架　·　黃色為殘留斑塊'][k],'沒有明顯胸痛，也可能是心肌梗塞'][t]
- pic.innerHTML=defs+diagram(t,k);pic.setAttribute('aria-label',row[1]+'。'+row[2])
- let c=$('controls'),e=$('explain'),a=$('answers'),s=$('steps')
- a.innerHTML=s.innerHTML=c.innerHTML=''
- $('save').hidden=test;$('motion').hidden=t===2||test
- $('motion').textContent=paused?'顯示流動':'靜止圖'
- e.innerHTML='<h2>'+row[1]+'</h2><p>'+row[2+pro]+'</p>'
- if(test){
- if(done){e.innerHTML='<h2>答對 '+score+' / 4 題</h2><p>記得，懷疑心肌梗塞時請立即撥 119，不要自己開車。</p>';c.innerHTML='<button onclick="set(3)">再試一次</button><button onclick="set(2)">複習求救步驟</button>';return}
- a.innerHTML='<b>第 '+(i+1)+' 題　'+q[0]+'</b>'+q[1].map((o,j)=>'<button '+(choice<0?'':'disabled')+' class="'+(choice<0?'':j===q[2]?'correct':j===choice?'on':'')+'">'+o+'</button>').join('')
- a.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{choice=j;if(j===q[2])score++;render()})
- if(choice<0)e.textContent='選一個答案查看解說。'
- else{e.querySelector('h2').textContent=choice===q[2]?'答對了！':'正解為「'+q[1][q[2]]+'」';c.innerHTML='<button id="next">'+(i===3?'看成績':'下一題')+'</button>';$('next').onclick=()=>{choice=-1;i++;render()}}
- return
- }
- s.innerHTML=lessons[t].map((r,j)=>'<button class="'+(j===i?'on':'')+'" onclick="jump('+j+')">'+(j+1)+'　'+r[0]+'</button>').join('')
- c.innerHTML='<button onclick="jump(i-1)">上一步</button><button id="go">'+(timer?'暫停':'播放')+'</button><button onclick="jump(i+1)">下一步</button>'
- $('go').onclick=()=>{if(timer)return stop();if(i===3)i=0;timer=setInterval(()=>{i++;if(i===3)stop();render()},8500);render()}
+
+function drawEmergency(k) {
+  const rows = [
+    ['胸口壓迫、緊縮或疼痛', '疼痛可能延伸到手臂、下巴或背部', '有時伴隨喘、冒冷汗、噁心或暈眩'],
+    ['先說清楚地點與樓層', '說明症狀與發作時間', '告知是否清醒與有沒有正常呼吸'],
+    ['讓患者坐臥休息、陪在身邊', '開擴音聽從 119 派遣員指示', '持續留意反應與呼吸，勿擅自給藥'],
+    ['確認成人無反應且沒有正常呼吸', '請旁人撥 119 並取 AED，立即按壓', '胸部中央用力快速按壓，每分鐘 100–120 下']
+  ][k];
+
+  let icon = '';
+  if (k === 3) {
+    // Illustrated AED + Heart CPR badge
+    icon = `
+      <rect x="214" y="44" width="172" height="156" rx="28" fill="#ffe1dc" stroke="${INK}" stroke-width="3.6"/>
+      <rect x="234" y="64" width="132" height="116" rx="18" fill="#e5594c" stroke="${INK}" stroke-width="3"/>
+      <path d="M304 82 L276 126 H298 L292 162 L326 114 H304 Z" fill="${GOLD}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+      ${pill(300, 218, 'CPR ＋ AED 急救流程', GOLD, INK, 2.4)}
+    `;
+  } else {
+    // Illustrated Friendly 119 Emergency Emblem
+    icon = `
+      <circle cx="300" cy="122" r="88" fill="#ffe2dc" stroke="${INK}" stroke-width="3.4"/>
+      <circle cx="300" cy="122" r="70" fill="#e5594c" stroke="${INK}" stroke-width="3"/>
+      <text x="300" y="144" text-anchor="middle" font-size="60" font-weight="900" fill="#fffef8" font-family="PingFang TC, Noto Sans TC, sans-serif">119</text>
+      ${pill(300, 218, '台灣緊急救護・勿自行開車', GOLD, INK, 2.4)}
+    `;
+  }
+
+  let cards = rows.map((r, j) => {
+    const y = 264 + j * 86;
+    const bg = ['#fffef8', '#eef6ec', '#fff6d6'][j];
+    return `<g>
+      <rect x="34" y="${y}" width="532" height="68" rx="18" fill="${bg}" stroke="${INK}" stroke-width="2.6"/>
+      <circle cx="72" cy="${y + 34}" r="18" fill="${GOLD}" stroke="${INK}" stroke-width="2.2"/>
+      <text x="72" y="${y + 40}" text-anchor="middle" font-size="16" font-weight="900" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">${j + 1}</text>
+      <text x="106" y="${y + 41}" font-size="20" font-weight="800" fill="${INK}" font-family="PingFang TC, Noto Sans TC, sans-serif">${r}</text>
+    </g>`;
+  }).join('');
+
+  return `<rect width="600" height="560" rx="18" fill="#fffaf0"/>
+    <circle cx="300" cy="122" r="112" fill="#fff4d2" opacity="0.7"/>
+    ${icon}${cards}`;
 }
-$('level').onchange=()=>{stop();render()}
-$('big').onclick=()=>{$('big').textContent=document.body.classList.toggle('big')?'離開簡報':'簡報模式'}
-$('save').insertAdjacentHTML('beforebegin','<button id="motion"></button>')
-$('motion').onclick=()=>{stop();paused=!paused;render()}
-$('save').onclick=async()=>{
- stop()
- let copy=pic.cloneNode(true);copy.querySelectorAll('animate').forEach(n=>n.remove())
- copy.setAttribute('width',600);copy.setAttribute('height',560)
- let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));await img.decode()
- let canvas=document.createElement('canvas');canvas.width=1440;canvas.height=2180
- let ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.fillStyle='#10283e';ctx.fillRect(0,0,720,1090)
- function line(text,y,size,color='white'){ctx.fillStyle=color;ctx.font='bold '+size+'px sans-serif';ctx.fillText(text,40,y,640)}
- line($('title').textContent,54,32);ctx.drawImage(img,60,74,600,560);line($('legend').textContent,671,20,gold)
- line($('explain').querySelector('h2').textContent,721,26,mint)
- let txt=$('explain').querySelector('p').textContent
- let y=766;while(txt){let n=26;if('。，、；？）'.includes(txt[n]))n++;line(txt.slice(0,n),y,23);txt=txt.slice(n);y+=34}
- line('台灣疑似心肌梗塞，立即撥 119，勿自行開車。',1010,22,gold)
- line('Kelly 人體醫學博物館　｜　簡化教學示意，不能用於診斷',1055,17)
- let link=document.createElement('a');link.download='冠狀動脈-'+(tab+1)+'-'+(i+1)+'.png';link.href=canvas.toDataURL();link.click()
+
+function drawDiagram(t, k) {
+  if (t === 0) {
+    const caption = ['局部放大・正常血流向右', '黃色脂肪斑塊・管腔變窄', '斑塊裂口・暗紅血栓形成', '完全阻塞・下游心肌缺血'][k];
+    return drawHeartTop(k) + drawArteryCutaway(k, false, 418) + pill(300, 526, caption, '#fffef8', INK, 2.2);
+  }
+  if (t === 1) {
+    const sub = ['相同狹窄病灶・準備介入', '收合支架・沿導絲送到病灶', '球囊充盈撐開・血流暫停', '球囊退出・支架留置維持通道'][k];
+    return `
+      <defs>
+        <linearGradient id="fat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe78c"/><stop offset="100%" stop-color="#eba938"/></linearGradient>
+        <linearGradient id="lumen" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dc4c45"/><stop offset="50%" stop-color="#f57a70"/><stop offset="100%" stop-color="#c9433d"/></linearGradient>
+      </defs>
+      <rect width="600" height="560" rx="18" fill="#fffaf0"/>
+      <rect x="16" y="16" width="568" height="248" rx="22" fill="#eef6ec" stroke="${INK}" stroke-width="2.4"/>
+      <rect x="16" y="284" width="568" height="260" rx="22" fill="#fff5e2" stroke="${INK}" stroke-width="2.4"/>
+      ${pill(300, 48, '治療前・動脈局部狹窄', '#fffef8', INK, 2)}
+      ${drawArteryCutaway(0, true, 166)}
+      ${pill(300, 318, sub, GOLD, INK, 2.2)}
+      ${drawArteryCutaway(k, true, 444)}
+    `;
+  }
+  return drawEmergency(k);
 }
-render()
-</script></html>
+
+function stop() {
+  clearInterval(timer);
+  timer = null;
+  if ($('go')) $('go').textContent = '▶ 自動播放';
+}
+
+function set(t, n = 0) {
+  stop();
+  tab = t;
+  i = n;
+  score = 0;
+  choice = -1;
+  render();
+}
+
+function jump(n) {
+  stop();
+  i = (n + 4) % 4;
+  render();
+}
+
+function render() {
+  const pro = $('level').selectedIndex;
+  const q = quiz[i];
+  const test = tab === 3;
+  const done = test && !q;
+  const t = test ? (q ? q[3] : 0) : tab;
+  const k = test ? (q && choice >= 0 ? q[4] : 0) : i;
+  const row = lessons[t][k];
+
+  document.querySelectorAll('nav.tabs button').forEach((b, j) => {
+    b.className = j === tab ? 'on' : '';
+    b.onclick = () => set(j);
+  });
+
+  $('num').textContent = '✦ 心肌梗塞館 ・ 單元 0' + (tab + 1);
+  $('title').innerHTML = [
+    '心臟的<em>補給線</em>',
+    '支架怎麼<em>撐開血管</em>？',
+    '懷疑心肌梗塞的<em>應變</em>',
+    '換你來<em>小判斷</em>'
+  ][tab];
+
+  $('legend').textContent = [
+    '冠狀動脈供血示意　｜　淡黃橢圓為血流方向',
+    ['黃色＝斑塊・淡黃＝血流', '藍綠＝球囊・白色網格＝支架', '球囊短暫充盈撐開支架', '銀白支架留置・黃色殘留斑塊'][k],
+    '沒有明顯胸痛，也可能是心肌梗塞'
+  ][t];
+
+  pic.innerHTML = drawDiagram(t, k);
+  pic.setAttribute('aria-label', row[1] + '。' + row[2]);
+
+  const c = $('controls'), e = $('explain'), a = $('answers'), s = $('steps');
+  a.innerHTML = s.innerHTML = c.innerHTML = '';
+  e.className = 'explain-box';
+
+  $('save').hidden = test;
+  $('motion').hidden = t === 2 || test;
+  $('motion').textContent = paused ? '▶ 開啟血流動畫' : '⏸ 切換靜止圖';
+
+  if (test) {
+    if (done) {
+      e.className = 'explain-box good';
+      e.innerHTML = `<h2>答對 ${score} / 4 題！</h2><p>記得：懷疑心肌梗塞時請立即撥 119，不要自己開車，也不要等待症狀消失。</p>`;
+      c.innerHTML = '<button type="button" class="primary" onclick="set(3)">↻ 再試一次</button><button type="button" onclick="set(2)">複習求救步驟</button>';
+      return;
+    }
+    a.innerHTML = `<div class="quiz-box"><div class="quiz-q">第 ${i + 1} / 4 題：${q[0]}</div>` +
+      q[1].map((o, j) => {
+        let cls = 'quiz-opt';
+        if (choice >= 0) {
+          if (j === q[2]) cls += ' good';
+          else if (j === choice) cls += ' bad';
+        }
+        return `<button type="button" ${choice < 0 ? '' : 'disabled '}class="${cls}">${o}</button>`;
+      }).join('') + '</div>';
+    a.querySelectorAll('button').forEach((b, j) => {
+      b.onclick = () => { choice = j; if (j === q[2]) score++; render(); };
+    });
+    if (choice < 0) {
+      e.innerHTML = '<h2>選一個答案看看解析</h2><p>左邊的插畫會跟著你的答題切換對應步驟喔！</p>';
+    } else {
+      const ok = choice === q[2];
+      e.className = 'explain-box ' + (ok ? 'good' : 'bad');
+      e.innerHTML = `<h2>${ok ? '✓ 答對了！' : '✕ 正解是「' + q[1][q[2]] + '」'}</h2><p>${row[2 + pro]}</p>`;
+      c.innerHTML = `<button type="button" id="next" class="primary">${i === 3 ? '看總成績 →' : '下一題 →'}</button>`;
+      $('next').onclick = () => { choice = -1; i++; render(); };
+    }
+    return;
+  }
+
+  e.innerHTML = `<h2>${i + 1} · ${row[1]}</h2><p>${row[2 + pro]}</p>`;
+  s.innerHTML = lessons[t].map((r, j) =>
+    `<button type="button" class="${j === i ? 'on' : ''}" onclick="jump(${j})">${j + 1}. ${r[0]}</button>`
+  ).join('');
+  c.innerHTML =
+    '<button type="button" onclick="jump(i-1)">← 上一步</button>' +
+    '<button type="button" id="go" class="primary">' + (timer ? '⏸ 暫停' : '▶ 自動播放') + '</button>' +
+    '<button type="button" onclick="jump(i+1)">下一步 →</button>';
+
+  $('go').onclick = () => {
+    if (timer) return stop();
+    if (i === 3) i = 0;
+    timer = setInterval(() => { i++; if (i === 3) stop(); render(); }, 8000);
+    render();
+  };
+}
+
+$('level').onchange = () => { stop(); render(); };
+$('big').onclick = () => {
+  $('big').textContent = document.body.classList.toggle('big') ? '離開簡報' : '簡報模式';
+};
+$('motion').onclick = () => { stop(); paused = !paused; render(); };
+
+$('save').onclick = async () => {
+  stop();
+  const copy = pic.cloneNode(true);
+  copy.querySelectorAll('animate').forEach(n => n.remove());
+  copy.setAttribute('width', 600);
+  copy.setAttribute('height', 560);
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copy));
+  await img.decode();
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1440;
+  canvas.height = 2120;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2, 2);
+  ctx.fillStyle = '#fffaf0';
+  ctx.fillRect(0, 0, 720, 1060);
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(20, 20, 680, 1020);
+
+  ctx.fillStyle = GOLD;
+  ctx.fillRect(42, 42, 176, 32);
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(42, 42, 176, 32);
+  ctx.fillStyle = INK;
+  ctx.font = 'bold 16px "PingFang TC", "Noto Sans TC", sans-serif';
+  ctx.fillText('Kelly 人體醫學博物館', 52, 63);
+
+  ctx.font = 'bold 28px "PingFang TC", "Noto Sans TC", sans-serif';
+  ctx.fillText($('title').textContent, 42, 114);
+  ctx.drawImage(img, 60, 130, 600, 560);
+
+  ctx.fillStyle = '#46645a';
+  ctx.font = 'bold 16px "PingFang TC", "Noto Sans TC", sans-serif';
+  ctx.fillText($('legend').textContent, 42, 720);
+
+  ctx.fillStyle = INK;
+  ctx.font = 'bold 23px "PingFang TC", "Noto Sans TC", sans-serif';
+  ctx.fillText($('explain').querySelector('h2').textContent, 42, 764);
+
+  ctx.font = '20px "PingFang TC", "Noto Sans TC", sans-serif';
+  let y = 800;
+  for (const line of $('explain').querySelector('p').textContent.split(/\n+/)) {
+    let t = '';
+    for (const ch of line) {
+      if (ctx.measureText(t + ch).width > 630) { ctx.fillText(t, 42, y); t = ''; y += 32; }
+      t += ch;
+    }
+    ctx.fillText(t, 42, y);
+    y += 34;
+  }
+  ctx.fillStyle = '#b22b25';
+  ctx.font = 'bold 18px "PingFang TC", "Noto Sans TC", sans-serif';
+  ctx.fillText('台灣疑似心肌梗塞，立即撥 119，勿自行開車。', 42, 982);
+  ctx.fillStyle = '#5e766d';
+  ctx.font = '15px "PingFang TC", "Noto Sans TC", sans-serif';
+  ctx.fillText('Kelly 人體醫學博物館　｜　簡化衛教示意，不能用於個人診斷', 42, 1018);
+
+  const link = document.createElement('a');
+  link.download = '冠狀動脈-' + (tab + 1) + '-' + (i + 1) + '.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+};
+
+render();
+</script>
+</body>
+</html>
