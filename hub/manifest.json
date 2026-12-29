@@ -1,0 +1,15 @@
+{
+  "name": "Kelly 衛教網頁總彙整",
+  "short_name": "Kelly衛教",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#e0f3e4",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
