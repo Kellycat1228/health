@@ -68,10 +68,7 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
 #sit,#raise{width:100%;background:var(--go);color:#fff;font-size:20px;min-height:56px}
 #sit:hover,#raise:hover{background:#9d2d18}
 .good-tip{margin-top:10px;background:#e5f3ee;border:2px solid #2b8c86;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.45}
-.good-tip b{display:block;font-size:14.5px;color:#12544f;margin-bottom:5px}
-.good-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
-.good-tabs button{min-height:34px;padding:0 4px;border-radius:10px;font-size:13px;background:#fff;border:1.5px solid #9cc7c1;color:#12544f}
-.good-tabs button[aria-pressed=true]{background:#12544f;color:#fff;border-color:#12544f}
+.good-tip>b{display:block;font-size:14.5px;color:#12544f;margin-bottom:5px}
 .good-tip ul{margin:0;padding-left:1.15em}
 .good-tip li{margin:2px 0}
 
@@ -127,15 +124,14 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
     <div class="pre" id="pre" role="group" aria-label="常見姿勢">
       <button type="button" data-p="phone">滑手機</button><button type="button" data-p="near">湊近螢幕</button><button type="button" data-p="paper">低頭看文件</button>
     </div>
-    <button type="button" id="sit">坐正，把重量放下</button>
+    <button type="button" id="sit">坐正，看正確電腦坐姿</button>
     <div class="good-tip" id="goodTip" hidden>
-      <div class="good-tabs" id="goodTabs" role="group" aria-label="切換正確坐姿情境">
-        <button type="button" data-prop="0">用電腦</button>
-        <button type="button" data-prop="1">滑手機</button>
-        <button type="button" data-prop="2">看文件</button>
-      </div>
-      <b id="goodTitle"></b>
-      <ul id="goodList"></ul>
+      <b>✓ 正確「用電腦」坐姿（勞動部職安署人因標準）</b>
+      <ul>
+        <li><b>螢幕墊高</b>：上緣齊平眼睛、視線微向下 10–20°，距眼約一臂（45–70 公分）</li>
+        <li><b>手臂支撐不懸空</b>：肩膀放鬆，手肘約 90°，前臂水平輕靠桌面與扶手</li>
+        <li><b>腰背腳踩穩</b>：屁股坐到底、背靠椅背與腰靠，膝蓋約 90°、雙腳平踩地面</li>
+      </ul>
     </div>
     </div>
     <div id="bonus" hidden>
@@ -161,14 +157,20 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
     </div>
   </div>
   <div class="ergo-card" id="ergoCard" hidden>
-    <h3 id="ergoTitle"></h3>
-    <div class="ergo-grid" id="ergoGrid"></div>
+    <h3>💻 使用電腦正確坐姿 5 要點（勞動部職安署／勞研所建議）</h3>
+    <div class="ergo-grid">
+      <div><strong>1. 螢幕高度與距離</strong>螢幕墊高至上緣與眼睛齊平（或略低），視線自然向下 10–20°，距眼約一臂遠（45–70 公分）。</div>
+      <div><strong>2. 肩肘放鬆 90°</strong>桌面與手肘約同高，肩膀自然下垂、上臂靠身側、手肘約 90–100°。</div>
+      <div><strong>3. 前臂與手腕不懸空</strong>鍵盤滑鼠放近身處，前臂輕靠桌面或椅子扶手支撐，手腕保持平直。</div>
+      <div><strong>4. 腰背靠穩椅背</strong>屁股坐到底、背貼椅背，腰部有腰靠墊支撐，不駝背也不前傾。</div>
+      <div><strong>5. 雙腳踩平＋定時動</strong>膝蓋約 90°、雙腳平穩踩地（踩不到可加腳踏板）；每坐 30–50 分鐘起身伸展。</div>
+    </div>
   </div>
   <h2>讓脖子和腰少扛一點</h2>
   <div class="tips">
     <div><h3>用電腦：螢幕墊高、手肘 90 度</h3><p>螢幕上緣與眼睛齊平（或略低，視線微向下約 10–20 度），離眼睛約一個手臂遠（45–70 公分）；桌面接近手肘高度、前臂自然水平。筆電墊高後，另外接鍵盤。</p></div>
     <div><h3>看文件、做手工：把東西墊高</h3><p>用文件架或斜板墊高，燈光打亮，不用一直彎腰湊過去看。</p></div>
-    <div><h3>滑手機：舉高到視線附近</h3><p>手機拿到接近眼睛高度（視線微向下約 10–15 度），手肘靠著桌面、包包或身體，比較不累。</p></div>
+    <div><h3>滑手機：用支架墊高或手肘找支撐</h3><p>坐桌前直接用手機立架墊高最省力；外出手持時手肘靠桌面、扶手或抱著包包支撐，不要懸空硬舉，每看一段就放下休息。</p></div>
     <div><h3>坐著：屁股坐到底、背靠椅背</h3><p>選擇有靠背與腰靠支撐的椅子，上臂自然垂放、手肘約 90 度、兩腳踩平地面。再好的姿勢，也不要一直不動。</p></div>
   </div>
   <div class="act"><p>坐了 30 分鐘，起來動一動</p><a href="../winter-move/">跟著小人動 3 分鐘</a></div>
@@ -212,60 +214,6 @@ function mode(on){
   $('swap').textContent=on?'回正篇':'番外篇';$('r2').textContent=on?'一年下來滑了約':'腰椎壓力約坐正的';$('r2u').textContent=on?'天':'倍';
   ui()}
 
-const GOOD_GUIDES={
-  0:{
-    btn:'坐正，看「用電腦」正確姿勢',
-    shortTitle:'✓ 正確「用電腦」坐姿（勞動部職安署人因標準）',
-    short:[
-      '<b>螢幕墊高</b>：上緣齊平眼睛、視線微向下 10–20°，距眼約一臂（45–70 公分）',
-      '<b>手臂支撐不懸空</b>：肩膀放鬆，手肘約 90°，前臂水平輕靠桌面與扶手',
-      '<b>腰背腳踩穩</b>：屁股坐到底、背靠椅背與腰靠，膝蓋約 90°、雙腳平踩地面'
-    ],
-    fullTitle:'💻 使用電腦正確坐姿 5 要點（勞動部職安署／勞研所建議）',
-    full:[
-      ['1. 螢幕高度與距離','螢幕墊高至上緣與眼睛齊平（或略低），視線自然向下 10–20°，距眼約一臂遠（45–70 公分）。'],
-      ['2. 肩肘放鬆 90°','桌面與手肘約同高，肩膀自然下垂、上臂靠身側、手肘約 90–100°。'],
-      ['3. 前臂與手腕不懸空','鍵盤滑鼠放近身處，前臂輕靠桌面或椅子扶手支撐，手腕保持平直。'],
-      ['4. 腰背靠穩椅背','屁股坐到底、背貼椅背，腰部有腰靠墊支撐，不駝背也不前傾。'],
-      ['5. 雙腳踩平＋定時動','膝蓋約 90°、雙腳平穩踩地（踩不到可加腳踏板）；每坐 30–50 分鐘起身伸展。']
-    ]
-  },
-  1:{
-    btn:'坐正，看「滑手機」正確姿勢',
-    shortTitle:'✓ 正確「滑手機」坐姿（減少低頭頸椎負荷）',
-    short:[
-      '<b>手機舉高到視線附近</b>：讓手機靠近眼睛高度（視線微向下 10–15°），頭不用往下彎',
-      '<b>手肘找支撐</b>：雙手輪替或手肘輕靠桌面、扶手、抱枕，減少手臂懸空痠痛',
-      '<b>背靠椅背不前傾</b>：屁股坐到底、腰靠椅背，每看一段就抬頭看遠方放鬆'
-    ],
-    fullTitle:'📱 滑手機正確坐姿 5 要點（減輕頸椎與肩頸負荷）',
-    full:[
-      ['1. 舉高手機不低頭','將手機舉到接近眼睛高度，視線微向下約 10–15°，保持耳朵與肩膀成一直線。'],
-      ['2. 手肘有靠不懸空','坐桌前可利用支架或讓手肘靠桌面／扶手；外出可抱包包墊高手肘。'],
-      ['3. 雙手交替減負擔','避免長時間單手硬撐或單指猛滑，輪流換手減輕手腕與拇指肌腱壓力。'],
-      ['4. 腰背貼穩椅背','屁股坐到底、背部與腰部靠穩椅背，不烏龜頸、不彎腰蜷縮。'],
-      ['5. 看一段就抬頭','每滑 20–30 分鐘抬頭望遠、轉轉肩膀，走路過馬路時先收起手機。']
-    ]
-  },
-  2:{
-    btn:'坐正，看「看文件」正確姿勢',
-    shortTitle:'✓ 正確「看文件」坐姿（文件架墊高不駝背）',
-    short:[
-      '<b>用文件架／斜板墊高</b>：把紙本斜立抬高面向視線，不必低頭湊近桌面',
-      '<b>雙手輕靠桌面</b>：前臂自然放在桌面與扶手上支撐，不聳肩、不壓迫手腕',
-      '<b>光線充足＋背靠穩</b>：確認紙面光線明亮無反光，背貼椅背、雙腳踩平地面'
-    ],
-    fullTitle:'📄 看文件／閱讀正確坐姿 5 要點（人因減壓建議）',
-    full:[
-      ['1. 文件架斜立墊高','使用穩固可調角度的文件架或閱讀斜板，把文件立起靠近視線，大幅減少低頭角度。'],
-      ['2. 擺在正前或螢幕旁','若需邊看文件邊打字，將文件架放在螢幕正旁同平面，減少反覆轉頭。'],
-      ['3. 桌面照明要足夠','補上桌面檯燈且避免反光，字體清楚就不會下意識往前湊近看。'],
-      ['4. 手臂與腰背支撐','前臂自然平放桌面與扶手、屁股坐到底靠穩椅背與腰靠。'],
-      ['5. 兩腳踩平＋定時動','雙腳平穩踩地、膝蓋約 90°，每 30–50 分鐘起身伸展肩頸與下背。']
-    ]
-  }
-};
-
 function ui(){
   $('kg').textContent=Math.round(neckKg(goal.n));
   const hr=+$('hours').value,lift=+$('lift').value;
@@ -282,24 +230,10 @@ function ui(){
   $('hunchO').textContent=w;
   $('hunch').setAttribute('aria-valuetext',w);$('neck').setAttribute('aria-valuetext',goal.n+' 度，頸椎約 '+Math.round(neckKg(goal.n))+' 公斤');
   document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pick));
-  const upright=goal.n<=5&&goal.h<=.1;
-  const g=GOOD_GUIDES[goal.prop]||GOOD_GUIDES[0];
-  $('sit').textContent=upright?'已坐正（可點上方按鈕對比錯誤姿勢）':g.btn;
-  if($('goodTip')){
-    $('goodTip').hidden=!upright;
-    if(upright){
-      $('goodTitle').textContent=g.shortTitle;
-      $('goodList').innerHTML=g.short.map(x=>'<li>'+x+'</li>').join('');
-      document.querySelectorAll('#goodTabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.prop===goal.prop));
-    }
-  }
-  if($('ergoCard')){
-    $('ergoCard').hidden=!upright;
-    if(upright){
-      $('ergoTitle').textContent=g.fullTitle;
-      $('ergoGrid').innerHTML=g.full.map(([h,p])=>'<div><strong>'+h+'</strong>'+p+'</div>').join('');
-    }
-  }
+  const goodPC=goal.prop===0&&goal.n<=5&&goal.h<=.1;
+  $('sit').textContent=goodPC?'已坐正（可點上方按鈕對比錯誤姿勢）':'坐正，看正確電腦坐姿';
+  if($('goodTip'))$('goodTip').hidden=!goodPC;
+  if($('ergoCard'))$('ergoCard').hidden=!goodPC;
   views()}
 function views(){
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
@@ -307,8 +241,7 @@ function views(){
 $('neck').addEventListener('input',e=>{goal.n=+e.target.value;pick='';ui()});
 $('hunch').addEventListener('input',e=>{goal.h=e.target.value/100;pick='';ui()});
 $('pre').addEventListener('click',e=>{const k=e.target.dataset.p;if(!k)return;const p=PRE[k];goal.n=p.n;goal.h=p.h/100;goal.prop=p.prop;pick=k;ui()});
-$('sit').addEventListener('click',()=>{goal.n=0;goal.h=0;pick='';ui()});
-if($('goodTabs'))$('goodTabs').addEventListener('click',e=>{const p=e.target.dataset.prop;if(p===undefined)return;goal.prop=+p;goal.n=0;goal.h=0;pick='';ui()});
+$('sit').addEventListener('click',()=>{goal.n=0;goal.h=0;goal.prop=0;pick='';ui()});
 $('lift').addEventListener('input',()=>{phone();ui()});$('hours').addEventListener('input',ui);
 $('four').addEventListener('click',e=>{const k=e.target.dataset.s;if(!k)return;spot=k;$('lift').value=10;phone();ui()});
 $('raise').addEventListener('click',()=>{$('lift').value=100;phone();ui()});
@@ -681,13 +614,22 @@ function start(){
     along(mouth,Array.from({length:7},(_,i)=>{const k=i/3-1;return on(k*.17,-.335+mix(.075,-.05,pain)*(k*k-.4)+(pain>.55?Math.sin(k*7)*.02*(pain-.55)*2:0),HR+.002)}),()=>.011);
     const sw=(t*.35)%1;sweat.visible=pain>.5;sweat.position.copy(on(.95,mix(.3,.02,still?.4:sw),HR+.03));
 
-    // 手臂（兩段 IK）：用電腦時前臂水平、手肘近 90 度；滑手機（正篇與番外篇）均隨低頭角度舉到視線附近
+    // 手臂（兩段 IK）：用電腦時前臂水平、手肘近 90 度；滑手機時動態保持手機與臉部安全距離，絕不穿模戳到下巴
     const up1=1-clamp(n/60);
-    const tp=(goal.set!=='work'||goal.prop===1)
-      ?{x:mix(.78,.94,up1),y:mix(.82,1.94,up1),z:.13,r:mix(.65,1.05,up1)}
-      :goal.prop===2
-        ?{x:1.02,y:DESK+.09,z:.2,r:-.05}
-        :{x:.88,y:DESK+.07,z:.2,r:-.02};
+    let tp;
+    if(goal.set!=='work'||goal.prop===1){
+      let hx=mix(.86,1.06,up1)+h*.24,hy=mix(.78,goal.set==='work'?1.72:1.92,up1)-h*.18;
+      if(goal.set==='work')hy=Math.max(hy,DESK+.16);
+      const dx=(hx+.09)-head.position.x,dy=(hy+.13)-head.position.y,dist=Math.hypot(dx,dy),minD=HR+.34;
+      if(dist<minD){const push=minD-dist;hx+=push*.92;hy-=push*.35}
+      const sh0=off(14.6,-.09,.47),rx=(hx-.1)-sh0.x,ry=hy-sh0.y,rz=.13-.47,rL=Math.hypot(rx,ry,rz);
+      if(rL>1.15){const sc=1.15/rL;hx=sh0.x+.1+rx*sc;hy=sh0.y+ry*sc}
+      tp={x:hx,y:hy,z:.13,r:mix(.65,1.02,up1)};
+    }else if(goal.prop===2){
+      tp={x:1.02,y:DESK+.09,z:.2,r:-.05};
+    }else{
+      tp={x:.88,y:DESK+.07,z:.2,r:-.02};
+    }
     const kf=still||!t?1:.13;for(const k in hand)hand[k]=mix(hand[k],tp[k],kf);
     arms.forEach(({s,t:tb,h:hd})=>{
       const sh=off(14.6,-.09,s*.47),g=V(hand.x-.1,hand.y,s*hand.z),U=.62,F=.62,d=g.clone().sub(sh),L=Math.min(d.length(),(U+F)*.985);d.normalize();
@@ -726,6 +668,7 @@ function start(){
 
   /* ---------- 鏡頭與畫面 ---------- */
   let W=0,H=0,headH=0;
+  const sideQ=matchMedia('(min-width:760px) and (orientation:landscape)');
   function size(){W=fig.clientWidth;H=fig.clientHeight;headH=document.querySelector('.head').offsetHeight;if(!W||!H)return;R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
   const ro=new ResizeObserver(size);ro.observe(fig);size();
   const SIDE=.26,BACK=-1.12;goal.yaw=cur.yaw=SIDE;
@@ -736,7 +679,7 @@ function start(){
     cur.n=mix(cur.n,goal.n,k);cur.h=mix(cur.h,goal.h,k);cur.yaw=mix(cur.yaw,goal.yaw,k);
     if(Math.abs(cur.n-goal.n)<.02)cur.n=goal.n;
     pose(t);
-    const a=cam.aspect,tan=Math.tan(12*D),wide=a>1.05,vis=wide?Math.max(4.75,3.7/a):Math.max(4.75,3.7/a),low=wide?-1.42:Math.max(-1.42,3.68-vis+headH/H*vis),need=vis/2/tan,cx=.42*Math.cos(cur.yaw),y=low+vis/2;
+    const a=cam.aspect,tan=Math.tan(12*D),wide=sideQ.matches,frac=wide?0:clamp(headH/Math.max(H,1),0,.35),vis=wide?Math.max(4.75,3.7/a):Math.max(4.75,3.7/a,4.82/(1-frac)),low=wide?-1.42:-1.32,need=vis/2/tan,cx=.42*Math.cos(cur.yaw),y=low+vis/2;
     const dx=Math.sin(cur.yaw),dz=Math.cos(cur.yaw);
     cam.position.set(cx+dx*need,y+need*.1,dz*need);cam.lookAt(cx,y,0);
     R.render(scene,cam);
