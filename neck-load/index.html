@@ -67,10 +67,13 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
 #four{grid-template-columns:repeat(4,1fr)}
 #sit,#raise{width:100%;background:var(--go);color:#fff;font-size:20px;min-height:56px}
 #sit:hover,#raise:hover{background:#9d2d18}
-.good-tip{margin-top:10px;background:#e5f3ee;border:2px solid #2b8c86;border-radius:14px;padding:9px 12px;font-size:13.5px;line-height:1.45}
-.good-tip b{display:block;font-size:14.5px;color:#12544f;margin-bottom:3px}
+.good-tip{margin-top:10px;background:#e5f3ee;border:2px solid #2b8c86;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.45}
+.good-tip b{display:block;font-size:14.5px;color:#12544f;margin-bottom:5px}
+.good-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}
+.good-tabs button{min-height:34px;padding:0 4px;border-radius:10px;font-size:13px;background:#fff;border:1.5px solid #9cc7c1;color:#12544f}
+.good-tabs button[aria-pressed=true]{background:#12544f;color:#fff;border-color:#12544f}
 .good-tip ul{margin:0;padding-left:1.15em}
-.good-tip li{margin:1px 0}
+.good-tip li{margin:2px 0}
 
 .more{background:#fff;padding:26px max(20px,calc(50vw - 560px)) 40px}
 .more h2{font-size:clamp(28px,7vw,40px);margin-bottom:18px}
@@ -126,12 +129,13 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
     </div>
     <button type="button" id="sit">坐正，把重量放下</button>
     <div class="good-tip" id="goodTip" hidden>
-      <b>✓ 正確用電腦坐姿（勞動部職安署人因標準）</b>
-      <ul>
-        <li><b>螢幕墊高</b>：上緣齊平眼睛、視線微向下 10–20°，距眼約一臂（45–70 公分）</li>
-        <li><b>手臂支撐不懸空</b>：肩膀放鬆，手肘約 90°，前臂水平輕靠桌面與扶手</li>
-        <li><b>腰背腳踩穩</b>：屁股坐到底、背靠椅背與腰靠，膝蓋約 90°、雙腳平踩地面</li>
-      </ul>
+      <div class="good-tabs" id="goodTabs" role="group" aria-label="切換正確坐姿情境">
+        <button type="button" data-prop="0">用電腦</button>
+        <button type="button" data-prop="1">滑手機</button>
+        <button type="button" data-prop="2">看文件</button>
+      </div>
+      <b id="goodTitle"></b>
+      <ul id="goodList"></ul>
     </div>
     </div>
     <div id="bonus" hidden>
@@ -156,15 +160,9 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
       <div><h3>每看完一段，抬頭一下</h3><p>看看遠方，肩膀轉一轉。走路和過馬路時，手機先收起來。</p></div>
     </div>
   </div>
-  <div class="ergo-card">
-    <h3>💻 使用電腦正確坐姿 5 要點（勞動部職安署／勞研所建議）</h3>
-    <div class="ergo-grid">
-      <div><strong>1. 螢幕高度與距離</strong>螢幕墊高至上緣與眼睛齊平（或略低），視線自然向下 10–20°，距眼約一臂遠（45–70 公分）。</div>
-      <div><strong>2. 肩肘放鬆 90°</strong>桌面與手肘約同高，肩膀自然下垂、上臂靠身側、手肘約 90–100°。</div>
-      <div><strong>3. 前臂與手腕不懸空</strong>鍵盤滑鼠放近身處，前臂輕靠桌面或椅子扶手支撐，手腕保持平直。</div>
-      <div><strong>4. 腰背靠穩椅背</strong>屁股坐到底、背貼椅背，腰部有腰靠墊支撐，不駝背也不前傾。</div>
-      <div><strong>5. 雙腳踩平＋定時動</strong>膝蓋約 90°、雙腳平穩踩地（踩不到可加腳踏板）；每坐 30–50 分鐘起身伸展。</div>
-    </div>
+  <div class="ergo-card" id="ergoCard" hidden>
+    <h3 id="ergoTitle"></h3>
+    <div class="ergo-grid" id="ergoGrid"></div>
   </div>
   <h2>讓脖子和腰少扛一點</h2>
   <div class="tips">
@@ -214,6 +212,60 @@ function mode(on){
   $('swap').textContent=on?'回正篇':'番外篇';$('r2').textContent=on?'一年下來滑了約':'腰椎壓力約坐正的';$('r2u').textContent=on?'天':'倍';
   ui()}
 
+const GOOD_GUIDES={
+  0:{
+    btn:'坐正，看「用電腦」正確姿勢',
+    shortTitle:'✓ 正確「用電腦」坐姿（勞動部職安署人因標準）',
+    short:[
+      '<b>螢幕墊高</b>：上緣齊平眼睛、視線微向下 10–20°，距眼約一臂（45–70 公分）',
+      '<b>手臂支撐不懸空</b>：肩膀放鬆，手肘約 90°，前臂水平輕靠桌面與扶手',
+      '<b>腰背腳踩穩</b>：屁股坐到底、背靠椅背與腰靠，膝蓋約 90°、雙腳平踩地面'
+    ],
+    fullTitle:'💻 使用電腦正確坐姿 5 要點（勞動部職安署／勞研所建議）',
+    full:[
+      ['1. 螢幕高度與距離','螢幕墊高至上緣與眼睛齊平（或略低），視線自然向下 10–20°，距眼約一臂遠（45–70 公分）。'],
+      ['2. 肩肘放鬆 90°','桌面與手肘約同高，肩膀自然下垂、上臂靠身側、手肘約 90–100°。'],
+      ['3. 前臂與手腕不懸空','鍵盤滑鼠放近身處，前臂輕靠桌面或椅子扶手支撐，手腕保持平直。'],
+      ['4. 腰背靠穩椅背','屁股坐到底、背貼椅背，腰部有腰靠墊支撐，不駝背也不前傾。'],
+      ['5. 雙腳踩平＋定時動','膝蓋約 90°、雙腳平穩踩地（踩不到可加腳踏板）；每坐 30–50 分鐘起身伸展。']
+    ]
+  },
+  1:{
+    btn:'坐正，看「滑手機」正確姿勢',
+    shortTitle:'✓ 正確「滑手機」坐姿（減少低頭頸椎負荷）',
+    short:[
+      '<b>手機舉高到視線附近</b>：讓手機靠近眼睛高度（視線微向下 10–15°），頭不用往下彎',
+      '<b>手肘找支撐</b>：雙手輪替或手肘輕靠桌面、扶手、抱枕，減少手臂懸空痠痛',
+      '<b>背靠椅背不前傾</b>：屁股坐到底、腰靠椅背，每看一段就抬頭看遠方放鬆'
+    ],
+    fullTitle:'📱 滑手機正確坐姿 5 要點（減輕頸椎與肩頸負荷）',
+    full:[
+      ['1. 舉高手機不低頭','將手機舉到接近眼睛高度，視線微向下約 10–15°，保持耳朵與肩膀成一直線。'],
+      ['2. 手肘有靠不懸空','坐桌前可利用支架或讓手肘靠桌面／扶手；外出可抱包包墊高手肘。'],
+      ['3. 雙手交替減負擔','避免長時間單手硬撐或單指猛滑，輪流換手減輕手腕與拇指肌腱壓力。'],
+      ['4. 腰背貼穩椅背','屁股坐到底、背部與腰部靠穩椅背，不烏龜頸、不彎腰蜷縮。'],
+      ['5. 看一段就抬頭','每滑 20–30 分鐘抬頭望遠、轉轉肩膀，走路過馬路時先收起手機。']
+    ]
+  },
+  2:{
+    btn:'坐正，看「看文件」正確姿勢',
+    shortTitle:'✓ 正確「看文件」坐姿（文件架墊高不駝背）',
+    short:[
+      '<b>用文件架／斜板墊高</b>：把紙本斜立抬高面向視線，不必低頭湊近桌面',
+      '<b>雙手輕靠桌面</b>：前臂自然放在桌面與扶手上支撐，不聳肩、不壓迫手腕',
+      '<b>光線充足＋背靠穩</b>：確認紙面光線明亮無反光，背貼椅背、雙腳踩平地面'
+    ],
+    fullTitle:'📄 看文件／閱讀正確坐姿 5 要點（人因減壓建議）',
+    full:[
+      ['1. 文件架斜立墊高','使用穩固可調角度的文件架或閱讀斜板，把文件立起靠近視線，大幅減少低頭角度。'],
+      ['2. 擺在正前或螢幕旁','若需邊看文件邊打字，將文件架放在螢幕正旁同平面，減少反覆轉頭。'],
+      ['3. 桌面照明要足夠','補上桌面檯燈且避免反光，字體清楚就不會下意識往前湊近看。'],
+      ['4. 手臂與腰背支撐','前臂自然平放桌面與扶手、屁股坐到底靠穩椅背與腰靠。'],
+      ['5. 兩腳踩平＋定時動','雙腳平穩踩地、膝蓋約 90°，每 30–50 分鐘起身伸展肩頸與下背。']
+    ]
+  }
+};
+
 function ui(){
   $('kg').textContent=Math.round(neckKg(goal.n));
   const hr=+$('hours').value,lift=+$('lift').value;
@@ -221,14 +273,33 @@ function ui(){
   if(bonus){
     $('hoursO').textContent=hr+' 小時';$('liftO').textContent=lift<20?'放在腿上':lift<50?'肚子前':lift<80?'胸口前':'眼睛前';
     $('hours').setAttribute('aria-valuetext',hr+' 小時');$('lift').setAttribute('aria-valuetext',$('liftO').textContent+'，頸椎約 '+Math.round(neckKg(goal.n))+' 公斤');
-    document.querySelectorAll('#four button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===spot));return views()}
+    document.querySelectorAll('#four button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===spot));
+    if($('ergoCard'))$('ergoCard').hidden=true;
+    return views()}
   $('neck').value=goal.n;$('hunch').value=Math.round(goal.h*100);
   $('neckO').textContent=goal.n+' 度';
   const w=goal.h<.1?'坐正':goal.h<.45?'有點駝':goal.h<.9?'明顯駝背':'彎到底';
   $('hunchO').textContent=w;
   $('hunch').setAttribute('aria-valuetext',w);$('neck').setAttribute('aria-valuetext',goal.n+' 度，頸椎約 '+Math.round(neckKg(goal.n))+' 公斤');
   document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pick));
-  if($('goodTip'))$('goodTip').hidden=!(goal.prop===0&&goal.n<=5&&goal.h<=.1);
+  const upright=goal.n<=5&&goal.h<=.1;
+  const g=GOOD_GUIDES[goal.prop]||GOOD_GUIDES[0];
+  $('sit').textContent=upright?'已坐正（可點上方按鈕對比錯誤姿勢）':g.btn;
+  if($('goodTip')){
+    $('goodTip').hidden=!upright;
+    if(upright){
+      $('goodTitle').textContent=g.shortTitle;
+      $('goodList').innerHTML=g.short.map(x=>'<li>'+x+'</li>').join('');
+      document.querySelectorAll('#goodTabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.prop===goal.prop));
+    }
+  }
+  if($('ergoCard')){
+    $('ergoCard').hidden=!upright;
+    if(upright){
+      $('ergoTitle').textContent=g.fullTitle;
+      $('ergoGrid').innerHTML=g.full.map(([h,p])=>'<div><strong>'+h+'</strong>'+p+'</div>').join('');
+    }
+  }
   views()}
 function views(){
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
@@ -236,7 +307,8 @@ function views(){
 $('neck').addEventListener('input',e=>{goal.n=+e.target.value;pick='';ui()});
 $('hunch').addEventListener('input',e=>{goal.h=e.target.value/100;pick='';ui()});
 $('pre').addEventListener('click',e=>{const k=e.target.dataset.p;if(!k)return;const p=PRE[k];goal.n=p.n;goal.h=p.h/100;goal.prop=p.prop;pick=k;ui()});
-$('sit').addEventListener('click',()=>{goal.n=0;goal.h=0;goal.prop=0;pick='';ui()});
+$('sit').addEventListener('click',()=>{goal.n=0;goal.h=0;pick='';ui()});
+if($('goodTabs'))$('goodTabs').addEventListener('click',e=>{const p=e.target.dataset.prop;if(p===undefined)return;goal.prop=+p;goal.n=0;goal.h=0;pick='';ui()});
 $('lift').addEventListener('input',()=>{phone();ui()});$('hours').addEventListener('input',ui);
 $('four').addEventListener('click',e=>{const k=e.target.dataset.s;if(!k)return;spot=k;$('lift').value=10;phone();ui()});
 $('raise').addEventListener('click',()=>{$('lift').value=100;phone();ui()});
@@ -403,8 +475,8 @@ function start(){
   }
   const WITH={work:['stool','desk','office'],wc:['wc','bath'],bus:['bus'],eat:['stool','desk','eat','dine'],sofa:['sofa','living']},setK={};for(const k in set)setK[k]=WITH.work.includes(k)?1:0;
 
-  /* 道具：0 電腦（錯誤姿勢時螢幕偏低無墊高架；坐正時墊高架升起、螢幕上緣齊眼＋微後仰 10°）、1 手機、2 文件（坐正時立起成文件架） */
-  let docEasel,monRiser,monUnit,monScr;
+  /* 道具：0 電腦（錯誤姿勢時螢幕偏低無墊高架；坐正時墊高架升起、螢幕上緣齊眼＋微後仰 10°）、1 手機、2 文件（錯誤時平躺桌面；坐正時文件架升起墊高斜立） */
+  let docEasel,docStandBase,monRiser,monUnit,monScr;
   const props=[0,1,2].map(()=>{const g=new T.Group();root.add(g);return g});
   {
     const g=props[0];g.position.set(1.66,DESK,0);
@@ -427,16 +499,20 @@ function start(){
   }
   {const g=props[1];const p=add(g,rbox(.19,.36,.03,.03),M.ink);const s=add(p,new T.PlaneGeometry(.165,.32),M.screen,0,0,.017,0);s.castShadow=false}
   {
-    const g=props[2];g.position.set(1.22,DESK,0);
-    // 文件斜架：低頭時平放桌面，坐正時平滑立起成文件閱讀架
-    docEasel=new T.Group();docEasel.position.set(-.18,.02,0);g.add(docEasel);
+    const g=props[2];g.position.set(1.26,DESK,0);
+    // 白色文件閱讀架底座（坐正時平滑出現，把文件墊高立起減少低頭）
+    docStandBase=new T.Group();g.add(docStandBase);
+    add(docStandBase,rbox(.36,.035,.52,.015),M.white,.18,.018,0);
+    add(docStandBase,rbox(.065,.63,.13,.02),M.white,.19,.33,0);
+    // 文件夾板：低頭時平躺桌面，坐正時抬升到文件架上並斜立 62° 面向眼睛
+    docEasel=new T.Group();docEasel.position.set(-.14,.02,0);g.add(docEasel);
     add(docEasel,rbox(.62,.024,.5,.01),M.teal,.22,0,0);
     const line=new T.MeshBasicMaterial({color:'#9db4be'});
     [[0,.06],[.012,-.03]].forEach(([y,a],i)=>{const h=new T.Group();h.position.set(.20,.018+y,0);h.rotation.y=a;docEasel.add(h);add(h,rbox(.54,.008,.4,.004),M.white);
       if(i)for(let k=0;k<6;k++){const l=add(h,new T.PlaneGeometry(.018,k%3===2?.18:.3),line,.18-k*.065,.006,k%3===2?-.06:0,0);l.rotation.x=-Math.PI/2}});
     add(docEasel,rbox(.05,.03,.18,.012),M.ink,.48,.036,0);
-    const pen=add(g,cyl(.014,.014,.3,16),M.red,.22,.05,.36);pen.rotation.set(Math.PI/2,0,.5);
-    add(g,cyl(.16,.14,.2),M.white,.56,.1,-.38);add(g,new T.TorusGeometry(.07,.02,10,24),M.white,.56,.11,-.21).rotation.y=Math.PI/2;
+    const pen=add(g,cyl(.014,.014,.3,16),M.red,.22,.05,.38);pen.rotation.set(Math.PI/2,0,.5);
+    add(g,cyl(.16,.14,.2),M.white,.54,.1,-.40);add(g,new T.TorusGeometry(.07,.02,10,24),M.white,.54,.11,-.23).rotation.y=Math.PI/2;
   }
 
   /* 可即時變形的管子：路徑點＋每圈半徑 */
@@ -624,10 +700,15 @@ function start(){
     });
     props.forEach((g,i)=>{propK[i]=mix(propK[i],goal.prop===i?1:0,still||!t?1:.16);const k=propK[i];g.visible=k>.02;g.scale.setScalar(Math.max(k,.001))});
     props[1].position.set(hand.x+.09,hand.y+.13,0);props[1].rotation.set(0,-Math.PI/2,0);props[1].children[0].rotation.x=mix(-.68,-.12,up1);
-    if(docEasel)docEasel.rotation.z=mix(0,40*D,up1);
-    // 螢幕聯動：錯誤姿勢（低頭或駝背）時拿掉墊高架、螢幕維持偏低；坐正時墊高架出現並升到眼高
+    // 錯誤姿勢時不出現墊高架（螢幕偏低、文件平躺）；坐正時對應的墊高架／文件架平滑升起
+    const er=clamp(1-Math.max(cur.n/18,cur.h/.35));
+    if(docEasel&&docStandBase){
+      docStandBase.visible=er>.04;
+      docStandBase.scale.set(1,Math.max(er,.001),1);
+      docEasel.position.set(mix(-.14,.06,er),mix(.02,.46,er),0);
+      docEasel.rotation.z=mix(0,62*D,er);
+    }
     if(monRiser&&monUnit&&monScr){
-      const er=clamp(1-Math.max(cur.n/18,cur.h/.35));
       monRiser.visible=er>.04;
       monRiser.scale.set(1,Math.max(er,.001),1);
       monUnit.position.y=mix(-.26,0,er);
@@ -655,7 +736,7 @@ function start(){
     cur.n=mix(cur.n,goal.n,k);cur.h=mix(cur.h,goal.h,k);cur.yaw=mix(cur.yaw,goal.yaw,k);
     if(Math.abs(cur.n-goal.n)<.02)cur.n=goal.n;
     pose(t);
-    const a=cam.aspect,tan=Math.tan(12*D),wide=a>1.05,vis=wide?Math.max(4.75,3.7/a):Math.max(4.65,3.6/a),low=wide?-1.42:Math.max(-1.42,3.34-vis+headH/H*vis),need=vis/2/tan,cx=.42*Math.cos(cur.yaw),y=low+vis/2;
+    const a=cam.aspect,tan=Math.tan(12*D),wide=a>1.05,vis=wide?Math.max(4.75,3.7/a):Math.max(4.75,3.7/a),low=wide?-1.42:Math.max(-1.42,3.68-vis+headH/H*vis),need=vis/2/tan,cx=.42*Math.cos(cur.yaw),y=low+vis/2;
     const dx=Math.sin(cur.yaw),dz=Math.cos(cur.yaw);
     cam.position.set(cx+dx*need,y+need*.1,dz*need);cam.lookAt(cx,y,0);
     R.render(scene,cam);
