@@ -121,10 +121,10 @@ input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff
     <div id="main">
     <div class="sl"><label for="neck">低頭角度</label><output id="neckO" for="neck"></output><input type="range" id="neck" min="0" max="60" step="1" value="45"></div>
     <div class="sl"><label for="hunch">彎腰駝背</label><output id="hunchO" for="hunch"></output><input type="range" id="hunch" min="0" max="100" step="1" value="65"></div>
-    <div class="pre" id="pre" role="group" aria-label="常見姿勢">
-      <button type="button" data-p="phone">滑手機</button><button type="button" data-p="near">湊近螢幕</button><button type="button" data-p="paper">低頭看文件</button>
+    <div class="pre" id="pre" role="group" aria-label="常見用電腦壞姿勢">
+      <button type="button" data-p="near">湊近螢幕</button><button type="button" data-p="laptop">低頭看筆電</button><button type="button" data-p="slump">駝背打電腦</button>
     </div>
-    <button type="button" id="sit">坐正，看正確電腦坐姿</button>
+    <button type="button" id="sit">坐正，把重量放下</button>
     <div class="good-tip" id="goodTip" hidden>
       <b>✓ 正確「用電腦」坐姿（勞動部職安署人因標準）</b>
       <ul>
@@ -200,9 +200,9 @@ const KG=[5,12,18,22,27];                       // 0、15、30、45、60 度
 const neckKg=a=>{const x=clamp(a/15,0,4),i=Math.min(3,Math.floor(x));return mix(KG[i],KG[i+1],x-i)};
 const backX=h=>1+.8*h;                       // h：0 坐正～1 彎到底
 
-const PRE={phone:{n:60,h:55,prop:1},near:{n:15,h:80,prop:0},paper:{n:45,h:70,prop:2}};
-const goal={n:45,h:.65,prop:2,yaw:0,set:'work'},cur={n:45,h:.65,yaw:0};
-let pick='paper',view='side',bonus=false,spot='bus',saved=null;
+const PRE={near:{n:20,h:80,prop:0},laptop:{n:45,h:65,prop:0},slump:{n:55,h:90,prop:0}};
+const goal={n:45,h:.65,prop:0,yaw:0,set:'work'},cur={n:45,h:.65,yaw:0};
+let pick='laptop',view='side',bonus=false,spot='bus',saved=null;
 const SPOT={wc:{h:.8,say:'腳麻了\n才想起來'},bus:{h:.55,say:'啊，\n坐過站了'},eat:{h:.6,say:'麵都涼了'},sofa:{h:.95,say:'說好只看\n五分鐘'}};
 function phone(){ // 番外篇：手機越低，頭越低、背越彎
   const k=1-$('lift').value/100;goal.n=Math.round(60*k);goal.h=SPOT[spot].h*k;goal.prop=1;goal.set=spot}
@@ -231,7 +231,7 @@ function ui(){
   $('hunch').setAttribute('aria-valuetext',w);$('neck').setAttribute('aria-valuetext',goal.n+' 度，頸椎約 '+Math.round(neckKg(goal.n))+' 公斤');
   document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pick));
   const goodPC=goal.prop===0&&goal.n<=5&&goal.h<=.1;
-  $('sit').textContent=goodPC?'已坐正（可點上方按鈕對比錯誤姿勢）':'坐正，看正確電腦坐姿';
+  $('sit').textContent=goodPC?'已坐正（可點上方按鈕對比錯誤姿勢）':'坐正，把重量放下';
   if($('goodTip'))$('goodTip').hidden=!goodPC;
   if($('ergoCard'))$('ergoCard').hidden=!goodPC;
   views()}
@@ -566,7 +566,7 @@ function start(){
   const word=h=>h<.22?'放鬆':h<.5?'有點緊':h<.8?'吃力':'非常吃力';
 
   /* ---------- 擺姿勢 ---------- */
-  const hand={x:1.2,y:DESK+.08,z:.2,r:0},propK=[0,0,1],heat={};
+  const hand={x:.88,y:DESK+.07,z:.2,r:-.02},propK=[1,0,0],heat={};
   function pose(t){
     const h=cur.h,n=cur.n;
     // 每節的傾斜角（正值往前）
